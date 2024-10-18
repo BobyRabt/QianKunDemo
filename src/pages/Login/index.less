@@ -1,0 +1,156 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+
+    .banner {
+        box-sizing: border-box;
+        height: 50px;
+        background: #fff;
+        box-shadow: 0 0 23px 0 rgba(0, 0, 0, 8%);
+        color: #000;
+        font-size: 18px;
+        font-weight: bold;
+        padding: 10px 30px;
+        text-align: left;
+
+        img {
+            vertical-align: middle;
+            height: 26px;
+        }
+    }
+
+    .contentWrapper {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: url('https://xuanchuan-shipin.oss-cn-hangzhou.aliyuncs.com/singer-pc/login_bg.png')
+            no-repeat 100%;
+
+        .loginContainer {
+            position: absolute;
+            left: 50%;
+            top: 47%;
+            transform: translateX(-50%) translateY(-50%);
+
+            .loginForm {
+                box-sizing: border-box;
+                width: 570px;
+                padding: 120px 65px;
+                background: #fff;
+                box-shadow: 0 0 23px 0 rgba(0, 0, 0, 8%);
+
+                .title {
+                    font-family: PingFangSC, 'PingFang SC';
+                    font-weight: 600;
+                    font-size: 28px;
+                    color: #1a1c2a;
+                    text-align: left;
+                }
+
+                .marginTop {
+                    margin-top: 40px;
+                }
+
+                .remember {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    margin-bottom: 10px;
+                }
+
+                .link {
+                    font-size: 14px;
+                    color: #1876ff;
+                    cursor: pointer;
+                }
+
+                .icon {
+                    color: #75798e;
+                    font-size: 16px;
+                }
+
+                :global {
+                    .ant-form-item {
+                        margin-bottom: 10px;
+                    }
+
+                    .ant-input-affix-wrapper {
+                        padding: 3px 7px;
+                        background: #f6f8f9;
+                        border-radius: 4px;
+                        border: none;
+                        height: 59px;
+                        font-size: 14px;
+                        align-items: center;
+                    }
+
+                    .ant-input-affix-wrapper-focused {
+                        border: none;
+                        box-shadow: none;
+                    }
+
+                    .ant-input-affix-wrapper > input.ant-input {
+                        background: transparent;
+                        font-size: 14px;
+                    }
+
+                    .ant-btn-primary {
+                        width: 100%;
+                        height: 45px;
+                        margin: 15px 0 25px;
+                        font-size: 14px;
+                    }
+
+                    .ant-checkbox + span {
+                        font-family: PingFangSC, 'PingFang SC';
+                        font-weight: 400;
+                        font-size: 14px;
+                        color: #75798e;
+                        padding: 0 3px;
+                        text-align: left;
+                    }
+
+                    .ant-form-item-with-help .ant-form-item-explain {
+                        text-align: left;
+                        margin-top: 5px;
+                    }
+
+                    .ant-input-affix-wrapper-status-error:not(
+                            .ant-input-affix-wrapper-disabled
+                        ):not(.ant-input-affix-wrapper-borderless).ant-input-affix-wrapper,
+                    .ant-input-affix-wrapper-status-error:not(
+                            .ant-input-affix-wrapper-disabled
+                        ):not(.ant-input-affix-wrapper-borderless).ant-input-affix-wrapper:hover {
+                        background: #f6f8f9;
+                    }
+
+                    .ant-btn-default {
+                        background: transparent;
+                        border: none;
+                        color: #1876ff;
+                        box-shadow: none;
+                    }
+                }
+            }
+        }
+
+        .footerWrapper {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-family: PingFangSC, 'PingFang SC';
+            font-weight: 400;
+            font-size: 12px;
+            color: #333;
+            line-height: 22px;
+        }
+    }
+}
