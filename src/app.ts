@@ -35,7 +35,7 @@ export const qiankun = {
     apps: [
         {
             name: 'singer-pc',
-            entry: 'http://localhost:8001/singer-pc/',
+            entry: 'http://10.10.40.225:8001/singer-pc/',
         },
         {
             name: 'app3',

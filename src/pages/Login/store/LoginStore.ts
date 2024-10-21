@@ -1,5 +1,5 @@
 import UserInfoStore from '@/store/UserInfoStore';
-import singerRequest from '@/utils/request';
+import request from '@/utils/request';
 import * as Storage from '@/utils/storage';
 import { message } from 'antd';
 import { flow, makeAutoObservable, runInAction } from 'mobx';
@@ -39,7 +39,7 @@ class LoginStore {
             if (this.countDownTime !== 0) {
                 return;
             }
-            const { code, message: msg } = yield singerRequest('apiGetVerifyCode', {
+            const { code, message: msg } = yield request('getVerifyCode', {
                 captchaVerify: params,
                 phone: this.phone,
             });
@@ -84,7 +84,7 @@ class LoginStore {
                 code: this.shortCode,
                 app: 'SINGER_PLUS_WEB',
             };
-            const { code, data } = yield singerRequest('apiSingerWebLogin', params);
+            const { code, data } = yield request('starShipLogin', params);
             if (code === 0) {
                 const { token } = data;
                 Storage.save('authorization', token);
@@ -101,34 +101,8 @@ class LoginStore {
 
     loginOut = flow(function* () {
         try {
-            return yield singerRequest('apiUserLoginOut');
+            return yield request('starShipLogout');
         } catch (error) {}
-    });
-
-    getOrgList = flow(function* (callback: (result: Account[]) => void) {
-        try {
-            const { code, data } = yield singerRequest('apiOrgList');
-            if (code === 0 && data) {
-                callback?.(data);
-            }
-        } catch (error) {}
-    });
-
-    switchAccount = flow(function* (accountItem: Account, callback: (success: boolean) => void) {
-        try {
-            const { code, data } = yield singerRequest('apiSwitchLogin', accountItem);
-            if (code === 0 && data) {
-                const { token } = data;
-                Storage.save('authorization', token);
-                Storage.save('userInfo', JSON.stringify(data));
-                UserInfoStore.setUserInfo(data);
-                callback?.(true);
-            } else {
-                callback?.(false);
-            }
-        } catch (error) {
-            callback?.(false);
-        }
     });
 }
 

@@ -25,7 +25,7 @@ const removeEmpty = (params: object) => {
     if (params && Object.prototype.toString.call(params) === '[object Object]') {
         const obj = Object.create(params);
         for (const [key, value] of Object.entries(obj)) {
-            if (value === '' || value == null || value === undefined) {
+            if (value === '' || !value) {
                 delete obj[key];
             }
         }
@@ -33,24 +33,83 @@ const removeEmpty = (params: object) => {
     return params;
 };
 
-/**
- * 提取文件名.
- * @param response axios的response
- * @description 从reponse header的content-disposition中提取文件名.
- */
-const extractFilenameFromResponseHeader = (response: any) => {
-    // content-disposition: "attachment; filename=xxxx.docx;"
-    const contentDisposition = response.headers['content-disposition'];
-    const patt = new RegExp('filename=([^;]+\\.[^\\.;]+);*');
-    const result = patt.exec(contentDisposition);
-    let filename = '';
+// 当前是否处于刷新token过程中
+let isRefreshToken = false;
 
-    if (result) {
-        filename = result.length > 0 ? result[1] : '';
+// 在刷新token过程中，缓存需要重发的请求的数组
+let subscriber: any[] = [];
+
+// 记录上一次刷新token的时间
+// 正常情况下，一个短token的时效有30分钟～2个小时不等，
+// 如果在5秒内连续出现两次token过期，那视为异常，直接跳登陆
+let refreshTokenTime: number = 0;
+
+// 获取到新的token后，遍历subscriber，重发请求
+const onAccessTokenFetch = () => {
+    subscriber.forEach(callback => {
+        callback();
+    });
+    subscriber = [];
+};
+
+const refreshTokenRequest = (error: any) => {
+    const { url: requestUrl, headers: requestHeader } = error.config;
+
+    if (requestUrl.includes('/auth/refresh-token')) {
+        message.error('登录已过期，请重新登录');
+        emit('tokenTimeout');
+        return Promise.reject(error);
+    } else {
+        const token = Storage.load('authorization');
+        const refreshToken = Storage.load('refreshToken');
+        if (!token || !refreshToken) {
+            message.error('登录已过期，请重新登录');
+            emit('tokenTimeout');
+            return Promise.reject(error);
+        }
+        return authSphereRequest(
+            'refreshAccessToken',
+            { clientType: 'SINGER_PLUS_WEB', refreshToken },
+            { 'Content-Type': 'application/json' },
+        )
+            //@ts-ignore
+            .then(async ({ code, data }) => {
+                if (code === 0 && data) {
+                    if (!refreshTokenTime) {
+                        refreshTokenTime = Date.now();
+                    } else {
+                        if (Date.now() - refreshTokenTime < 5000) {
+                            refreshTokenTime = 0;
+                            message.error('登录已过期，请重新登录');
+                            emit('tokenTimeout');
+                            return Promise.reject(error);
+                        } else {
+                            refreshTokenTime = Date.now();
+                        }
+                    }
+
+                    const { accessToken, refreshToken } = data;
+                    Storage.save('authorization', accessToken);
+                    Storage.save('refreshToken', refreshToken);
+
+                    delete requestHeader.authorization;
+                    onAccessTokenFetch();
+                    isRefreshToken = false;
+                } else {
+                    message.error('登录已过期，请重新登录');
+                    emit('tokenTimeout');
+                    return Promise.reject(error);
+                }
+            })
+            .catch(() => {
+                message.error('登录已过期，请重新登录');
+                emit('tokenTimeout');
+                return Promise.reject(error);
+            })
+            .finally(() => {
+                isRefreshToken = false;
+            });
     }
-    // 解码之前尝试去除空格和双引号
-    // content-disposition: "attachment; filename=\"xxxx.docx\";"
-    return decodeURIComponent(filename.trim().replace(new RegExp('"', 'g'), ''));
 };
 
 /**
@@ -127,8 +186,29 @@ export const createAxios = (config: AxiosRequestConfig = {}, authKey = 'authoriz
                         if (status === 400) {
                             message.error(errorResponseData.message || '接口参数异常');
                         } else if (status === 401) {
-                            message.error('登录已过期，请重新登录');
-                            emit('tokenTimeout');
+                            // message.error('登录已过期，请重新登录');
+                            // emit('tokenTimeout');
+
+                            const {
+                                baseURL: requestBaseUrl,
+                                url: requestUrl,
+                                method: requestMethod,
+                                headers: requestHeader,
+                                params: requestParams,
+                                data: requestData,
+                            } = error.config;
+                            const retryTokenRequest = new Promise(resolve => {
+                                subscriber.push(() => {
+                                    resolve(
+                                        getRequest(requestBaseUrl)(requestUrl, requestMethod === 'post' ? requestData : requestParams, requestHeader),
+                                    );
+                                });
+                            });
+                            if (!isRefreshToken) {
+                                refreshTokenRequest(error);
+                            }
+                            isRefreshToken = true;
+                            return retryTokenRequest;
                         } else if (status === 403) {
                             message.error('无访问权限');
                         } else {
@@ -156,6 +236,22 @@ export type APIType = keyof typeof api;
  * @param url 请求域名
  */
 export const requestFactory = (baseURL: string) => {
+    const mockGet = (url: string, params?: any) => {
+        const instance = Axios.create({});
+        instance.interceptors.response.use((response) => {
+            return response?.data || response || {};
+        });
+        return instance.get(url, { params });
+    };
+
+    const mockPost = (url: string, data?: any) => {
+        const instance = Axios.create({});
+        instance.interceptors.response.use((response) => {
+            return response?.data || response || {};
+        });
+        return instance.post(url, data);
+    };
+    
     const sendRequest = <T = any>(
         name: string,
         data: any = {},
@@ -254,25 +350,25 @@ export const requestFactory = (baseURL: string) => {
         }
     };
 
-    const mockGet = (url: string, params?: any) => {
-        const instance = Axios.create({});
-        instance.interceptors.response.use((response) => {
-            return response?.data || response || {};
-        });
-        return instance.get(url, { params });
-    };
-
-    const mockPost = (url: string, data?: any) => {
-        const instance = Axios.create({});
-        instance.interceptors.response.use((response) => {
-            return response?.data || response || {};
-        });
-        return instance.post(url, data);
-    };
+    
 
     return sendRequest;
 };
 
 export const request = requestFactory(BASE_URL);
+export const authSphereRequest = requestFactory(AUTH_SPHERE);
+
+// 根据域名，使用不同的请求对象
+const getRequest = (url: string) => {
+    if (!url) {
+        return request;
+    }
+    if (url.includes(BASE_URL)) {
+        return request;
+    } else if (url.includes(AUTH_SPHERE)) {
+        return authSphereRequest;
+    }
+    return request;
+};
 
 export default request;

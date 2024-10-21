@@ -36,3 +36,4 @@ type UserInfo = {
 };
 
 declare const BASE_URL: string;
+declare const AUTH_SPHERE: string;
