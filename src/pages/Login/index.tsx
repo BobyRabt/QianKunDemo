@@ -1,4 +1,3 @@
-import logo from '@/assets/logo_pro.png';
 import GlobalStore from '@/store/GlobalStore';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import { Button, Checkbox, Form, Input, message } from 'antd';
@@ -100,7 +99,7 @@ const Login = observer(() => {
         <Form form={form}>
             <div className={styles.container}>
                 <div className={styles.banner}>
-                    <img src={logo} />
+                    <img src={''} />
                 </div>
                 <div className={styles.contentWrapper}>
                     <div className={styles.loginContainer}>

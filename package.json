@@ -1,9 +1,16 @@
 {
+    "version": "1.0.0",
     "private": true,
     "author": "lzh <1329931443@qq.com>",
     "scripts": {
         "build": "max build",
+        "build:pre": "cross-env UMI_ENV=pre NODE_OPTIONS=--max_old_space_size=8192 max build",
+        "build:prod": "cross-env UMI_ENV=prod NODE_OPTIONS=--max_old_space_size=8192 max build",
+        "build:test": "cross-env UMI_ENV=test NODE_OPTIONS=--max_old_space_size=8192 max build",
         "dev": "max dev",
+        "dev:pre": "cross-env UMI_ENV=pre NODE_OPTIONS=--max_old_space_size=8192 PORT=8001 max dev",
+        "dev:prod": "cross-env UMI_ENV=prod NODE_OPTIONS=--max_old_space_size=8192 PORT=8001 max dev",
+        "dev:test": "cross-env UMI_ENV=test NODE_OPTIONS=--max_old_space_size=8192 PORT=8001 max dev",
         "format": "prettier --cache --write .",
         "postinstall": "max setup",
         "prepare": "husky",
@@ -22,9 +29,11 @@
         "@umijs/max": "^4.3.24",
         "antd": "^5.21.3",
         "axios": "^1.7.7",
+        "cross-env": "^7.0.3",
         "mobx-react-lite": "^4.0.7"
     },
     "devDependencies": {
+        "@types/lodash": "^4.17.12",
         "@types/react": "^18.0.33",
         "@types/react-dom": "^18.0.11",
         "husky": "^9",

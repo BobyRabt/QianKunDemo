@@ -1,6 +1,7 @@
 import { defineConfig } from '@umijs/max';
 
 export default defineConfig({
+    title: '总部运营中心',
     antd: {},
     access: {},
     model: {},
@@ -13,6 +14,8 @@ export default defineConfig({
     qiankun: {
         master: {},
     },
+    history: { type: 'hash' },
+    hash: true,
     routes: [
         {
             path: '/',
@@ -23,11 +26,11 @@ export default defineConfig({
             path: '/home',
             component: './Home',
         },
-        // {
-        //     name: '登录',
-        //     path: '/login',
-        //     component: './Login',
-        // },
+        {
+            name: '登录',
+            path: '/login',
+            component: './Login',
+        },
         {
             name: '企业互联',
             path: '',
@@ -51,4 +54,22 @@ export default defineConfig({
     ],
     npmClient: 'npm',
     scripts: [`https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js`],
+    // chainWebpack: function (config) {
+    //     config.merge({
+    //         optimization: {
+    //             splitChunks: {
+    //                 chunks: 'all',
+    //                 minChunks: 2,
+    //                 automaticNameDelimiter: '.',
+    //                 cacheGroups: {
+    //                     vendor: {
+    //                         name: 'vendors',
+    //                         test: /[\\/]node_modules[\\/]/,
+    //                         priority: 10,
+    //                     },
+    //                 },
+    //             },
+    //         },
+    //     });
+    // },
 });

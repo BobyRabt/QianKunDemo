@@ -1,0 +1,278 @@
+import api from '@/api';
+import UserInfoStore from '@/store/UserInfoStore';
+import { emit } from '@/utils/event';
+import * as Storage from '@/utils/storage';
+import { message } from 'antd';
+import Axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
+import qs from 'query-string';
+import { version } from '../../package.json';
+
+export interface CancelPromise<T> extends Promise<T> {
+    cancel: (message?: string) => void;
+}
+
+export interface ResponseDateType<T = any> {
+    code: number;
+    data: T;
+    message: string;
+}
+
+/**
+ * 移除post或get请求参数中的值为空字符的，key-value
+ * @param params 输入对象
+ */
+const removeEmpty = (params: object) => {
+    if (params && Object.prototype.toString.call(params) === '[object Object]') {
+        const obj = Object.create(params);
+        for (const [key, value] of Object.entries(obj)) {
+            if (value === '' || value == null || value === undefined) {
+                delete obj[key];
+            }
+        }
+    }
+    return params;
+};
+
+/**
+ * 提取文件名.
+ * @param response axios的response
+ * @description 从reponse header的content-disposition中提取文件名.
+ */
+const extractFilenameFromResponseHeader = (response: any) => {
+    // content-disposition: "attachment; filename=xxxx.docx;"
+    const contentDisposition = response.headers['content-disposition'];
+    const patt = new RegExp('filename=([^;]+\\.[^\\.;]+);*');
+    const result = patt.exec(contentDisposition);
+    let filename = '';
+
+    if (result) {
+        filename = result.length > 0 ? result[1] : '';
+    }
+    // 解码之前尝试去除空格和双引号
+    // content-disposition: "attachment; filename=\"xxxx.docx\";"
+    return decodeURIComponent(filename.trim().replace(new RegExp('"', 'g'), ''));
+};
+
+/**
+ * 创建axios实例对象
+ * 添加拦截器处理authorization
+ * @param config axios配置对象
+ */
+export const createBaseAxios = (
+    config: AxiosRequestConfig = {},
+    authKey = 'authorization',
+): AxiosInstance => {
+    const instance = Axios.create({
+        timeout: 30 * 1000,
+        timeoutErrorMessage: '请求超时，请稍后再试',
+        ...config,
+    });
+
+    // 处理token
+    instance.interceptors.request.use((conf) => {
+        // 处理token
+        const authorization = Storage.load('authorization');
+        if (authorization && authorization !== 'null') {
+            if (!conf.headers.authorization) {
+                conf.headers = Object.assign({}, conf.headers, {
+                    authorization: authorization,
+                });
+            }
+        }
+        return conf;
+    });
+
+    instance.interceptors.response.use((response) => {
+        // 处理导出下载文件
+        // if (response?.config?.url?.includes('export')) {
+        //     fileDownload(response.data, extractFilenameFromResponseHeader(response));
+        //     return true;
+        // }
+        const data = (response && response.data) || {};
+        const { [authKey]: authorization } = (response && response.headers) || {};
+        // 把authorization挂在到data上
+        if (authorization) {
+            data.authorization = authorization;
+        }
+        return data;
+    });
+
+    return instance;
+};
+
+/**
+ * 创建axios实例对象
+ * 添加拦截器处理相应异常流程
+ * @param config
+ * @param authKey
+ */
+export const createAxios = (config: AxiosRequestConfig = {}, authKey = 'authorization') => {
+    const instance = createBaseAxios(config, authKey);
+
+    // 响应中间处理层
+    instance.interceptors.response.use(
+        (response) => response,
+        (error) => {
+            const errorResponse = error.response;
+            if (Axios.isCancel(error)) {
+                return;
+            }
+            if (errorResponse) {
+                const status = errorResponse.status;
+                if (status >= 500) {
+                    message.error('网络异常，请稍后再试！');
+                } else {
+                    const errorResponseData = errorResponse.data;
+                    if (errorResponseData) {
+                        if (status === 400) {
+                            message.error(errorResponseData.message || '接口参数异常');
+                        } else if (status === 401) {
+                            message.error('登录已过期，请重新登录');
+                            emit('tokenTimeout');
+                        } else if (status === 403) {
+                            message.error('无访问权限');
+                        } else {
+                            message.error('网络异常，请稍后再试！');
+                        }
+                    } else {
+                        message.error('网络异常，请稍后再试！');
+                    }
+                }
+            } else {
+                message.error('网络异常，请稍后再试！');
+            }
+            return Promise.reject(error);
+        },
+    );
+    return instance;
+};
+
+export type APIType = keyof typeof api;
+
+/**
+ * 为了兼容原来生命式到api定义方式和接口定义，并兼动态请求到不同到域，
+ * 目前使用了一个高阶函数实现了网络请求工厂方法
+ * 注意，原来API设计在post请求时，不支持同时使用params和body
+ * @param url 请求域名
+ */
+export const requestFactory = (baseURL: string) => {
+    const sendRequest = <T = any>(
+        name: string,
+        data: any = {},
+        header?: any,
+        requestMethod?: string,
+    ) => {
+        let method = requestMethod || 'get';
+        let url = name;
+
+        const apiConfig = (api as any)[name] as ApiConfig;
+        if (apiConfig?.mock) {
+            if (apiConfig.method === 'get') {
+                return mockGet(apiConfig.url, data);
+            } else if (apiConfig.method === 'post') {
+                return mockPost(apiConfig.url, data);
+            }
+        }
+
+        if (apiConfig) {
+            url = apiConfig.url;
+            method = apiConfig.method;
+        }
+
+        // 默认使用json，如果需要使用form，可以在header中指定
+        const contentType = 'application/json; charset=UTF-8';
+
+        let headers: any = {
+            'Content-Type': contentType,
+            'zp-sys-name': 'zy-pc',
+            'zp-sys-ver': version,
+        };
+        // 针对旗舰版和集团版添加两个header，用于灰度
+        if (UserInfoStore.userInfo?.appType === 'SINGER_ULTRA_WEB') {
+            headers['cid'] = UserInfoStore.userInfo?.cid;
+        } else if (UserInfoStore.userInfo?.appType === 'SINGER_PLUS_WEB') {
+            headers['sgId'] = UserInfoStore.userInfo?.sgId;
+        }
+
+        if (header) {
+            headers = Object.assign({}, headers, header);
+        }
+
+        const instance = createAxios({
+            headers,
+            baseURL,
+            transformRequest: (_data, _headers) => {
+                // 获取网络请求到Content-Type
+                const ct =
+                    _headers['Content-Type'] ||
+                    _headers.post['Content-Type'] ||
+                    _headers.put['Content-Type'] ||
+                    _headers.patch['Content-Type'];
+                // 如果请求指定为form，则使用qs拼装一下
+                if (ct === 'application/x-www-form-urlencoded') {
+                    return qs.stringify(_data);
+                }
+                return JSON.stringify(_data);
+            },
+        });
+
+        const params = ['get', 'delete'].includes(method.toLowerCase()) ? 'params' : 'data';
+
+        let canceler: (message?: string) => void;
+
+        const request = instance.request({
+            url,
+            // @ts-ignore
+            method,
+            headers,
+            [params]: removeEmpty(data),
+            cancelToken: new Axios.CancelToken((cancel) => {
+                canceler = cancel;
+            }),
+        }) as CancelPromise<ResponseDateType<T>>;
+
+        request.cancel = (message?: string) => {
+            canceler && canceler(message);
+        };
+
+        return request;
+    };
+
+    sendRequest.queryAPI = async <T = any>(
+        apiName: APIType,
+        params: any,
+        cb?: (data: T) => void,
+    ) => {
+        try {
+            // @ts-ignore
+            const { code, data } = await sendRequest<T>(apiName, params);
+            if (code === 0) {
+                cb?.(data);
+            }
+        } catch (error) {
+            console.log(error);
+        }
+    };
+
+    const mockGet = (url: string, params?: any) => {
+        const instance = Axios.create({});
+        instance.interceptors.response.use((response) => {
+            return response?.data || response || {};
+        });
+        return instance.get(url, { params });
+    };
+
+    const mockPost = (url: string, data?: any) => {
+        const instance = Axios.create({});
+        instance.interceptors.response.use((response) => {
+            return response?.data || response || {};
+        });
+        return instance.post(url, data);
+    };
+
+    return sendRequest;
+};
+
+export const request = requestFactory(BASE_URL);
+
+export default request;
