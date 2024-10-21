@@ -1,17 +1,36 @@
+import { IconFont } from '@/components';
 import type { MenuProps } from 'antd';
 import { action, makeAutoObservable } from 'mobx';
 import UserInfoStore from './UserInfoStore';
 
 type MenuItem = Required<MenuProps>['items'][number];
 
+const getItem = (
+    label: React.ReactNode,
+    key: React.Key,
+    icon?: React.ReactNode,
+    children?: MenuItem[],
+): MenuItem => {
+    return {
+        key,
+        icon,
+        children,
+        label,
+    } as MenuItem;
+};
+
 class GlobalStore {
-    menuItems: MenuProps['items'] = [];
+    menuItems: MenuProps['items'] = [
+        getItem('下游企业', '', <IconFont type='icon-kehuguanxi' />),
+        getItem('商品管理', '', <IconFont type='icon-kehuguanxi' />),
+        getItem('渠道管理', '', <IconFont type='icon-kehuguanxi' />),
+    ];
 
     // 根据登录应用类型，返回左右Menu菜单
     getMenuItems = () => {
-        if (!UserInfoStore.userInfo) {
-            return [];
-        }
+        // if (!UserInfoStore.userInfo) {
+        //     return [];
+        // }
         return this.menuItems;
     };
 
