@@ -125,7 +125,7 @@ const Login = observer(() => {
                     <div className={styles.loginContainer}>
                         <div className={styles.loginForm}>
                             <div className={styles.title}>您好</div>
-                            <div className={styles.title}>欢迎登录舟易</div>
+                            <div className={styles.title}>欢迎登录总部运营中心</div>
                             <Form.Item
                                 label=''
                                 name='phone'
