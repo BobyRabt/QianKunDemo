@@ -1,18 +1,20 @@
 import { action, observable } from 'mobx';
+import { emit } from '@/utils/event';
 
 class UserInfoStore {
-    @observable userInfo: UserInfo | undefined = undefined;
+    @observable tenant: Tenant | null = null;
 
-    @observable accountList: Account[] = [];
+    @observable userInfo: UserInfo | undefined = undefined;
 
     @action
     setUserInfo = (_userInfo: UserInfo) => {
         this.userInfo = _userInfo;
+        emit('updateUserInfo', _userInfo);
     };
 
     @action
-    setAccountList = (_list: Account[]) => {
-        this.accountList = _list;
+    setTenant = (_tenant: Tenant) => {
+        this.tenant = _tenant;
     };
 }
 

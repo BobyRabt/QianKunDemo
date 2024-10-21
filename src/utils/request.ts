@@ -283,12 +283,10 @@ export const requestFactory = (baseURL: string) => {
             'zp-sys-name': 'zy-pc',
             'zp-sys-ver': version,
         };
-        // 针对旗舰版和集团版添加两个header，用于灰度
-        if (UserInfoStore.userInfo?.appType === 'SINGER_ULTRA_WEB') {
-            headers['cid'] = UserInfoStore.userInfo?.cid;
-        } else if (UserInfoStore.userInfo?.appType === 'SINGER_PLUS_WEB') {
-            headers['sgId'] = UserInfoStore.userInfo?.sgId;
-        }
+        // 统一header
+        headers['sgId'] = UserInfoStore.tenant?.id;
+        headers['tenant_id'] = UserInfoStore.tenant?.id;
+        headers['tenant_type'] = UserInfoStore.tenant?.systemType;
 
         if (header) {
             headers = Object.assign({}, headers, header);

@@ -9,6 +9,7 @@ export default {
         url: '/auth/phone/login',
         method: 'post',
     },
+    // 登出
     starShipLogout: {
         url: '/auth/phone/logout',
         method: 'post',

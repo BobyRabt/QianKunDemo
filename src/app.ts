@@ -1,5 +1,11 @@
 // 运行时配置
 
+import { useEffect, useState, useCallback } from "react";
+import UserInfoStore from "./store/UserInfoStore";
+import * as Storage from '@/utils/storage';
+import { listen, unlisten } from '@/utils/event';
+
+
 // 全局初始化数据配置，用于 Layout 用户信息和权限初始化
 // 更多信息见文档：https://umijs.org/docs/api/runtime-config#getinitialstate
 export async function getInitialState(): Promise<{ name: string }> {
@@ -43,3 +49,35 @@ export const qiankun = {
         },
     ],
 };
+
+
+// src/app.ts
+export const useQiankunStateForSlave = () => {
+    const [globalState, setGlobalState] = useState<any>({
+        authorization: '',
+        refreshToken: '',
+        userInfo: UserInfoStore.userInfo,
+    });
+
+    const handlerUserInfo = useCallback(() => {
+        if (UserInfoStore.userInfo) {
+            setGlobalState({
+                userInfo: UserInfoStore.userInfo,
+                authorization: Storage.load('authorization'),
+                refreshToken: Storage.load('refreshToken'),
+            });
+        }
+    }, []);
+
+    useEffect(() => {
+        listen('updateUserInfo', handlerUserInfo);
+        return () => {
+            unlisten('updateUserInfo', handlerUserInfo);
+        }
+    }, []);
+
+    return {
+        globalState,
+        setGlobalState,
+    };
+}

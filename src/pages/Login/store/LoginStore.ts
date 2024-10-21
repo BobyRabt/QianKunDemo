@@ -1,5 +1,5 @@
 import UserInfoStore from '@/store/UserInfoStore';
-import request from '@/utils/request';
+import request, { authSphereRequest } from '@/utils/request';
 import * as Storage from '@/utils/storage';
 import { message } from 'antd';
 import { flow, makeAutoObservable, runInAction } from 'mobx';
@@ -39,8 +39,9 @@ class LoginStore {
             if (this.countDownTime !== 0) {
                 return;
             }
-            const { code, message: msg } = yield request('getVerifyCode', {
-                captchaVerify: params,
+            const { code, message: msg } = yield authSphereRequest('getVerifyCode', {
+                aliCaptchaVerify: params,
+                clientType: 'SINGER_PLUS_WEB',
                 phone: this.phone,
             });
             if (code === 0) {
@@ -60,14 +61,13 @@ class LoginStore {
             } else if (code === 10011) {
                 // 验证码校验失败
                 callback?.(false);
-            } else if (code === 30101011) {
+            } else if (code === 10080) {
                 // 验证码发送失败
                 message.error(msg);
                 callback?.(true);
             } else {
                 callback?.(true);
             }
-            console.log('###滑块验证返回code及message', code, msg);
         } catch (e) {
             callback?.(false);
         }
@@ -81,21 +81,46 @@ class LoginStore {
             this.loginLoading = true;
             const params = {
                 phone: this.phone,
-                code: this.shortCode,
-                app: 'SINGER_PLUS_WEB',
+                smsCode: this.shortCode,
+                clientType: 'SINGER_PLUS_WEB',
             };
-            const { code, data } = yield request('starShipLogin', params);
-            if (code === 0) {
-                const { token } = data;
-                Storage.save('authorization', token);
-                Storage.save('userInfo', JSON.stringify(data));
-                UserInfoStore.setUserInfo(data);
+            const { code, data } = yield authSphereRequest('starShipLogin', params);
+            if (code === 0 && data) {
+                const { accessToken, refreshToken } = data;
+                Storage.save('authorization', accessToken);
+                Storage.save('refreshToken', refreshToken);
                 callback?.(true);
             }
         } catch (e) {
             callback?.(false);
         } finally {
             this.loginLoading = false;
+        }
+    });
+
+    getTenantList = flow(function* (this: LoginStore, callback: (tenants: Tenant[]) => void) {
+        try {
+            const params = {
+                systemTypes: ['SINGER_PLUS'],
+            };
+            const { code, data } = yield authSphereRequest('tenantList', params);
+            if (code === 0 && data) {
+                callback?.(data);
+            }
+        } catch (e) {
+            callback?.([]);
+        }
+    });
+
+    getUserInfo = flow(function* (this: LoginStore, callback: (info: UserInfo | null) => void) {
+        try {
+            this.loginLoading = true;
+            const { code, data } = yield request('getSingerPlusUserInfo', {});
+            if (code === 0) {
+                callback?.(data);
+            }
+        } catch (e) {
+            callback?.(null);
         }
     });
 

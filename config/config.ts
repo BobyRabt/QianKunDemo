@@ -25,6 +25,7 @@ export default defineConfig({
             name: '首页',
             path: '/home',
             component: './Home',
+            wrappers: ['@/layouts/auth'],
         },
         {
             name: '登录',

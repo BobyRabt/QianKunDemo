@@ -1,6 +1,8 @@
 declare module '*.css';
 declare module '*.less';
 declare module '*.png';
+declare module '*.jpg';
+declare module '*.jpeg';
 declare module '*.svg' {
     export function ReactComponent(props: React.SVGProps<SVGSVGElement>): React.ReactElement;
     const url: string;
@@ -26,14 +28,20 @@ type Tab = {
 type UserInfo = {
     id: number;
     sgId: number;
-    cid: number;
-    uid: number;
     username: string;
     realName: string;
     avatar: string;
     userType: 'DEVELOP' | 'CUSTOMER';
-    appType: APP_TYPE;
+    expireAt: string;
+    rowState: 'ON' | 'OFF';
 };
+
+// 租户类型
+type Tenant = {
+    id: number;
+    name: string;
+    systemType: 'SINGER' | 'SINGER_PLUS';
+}
 
 declare const BASE_URL: string;
 declare const AUTH_SPHERE: string;

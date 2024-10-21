@@ -6,6 +6,8 @@ import { useEffect } from 'react';
 import { history } from 'umi';
 import styles from './index.less';
 import LoginStore from './store/LoginStore';
+import UserInfoStore from '@/store/UserInfoStore';
+import * as Storage from '@/utils/storage';
 
 message.config({
     top: 200,
@@ -25,7 +27,7 @@ const Login = observer(() => {
         captcha = instance;
     };
 
-    const captchaVerifyCallback = async (captchaVerifyParam: any) => {
+    const captchaVerifyCallback = async (captchaVerifyParam: string) => {
         let captchaResult = true;
         const params = JSON.parse(captchaVerifyParam);
         await LoginStore.getShortCode(params, (success: boolean) => {
@@ -37,7 +39,7 @@ const Login = observer(() => {
     };
 
     // 验证通过后调用
-    const onBizResultCallback = (bizResult) => {
+    const onBizResultCallback = (bizResult: any) => {
         console.log('onBizResultCallback', bizResult);
     };
 
@@ -81,9 +83,27 @@ const Login = observer(() => {
                 LoginStore.login((success: boolean) => {
                     if (success) {
                         LoginStore.stopLoop();
-                        history.replace({
-                            pathname: '/home',
-                            search: `tab=${GlobalStore.getDefaultMenuKey()}`,
+
+                        LoginStore.getTenantList((tenants: Tenant[]) => {
+                            if (tenants?.length) {
+                                UserInfoStore.setTenant(tenants[0]);
+                                LoginStore.getUserInfo((userInfo: UserInfo | null) => {
+                                    if (userInfo) {
+                                        Storage.save('userInfo', JSON.stringify(userInfo));
+                                        UserInfoStore.setUserInfo(userInfo);
+
+                                        setTimeout(() => {
+                                            history.replace({
+                                                pathname: '/home',
+                                            });
+                                        }, 300);
+                                    } else {
+                                        message.error('获取用户信息失败');
+                                    }
+                                });
+                            } else {
+                                message.error('无可用账号');
+                            }
                         });
                     } else {
                         message.error('登录失败，请稍后再试！');
