@@ -86,12 +86,8 @@ const Login = observer(() => {
 
                         LoginStore.getTenantList((tenants: Tenant[]) => {
                             if (tenants?.length) {
-                                UserInfoStore.setTenant(tenants[0]);
                                 LoginStore.getUserInfo((userInfo: UserInfo | null) => {
                                     if (userInfo) {
-                                        Storage.save('userInfo', JSON.stringify(userInfo));
-                                        UserInfoStore.setUserInfo(userInfo);
-
                                         setTimeout(() => {
                                             history.replace({
                                                 pathname: '/home',

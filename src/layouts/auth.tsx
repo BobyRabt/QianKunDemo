@@ -6,6 +6,12 @@ import { listen } from '@/utils/event';
 import UserInfoStore from '@/store/UserInfoStore';
 
 export default () => {
+    if (!UserInfoStore.tenant) {
+        const cacheTenant = Storage.load('tenant');
+        if (cacheTenant) {
+            UserInfoStore.setTenant(JSON.parse(cacheTenant));
+        }
+    }
     if (!UserInfoStore.userInfo) {
         const cacheUser = Storage.load('userInfo');
         if (cacheUser) {

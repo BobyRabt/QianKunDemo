@@ -292,7 +292,7 @@ export const requestFactory = (baseURL: string) => {
         // 统一header
         headers['sgId'] = UserInfoStore.tenant?.id;
         headers['tenant_id'] = UserInfoStore.tenant?.id;
-        headers['tenant_type'] = UserInfoStore.tenant?.systemType;
+        headers['tenant_type'] = UserInfoStore.tenant?.tenantType;
 
         if (header) {
             headers = Object.assign({}, headers, header);

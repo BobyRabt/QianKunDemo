@@ -140,13 +140,13 @@ const Enterprise = () => {
 
     const onMenuClick: MenuProps['onClick'] = (e) => {
         // setSearchParams({ tab: e.key });
-        const find = tabs.find((i) => i.key === e.key);
+        const find = tabs.find((i) => i.key === e?.key);
         if (find) {
             setActiveTabKey(find.key);
         } else {
             addTab(e.key, {});
         }
-        setActiveMenuKey(e.key);
+        setActiveMenuKey(e?.key);
     };
 
     const remove = (targetKey: TargetKey) => {

@@ -54,15 +54,17 @@ export const useQiankunStateForSlave = () => {
     const [globalState, setGlobalState] = useState<any>({
         authorization: '',
         refreshToken: '',
+        tenant: UserInfoStore.tenant,
         userInfo: UserInfoStore.userInfo,
     });
 
     const handlerUserInfo = useCallback(() => {
         if (UserInfoStore.userInfo) {
             setGlobalState({
-                userInfo: UserInfoStore.userInfo,
                 authorization: Storage.load('authorization'),
                 refreshToken: Storage.load('refreshToken'),
+                tenant: UserInfoStore.tenant,
+                userInfo: UserInfoStore.userInfo,
             });
         }
     }, []);

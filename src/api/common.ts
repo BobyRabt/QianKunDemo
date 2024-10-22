@@ -11,12 +11,12 @@ export default {
     },
     // 登出
     starShipLogout: {
-        url: '/auth/phone/logout',
+        url: '/auth/logout',
         method: 'post',
     },
     // 获取租户列表
     tenantList: {
-        url: '/api/tenant/list-by-systems',
+        url: '/api/tenant/list-by-tenant-type',
         method: 'post',
     },
     // 获取舟易（旗舰版，专业版）用户信息

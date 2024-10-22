@@ -8,6 +8,7 @@ class UserInfoStore {
 
     @action
     setUserInfo = (_userInfo: UserInfo) => {
+        console.log(`## 设置userInfo=${JSON.stringify(_userInfo)}`);
         if (!_userInfo) {
             return;
         }
@@ -17,6 +18,7 @@ class UserInfoStore {
 
     @action
     setTenant = (_tenant: Tenant) => {
+        console.log(`## 设置tenant=${JSON.stringify(_tenant)}`);
         this.tenant = _tenant;
     };
 }

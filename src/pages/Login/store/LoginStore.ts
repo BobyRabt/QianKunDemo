@@ -90,6 +90,8 @@ class LoginStore {
                 Storage.save('authorization', accessToken);
                 Storage.save('refreshToken', refreshToken);
                 callback?.(true);
+            } else {
+                callback?.(false);
             }
         } catch (e) {
             callback?.(false);
@@ -101,12 +103,15 @@ class LoginStore {
     getTenantList = flow(function* (this: LoginStore, callback: (tenants: Tenant[]) => void) {
         try {
             const params = {
-                systemTypes: ['SINGER_PLUS'],
-                clientType: 'SINGER_PLUS_WEB',
+                tenantTypes: ['SINGER_PLUS'],
             };
             const { code, data } = yield authSphereRequest('tenantList', params);
-            if (code === 0 && data) {
+            if (code === 0 && data?.length) {
+                UserInfoStore.setTenant(data[0]);
+                Storage.save('tenant', JSON.stringify(data[0]));
                 callback?.(data);
+            } else {
+                callback?.([]);
             }
         } catch (e) {
             callback?.([]);
@@ -115,10 +120,13 @@ class LoginStore {
 
     getUserInfo = flow(function* (this: LoginStore, callback: (info: UserInfo | null) => void) {
         try {
-            this.loginLoading = true;
             const { code, data } = yield request('getSingerPlusUserInfo', {});
             if (code === 0) {
+                Storage.save('userInfo', JSON.stringify(data));
+                UserInfoStore.setUserInfo(data);
                 callback?.(data);
+            } else {
+                callback?.(null);
             }
         } catch (e) {
             callback?.(null);

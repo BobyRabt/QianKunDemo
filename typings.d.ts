@@ -41,7 +41,7 @@ type UserInfo = {
 type Tenant = {
     id: number;
     name: string;
-    systemType: 'SINGER' | 'SINGER_PLUS';
+    tenantType: 'TV' | 'SINGER' | 'SINGER_ULTRA' | 'SINGER_PLUS';
 }
 
 declare const BASE_URL: string;
