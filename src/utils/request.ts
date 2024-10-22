@@ -46,7 +46,7 @@ let refreshTokenTime: number = 0;
 
 // 获取到新的token后，遍历subscriber，重发请求
 const onAccessTokenFetch = () => {
-    subscriber.forEach(callback => {
+    subscriber.forEach((callback) => {
         callback();
     });
     subscriber = [];
@@ -67,48 +67,50 @@ const refreshTokenRequest = (error: any) => {
             emit('tokenTimeout');
             return Promise.reject(error);
         }
-        return authSphereRequest(
-            'refreshAccessToken',
-            { clientType: 'SINGER_PLUS_WEB', refreshToken },
-            { 'Content-Type': 'application/json' },
-        )
-            //@ts-ignore
-            .then(async ({ code, data }) => {
-                if (code === 0 && data) {
-                    if (!refreshTokenTime) {
-                        refreshTokenTime = Date.now();
-                    } else {
-                        if (Date.now() - refreshTokenTime < 5000) {
-                            refreshTokenTime = 0;
-                            message.error('登录已过期，请重新登录');
-                            emit('tokenTimeout');
-                            return Promise.reject(error);
-                        } else {
+        return (
+            authSphereRequest(
+                'refreshAccessToken',
+                { clientType: 'SINGER_PLUS_WEB', refreshToken },
+                { 'Content-Type': 'application/json' },
+            )
+                //@ts-ignore
+                .then(async ({ code, data }) => {
+                    if (code === 0 && data) {
+                        if (!refreshTokenTime) {
                             refreshTokenTime = Date.now();
+                        } else {
+                            if (Date.now() - refreshTokenTime < 5000) {
+                                refreshTokenTime = 0;
+                                message.error('登录已过期，请重新登录');
+                                emit('tokenTimeout');
+                                return Promise.reject(error);
+                            } else {
+                                refreshTokenTime = Date.now();
+                            }
                         }
+
+                        const { accessToken, refreshToken } = data;
+                        Storage.save('authorization', accessToken);
+                        Storage.save('refreshToken', refreshToken);
+
+                        delete requestHeader.authorization;
+                        onAccessTokenFetch();
+                        isRefreshToken = false;
+                    } else {
+                        message.error('登录已过期，请重新登录');
+                        emit('tokenTimeout');
+                        return Promise.reject(error);
                     }
-
-                    const { accessToken, refreshToken } = data;
-                    Storage.save('authorization', accessToken);
-                    Storage.save('refreshToken', refreshToken);
-
-                    delete requestHeader.authorization;
-                    onAccessTokenFetch();
-                    isRefreshToken = false;
-                } else {
+                })
+                .catch(() => {
                     message.error('登录已过期，请重新登录');
                     emit('tokenTimeout');
                     return Promise.reject(error);
-                }
-            })
-            .catch(() => {
-                message.error('登录已过期，请重新登录');
-                emit('tokenTimeout');
-                return Promise.reject(error);
-            })
-            .finally(() => {
-                isRefreshToken = false;
-            });
+                })
+                .finally(() => {
+                    isRefreshToken = false;
+                })
+        );
     }
 };
 
@@ -197,10 +199,14 @@ export const createAxios = (config: AxiosRequestConfig = {}, authKey = 'authoriz
                                 params: requestParams,
                                 data: requestData,
                             } = error.config;
-                            const retryTokenRequest = new Promise(resolve => {
+                            const retryTokenRequest = new Promise((resolve) => {
                                 subscriber.push(() => {
                                     resolve(
-                                        getRequest(requestBaseUrl)(requestUrl, requestMethod === 'post' ? requestData : requestParams, requestHeader),
+                                        getRequest(requestBaseUrl)(
+                                            requestUrl,
+                                            requestMethod === 'post' ? requestData : requestParams,
+                                            requestHeader,
+                                        ),
                                     );
                                 });
                             });
@@ -251,7 +257,7 @@ export const requestFactory = (baseURL: string) => {
         });
         return instance.post(url, data);
     };
-    
+
     const sendRequest = <T = any>(
         name: string,
         data: any = {},
@@ -347,8 +353,6 @@ export const requestFactory = (baseURL: string) => {
             console.log(error);
         }
     };
-
-    
 
     return sendRequest;
 };

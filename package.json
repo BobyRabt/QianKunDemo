@@ -29,16 +29,21 @@
         "@umijs/max": "^4.3.24",
         "antd": "^5.21.3",
         "axios": "^1.7.7",
+        "jquery": "^3.7.1",
+        "jquery.actual": "^1.0.19",
+        "js-cookies": "^1.0.4",
         "mobx": "^6.12.3",
         "mobx-react": "^9.1.1",
-        "mobx-react-lite": "^4.0.7"
+        "mobx-react-lite": "^4.0.7",
+        "styled-components": "^6.1.9"
     },
     "devDependencies": {
+        "@types/jquery": "^3.5.31",
         "@types/lodash": "^4.17.12",
         "@types/react": "^18.0.33",
         "@types/react-dom": "^18.0.11",
-        "husky": "^9",
         "cross-env": "^7.0.3",
+        "husky": "^9",
         "lint-staged": "^13.2.0",
         "prettier": "^2.8.7",
         "prettier-plugin-organize-imports": "^3.2.2",

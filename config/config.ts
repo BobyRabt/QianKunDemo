@@ -14,6 +14,7 @@ export default defineConfig({
     qiankun: {
         master: {},
     },
+    styledComponents: {},
     history: { type: 'hash' },
     hash: true,
     routes: [

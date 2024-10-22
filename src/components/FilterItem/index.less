@@ -1,0 +1,489 @@
+@itemRight: 6px;
+@itemHeight: 26px;
+
+.wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    width: 220px;
+    border: 1px solid #d8dae2;
+    align-items: center;
+    font-size: 12px;
+    border-radius: 3px;
+    // padding: 0 6px 0 0;
+    height: @itemHeight;
+    margin: 0 10px 10px 0;
+    background-color: #ffffff;
+
+    &.highLight {
+        border: 1px solid #1755c0 !important;
+    }
+
+    .must {
+        color: red;
+    }
+
+    .label {
+        margin: 0 8px;
+        max-width: 96px;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+        color: #414555;
+    }
+
+    .comLabelBase {
+        position: absolute;
+        left: 8px;
+        // height: 15px;
+        // top: 3px;
+        color: #414555;
+        z-index: 34;
+    }
+
+    .comLabel {
+        .comLabelBase;
+    }
+
+    .comLabel_dom {
+        margin-left: 4px;
+        margin-right: 6px;
+        white-space: nowrap;
+        line-height: 20px;
+        color: #75798e;
+    }
+
+    .iconLabel {
+        margin: 0;
+        min-width: 20px;
+        color: rgba(0, 0, 0, 0.3);
+    }
+
+    .afterIcon {
+        position: absolute;
+        right: 6px;
+        // top: 4px;
+        z-index: 35;
+    }
+
+    i {
+        cursor: pointer;
+
+        &[disabled] {
+            cursor: not-allowed;
+        }
+    }
+
+    &:not([disabled]):hover {
+        border: 1px solid #1755c0;
+    }
+
+    &:not([disabled]):focus {
+        border: 1px solid #1755c0;
+        // box-shadow: 0 0 0 2px rgba(92, 106, 158, 0.2);
+    }
+
+    &[disabled] {
+        cursor: not-allowed;
+        color: #1a1c2a;
+        // background-color: #f3f2f7;
+    }
+
+    :global(.ant-form-item) {
+        flex: 1;
+        margin-bottom: 0;
+    }
+
+    :global(.ant-picker.ant-picker-disabled) {
+        background-color: #f3f2f7;
+        cursor: not-allowed;
+    }
+
+    // 输入框
+    :global(.ant-input) {
+        flex: 1;
+        border: none;
+        background: transparent;
+        font-size: 12px;
+        width: auto;
+        height: auto;
+        padding: 0 @itemRight 0 0;
+    }
+
+    :global(.ant-input-affix-wrapper) {
+        flex: 1;
+        border: none;
+        background: transparent;
+        font-size: 12px;
+        width: auto;
+        height: auto;
+        padding: 0 @itemRight 0 0;
+
+        input {
+            font-size: 12px;
+        }
+    }
+
+    :global(.ant-input-affix-wrapper:hover) {
+        border: none !important;
+    }
+
+    :global(.ant-input-affix-wrapper:focus) {
+        border: none !important;
+        box-shadow: none;
+    }
+
+    :global(.ant-input-affix-wrapper-focused) {
+        border: none !important;
+        box-shadow: none;
+    }
+
+    :global(.ant-input:hover) {
+        border: none !important;
+        box-shadow: none;
+    }
+
+    :global(.ant-input:focus) {
+        border: none !important;
+        box-shadow: none;
+    }
+
+    // 时间选择控件
+    :global(.ant-picker) {
+        flex: 1;
+        font-size: 12px;
+        border: none;
+        box-shadow: none;
+        height: 24px;
+    }
+
+    :global(.ant-picker-input > input) {
+        font-size: 12px;
+    }
+
+    :global(.ant-picker:hover) {
+        border: none !important;
+    }
+
+    :global(.ant-picker-focused) {
+        border: none !important;
+    }
+
+    :global(.ant-picker-focused) {
+        border: none;
+        box-shadow: none;
+    }
+
+    // 选择控件
+    :global(.ant-select) {
+        flex: 1;
+        font-size: 12px;
+        // min-height: 26px;
+        z-index: 10;
+    }
+
+    /********* 单选控件 v4 begin *********/
+    :global(.ant-select-single:not(.ant-select-customize-input) .ant-select-selector) {
+        background-color: transparent;
+        border: none;
+        border-radius: 0;
+        height: 26px;
+        // margin: 1px 1px 0 1px;
+        width: calc(100% - 2px);
+    }
+
+    :global(
+            .ant-select-single:not(.ant-select-customize-input)
+                .ant-select-selector
+                .ant-select-selection-search-input
+        ) {
+        height: 26px;
+    }
+
+    :global(.ant-select-single .ant-select-selector .ant-select-selection-item) {
+        line-height: 26px;
+        position: absolute;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        max-width: 120px;
+        width: 100%;
+    }
+
+    // placeholder
+    :global(.ant-select-single .ant-select-selector .ant-select-selection-placeholder) {
+        line-height: 26px;
+        text-align: left;
+    }
+
+    // 单选focus
+    :global(
+            .ant-select-focused:not(.ant-select-disabled).ant-select-single:not(
+                    .ant-select-customize-input
+                )
+                .ant-select-selector
+        ) {
+        border: none;
+        box-shadow: none;
+    }
+
+    /********* 单选控件 v4 end *********/
+    /********* 多选控件 v4 begin *********/
+    :global(.ant-select-multiple .ant-select-selector) {
+        background-color: white;
+        border: none;
+        border-radius: 0;
+        // z-index: 34;
+        padding: 0 4px;
+        box-shadow: none;
+        border-radius: 3px;
+    }
+
+    :global(.ant-select-selection-search) {
+        margin-inline-start: 0;
+    }
+
+    // 选择控件
+    :global(.ant-select-multiple) {
+        border: 1px solid #d8dae2;
+        border-radius: 3px;
+    }
+
+    :global(.ant-select-multiple:hover:not(.ant-select-disabled)) {
+        border: 1px solid #1755c0;
+        border-radius: 3px;
+    }
+
+    :global(.ant-select-multiple .ant-select-selection-item) {
+        margin-top: 1px;
+        margin-bottom: 1px;
+        height: 22px;
+    }
+
+    // placeholder
+    :global(.ant-select-multiple .ant-select-selection-placeholder) {
+        position: unset;
+        margin-top: 0;
+        transform: none;
+        text-align: left;
+    }
+
+    // focus
+    :global(
+            .ant-select-focused:not(.ant-select-disabled).ant-select-multiple:not(
+                    .ant-select-customize-input
+                )
+                .ant-select-selector
+        ) {
+        border: none;
+        box-shadow: none;
+        z-index: 35;
+    }
+
+    :global(.ant-select-multiple .ant-select-selector::after) {
+        margin: 0;
+    }
+
+    // hover的阴影
+    :global(
+            .ant-select-focused:not(.ant-select-disabled).ant-select-multiple .ant-select-selector
+        ) {
+        box-shadow: none !important;
+        border-right: 0 !important;
+        z-index: 35;
+        border: 1px solid #1755c0;
+        border-radius: 3px;
+    }
+
+    /********* 多选控件 v4 end *********/
+
+    /********* RangePicker v4 start *********/
+    :global(.ant-picker) {
+        margin-left: -8px;
+        padding-right: 6px;
+    }
+
+    :global(.ant-picker-range .ant-picker-clear) {
+        right: 6px;
+    }
+
+    /********* RangePicker v4 end *********/
+
+    :global(.ant-cascader-picker-label) {
+        font-size: 12px;
+        color: #1a1c2a;
+    }
+
+    // 选择框右侧安全距离
+    :global(.ant-select-arrow) {
+        right: @itemRight;
+        top: 13px;
+        z-index: 35;
+    }
+
+    :global(.ant-select-clear) {
+        right: 23px;
+        top: 13px;
+        z-index: 35;
+    }
+
+    :global(.ant-select-selection) {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+    }
+
+    :global(
+            .ant-select-show-search.ant-select:not(.ant-select-customize-input) .ant-select-selector
+        ) {
+        height: auto;
+        border: none;
+        min-height: 26px;
+    }
+
+    :global(.ant-select-single:not(.ant-select-customize-input) .ant-select-selector::after) {
+        line-height: inherit;
+    }
+
+    // 鼠标滑过展示的已选内容
+    .multipleSelectHoverValues {
+        position: absolute;
+        background: #ffffff;
+        box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.06);
+        border: 1px solid #d8dae2;
+        width: 220px;
+        z-index: 36;
+        top: 30px;
+        left: 80px;
+        display: flex;
+        flex-wrap: wrap;
+
+        .valueSpan {
+            margin: 1px 2px;
+        }
+    }
+
+    // 鼠标进入
+    &[cushover*='flex-start'] {
+        .coverWrapper {
+            width: 100%;
+            position: absolute;
+            top: 0;
+            background: white;
+            z-index: 35;
+        }
+
+        &:not([disabled]):hover {
+            border: none;
+        }
+
+        .comLabel {
+            .comLabelBase;
+        }
+
+        :global(.ant-select) {
+            width: 100%;
+        }
+
+        :global(.ant-select-multiple) {
+            border: 1px solid #1755c0;
+            border-radius: 3px;
+        }
+
+        // placeholder
+        :global(.ant-select-multiple .ant-select-selection-placeholder) {
+            position: unset;
+            margin-top: 0;
+            transform: none;
+            text-align: left;
+        }
+    }
+
+    // 鼠标非移入移出状态 默认状态
+    &[cushover*='normal'] {
+        height: auto;
+
+        .coverWrapper {
+            width: 100%;
+        }
+
+        &:not([disabled]):hover {
+            border: none;
+        }
+
+        .comLabel {
+            .comLabelBase;
+        }
+
+        :global(.ant-select) {
+            width: 100%;
+        }
+
+        :global(.ant-select-multiple) {
+            border: 1px solid #d8dae2;
+            border-radius: 3px;
+        }
+
+        // placeholder
+        :global(.ant-select-multiple .ant-select-selection-placeholder) {
+            position: unset;
+            margin-top: 0;
+            transform: none;
+            text-align: left;
+        }
+    }
+
+    :global(.ant-select-selection-overflow) {
+        flex: inherit;
+    }
+
+    :global(.ant-select-selection-search input) {
+        height: 20px;
+    }
+
+    :global(.ant-select-selection-search) {
+        margin-top: 0;
+    }
+
+    // 鼠标移出 都修改为center
+    &[cushover*='center'] {
+        .coverWrapper {
+            width: 100%;
+            position: absolute;
+            top: 0;
+            border: none;
+        }
+
+        .comLabel {
+            .comLabelBase;
+        }
+
+        .afterIcon {
+            z-index: 34;
+        }
+
+        // height: @itemHeight;
+
+        :global(.ant-select) {
+            width: 100%;
+        }
+
+        :global(.ant-select-selector) {
+            z-index: 33;
+        }
+
+        :global(.ant-select-arrow) {
+            z-index: 33;
+        }
+
+        :global(.ant-select-clear) {
+            z-index: 33;
+        }
+    }
+
+    :global {
+        .ant-input-clear-icon {
+            color: #00000040;
+        }
+    }
+}

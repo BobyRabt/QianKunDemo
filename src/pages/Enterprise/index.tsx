@@ -5,7 +5,7 @@ import type { MenuProps } from 'antd';
 import { Menu, Tabs } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+// import { useSearchParams } from 'react-router-dom';
 import styles from './index.less';
 
 type TargetKey = React.MouseEvent | React.KeyboardEvent | string;
@@ -13,7 +13,7 @@ type TargetKey = React.MouseEvent | React.KeyboardEvent | string;
 const Enterprise = () => {
     const [collapsed, setCollapsed] = useState<boolean>(false);
 
-    const [_, setSearchParams] = useSearchParams();
+    // const [_, setSearchParams] = useSearchParams();
 
     const { userInfo } = UserInfoStore;
 
@@ -28,7 +28,7 @@ const Enterprise = () => {
     }, []);
 
     useEffect(() => {
-        setSearchParams({ tab });
+        // setSearchParams({ tab });
 
         // @ts-ignore
         window.openTab = openTab;
@@ -45,7 +45,7 @@ const Enterprise = () => {
     }, [userInfo]);
 
     const onTabChange = (key: string) => {
-        setSearchParams({ tab: key });
+        // setSearchParams({ tab: key });
         setActiveTabKey(key);
         if (GlobalStore.isTabWithMenu(key)) {
             setActiveMenuKey(key);
@@ -69,7 +69,7 @@ const Enterprise = () => {
     const messageOpenTab = useCallback(
         (event: any) => {
             const { key, params } = event;
-            setSearchParams({ tab: key });
+            // setSearchParams({ tab: key });
             const find = tabs.find((i) => i.key === key);
             if (find) {
                 GlobalStore.removeTab(key);
@@ -92,7 +92,7 @@ const Enterprise = () => {
     const messageOpenFreeTab = useCallback(
         (event: any) => {
             const { key, title, params } = event;
-            setSearchParams({ tab: key });
+            // setSearchParams({ tab: key });
 
             const find = tabs.find((i) => i.key === key);
             if (find) {
@@ -139,7 +139,7 @@ const Enterprise = () => {
     }, [messageOpenTab, messageCloseTab]);
 
     const onMenuClick: MenuProps['onClick'] = (e) => {
-        setSearchParams({ tab: e.key });
+        // setSearchParams({ tab: e.key });
         const find = tabs.find((i) => i.key === e.key);
         if (find) {
             setActiveTabKey(find.key);

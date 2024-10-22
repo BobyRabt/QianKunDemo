@@ -1,0 +1,52 @@
+.container {
+    height: calc(100vh - 110px);
+    overflow-y: auto;
+
+    .filterContainer {
+        padding: 16px 16px 0 16px;
+    }
+
+    .optBtnWrapper {
+        display: flex;
+        justify-content: flex-end;
+        background-color: #f9f9f9;
+        border: 1px solid #d8dae2;
+        padding: 7px 10px 7px 20px;
+        margin: 0 16px 0 16px;
+
+        .importBtn {
+            height: 26px;
+            font-size: 12px;
+            border-radius: 2px;
+            background: #ffffff;
+            border-color: #1876ff;
+            color: #1876ff;
+            margin-right: 10px;
+
+            &:hover {
+                background-color: #1876ff;
+                border-color: #1876ff;
+                color: #fff;
+            }
+        }
+
+        .createBtn {
+            height: 26px;
+            font-size: 12px;
+            border-radius: 2px;
+            background: #3bc497;
+            border-color: #3bc497;
+            color: #fff;
+
+            &:hover {
+                background: #ffffff;
+                border-color: #3bc497;
+                color: #3bc497;
+            }
+        }
+    }
+
+    .tableContainer {
+        padding: 0 16px 0 16px;
+    }
+}
