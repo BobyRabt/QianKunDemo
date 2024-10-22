@@ -1,4 +1,3 @@
-import '@/override-antd.less';
 import GlobalStore from '@/store/GlobalStore';
 import UserInfoStore from '@/store/UserInfoStore';
 import { emit, listen, unlisten } from '@/utils/event';

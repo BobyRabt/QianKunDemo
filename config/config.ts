@@ -22,17 +22,17 @@ export default defineConfig({
             redirect: '/home',
         },
         {
+            name: '登录',
+            path: '/login',
+            component: './Login',
+            layout: false,
+        },
+        {
             name: '首页',
             path: '/home',
             component: './Home',
             wrappers: ['@/layouts/auth'],
             icon: 'icon-shouye',
-        },
-        {
-            name: '登录',
-            path: '/login',
-            component: './Login',
-            hideInMenu: true,
         },
         {
             name: '企业互联',

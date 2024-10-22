@@ -1,5 +1,5 @@
 // 运行时配置
-
+import titleImg from '@/assets/img/tittle.png';
 import { listen, unlisten } from '@/utils/event';
 import * as Storage from '@/utils/storage';
 import { useCallback, useEffect, useState } from 'react';
@@ -16,21 +16,25 @@ export async function getInitialState(): Promise<{ name: string; avatar: string 
 
 export const layout = () => {
     return {
-        logo: 'https://img.alicdn.com/tfs/TB1YHEpwUT1gK0jSZFhXXaAtVXa-28-27.svg',
         menu: {
             locale: false,
         },
         layout: 'top',
         fixedHeader: true,
-        token: {
-            bgLayout: '#ffffff',
-            colorBgHeader: 'linear-gradient( 270deg, #35AEFF 0%, #1876FF 100%)',
+        logout: {
+            name: '测试账号',
+            avatar: 'https://gw.alipayobjects.com/zos/antfincdn/XAosXuNZyF/BiazfanxmamNRoxxVxka.png',
+        },
+        menuHeaderRender: () => {
+            return <img style={{ width: 140, height: 25 }} src={titleImg}></img>;
         },
         contentStyle: {
             margin: 0,
             padding: 0,
+            backgroundColor: '#ffffff',
         },
-        iconfontUrl: '//at.alicdn.com/t/c/font_4623872_bb6mmso7xdq.js',
+        footerRender: false,
+        iconfontUrl: '//at.alicdn.com/t/c/font_4623872_hny225brcta.js',
     };
 };
 

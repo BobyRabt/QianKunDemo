@@ -1,5 +1,7 @@
 import { IconFont } from '@/components';
+import { allTabs } from '@/constants/tabs';
 import type { MenuProps } from 'antd';
+import { cloneDeep } from 'lodash';
 import { action, makeAutoObservable } from 'mobx';
 import UserInfoStore from './UserInfoStore';
 
@@ -21,9 +23,9 @@ const getItem = (
 
 class GlobalStore {
     menuItems: MenuProps['items'] = [
-        getItem('下游企业', '', <IconFont type='icon-kehuguanxi' />),
-        getItem('商品管理', '', <IconFont type='icon-kehuguanxi' />),
-        getItem('渠道管理', '', <IconFont type='icon-kehuguanxi' />),
+        getItem('下游企业', 'DownstreamEnterprise', <IconFont type='icon-qiye1' />),
+        getItem('商品管理', 'GoodsManagement', <IconFont type='icon-shangpin' />),
+        getItem('渠道管理', 'ChannelManagement', <IconFont type='icon-qudao' />),
     ];
 
     // 根据登录应用类型，返回左右Menu菜单
@@ -75,6 +77,39 @@ class GlobalStore {
             }
         }
         return find;
+    };
+
+    // 构建一个固定的Tab项
+    buildTab = (key: string, params: any) => {
+        const find = allTabs.find((i) => i.key === key);
+        if (find) {
+            const clone = cloneDeep(find);
+            clone.children = <find.component {...params} />;
+            return clone;
+        }
+        return undefined;
+    };
+
+    // 目前走到这个方法的，都属于「多开」场景
+    // 一个Tab页，在allTabs中存在，但是需要多开
+    // key的结尾一定有id后缀
+    // 如果没有，在现阶段的实现中不作处理
+    buildFreeTab = (key: string, title: string, params: any) => {
+        if (!key || !key.includes('-')) {
+            // 将来可能会有这种场景，但目前不作处理
+            return;
+        }
+        // CustomizedReportDisplay-12，取-前面的部分
+        const originKey = key.split('-')[0];
+        const find = allTabs.find((i) => i.key === originKey);
+        if (find) {
+            const clone = cloneDeep(find);
+            clone.key = key;
+            clone.label = title;
+            clone.children = <clone.component {...params} />;
+            return clone;
+        }
+        return undefined;
     };
 
     // 当前激活的Menu
