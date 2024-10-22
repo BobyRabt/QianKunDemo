@@ -280,7 +280,7 @@ export const requestFactory = (baseURL: string) => {
 
         let headers: any = {
             'Content-Type': contentType,
-            'zp-sys-name': 'zy-pc',
+            'zp-sys-name': 'starship',
             'zp-sys-ver': version,
         };
         // 统一header

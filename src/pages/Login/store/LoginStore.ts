@@ -102,6 +102,7 @@ class LoginStore {
         try {
             const params = {
                 systemTypes: ['SINGER_PLUS'],
+                clientType: 'SINGER_PLUS_WEB',
             };
             const { code, data } = yield authSphereRequest('tenantList', params);
             if (code === 0 && data) {

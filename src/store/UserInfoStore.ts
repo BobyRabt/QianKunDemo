@@ -8,7 +8,10 @@ class UserInfoStore {
 
     @action
     setUserInfo = (_userInfo: UserInfo) => {
-        this.userInfo = _userInfo;
+        if (!_userInfo) {
+            return;
+        }
+        this.userInfo = {..._userInfo, appType: 'SINGER_PLUS_WEB'};
         emit('updateUserInfo', _userInfo);
     };
 
