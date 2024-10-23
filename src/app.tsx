@@ -4,6 +4,7 @@ import { listen, unlisten } from '@/utils/event';
 import * as Storage from '@/utils/storage';
 import { useCallback, useEffect, useState } from 'react';
 import UserInfoStore from './store/UserInfoStore';
+import { emit } from '@/utils/event';
 
 // 全局初始化数据配置，用于 Layout 用户信息和权限初始化
 // 更多信息见文档：https://umijs.org/docs/api/runtime-config#getinitialstate
@@ -51,11 +52,18 @@ export const qiankun = {
 };
 
 export const useQiankunStateForSlave = () => {
+    // 处理长token过期
+    // 短token过期各个子应用自己刷新
+    const handleTokenExpire = useCallback(() => {
+        emit('tokenTimeout');
+    }, []);
+
     const [globalState, setGlobalState] = useState<any>({
         authorization: '',
         refreshToken: '',
         tenant: UserInfoStore.tenant,
         userInfo: UserInfoStore.userInfo,
+        onTokenExpire: handleTokenExpire,
     });
 
     const handlerUserInfo = useCallback(() => {
@@ -65,6 +73,7 @@ export const useQiankunStateForSlave = () => {
                 refreshToken: Storage.load('refreshToken'),
                 tenant: UserInfoStore.tenant,
                 userInfo: UserInfoStore.userInfo,
+                onTokenExpire: handleTokenExpire,
             });
         }
     }, []);

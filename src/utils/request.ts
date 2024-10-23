@@ -188,9 +188,6 @@ export const createAxios = (config: AxiosRequestConfig = {}, authKey = 'authoriz
                         if (status === 400) {
                             message.error(errorResponseData.message || '接口参数异常');
                         } else if (status === 401) {
-                            // message.error('登录已过期，请重新登录');
-                            // emit('tokenTimeout');
-
                             const {
                                 baseURL: requestBaseUrl,
                                 url: requestUrl,
@@ -289,6 +286,7 @@ export const requestFactory = (baseURL: string) => {
             'zp-sys-name': 'starship',
             'zp-sys-ver': version,
         };
+
         // 统一header
         headers['sgId'] = UserInfoStore.tenant?.id;
         headers['tenant_id'] = UserInfoStore.tenant?.id;

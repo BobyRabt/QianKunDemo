@@ -22,6 +22,8 @@ export default () => {
     useEffect(() => {
         listen('tokenTimeout', () => {
             Storage.remove('authorization');
+            Storage.remove('refreshToken');
+            Storage.remove('tenant');
             Storage.remove('userInfo');
             history.replace('/login');
         });
