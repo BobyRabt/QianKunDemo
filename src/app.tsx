@@ -8,10 +8,13 @@ import UserInfoStore from './store/UserInfoStore';
 import { emit } from '@/utils/event';
 import { RunTimeLayoutConfig } from '@umijs/max';
 import { ExclamationCircleFilled } from '@ant-design/icons';
-import { Modal, message } from 'antd';
+import { Modal, message, Popover, Avatar } from 'antd';
 import LoginStore from './pages/Login/store/LoginStore';
 const { confirm } = Modal;
 import { useModel } from "umi";
+import styles from './app.less';
+import DropContent from './components/dropContent/index';
+import { UserOutlined, DownOutlined } from '@ant-design/icons';
 
 // 全局初始化数据配置，用于 Layout 用户信息和权限初始化
 // 更多信息见文档：https://umijs.org/docs/api/runtime-config#getinitialstate
@@ -23,37 +26,18 @@ export async function getInitialState(): Promise<{ name: string; avatar: string 
 }
 
 export const layout: RunTimeLayoutConfig = () => {
+    const [pathName, setPathName] = useState<string>('');
     return {
         menu: {
             locale: false,
         },
         layout: 'top',
         fixedHeader: true,
-        logout: () => {
-            confirm({
-                title: '是否确认退出登录',
-                icon: <ExclamationCircleFilled rev={undefined} />,
-                content: '',
-                centered: true,
-                okText: '退出',
-                cancelText: '取消',
-                async onOk() {
-                    const { code } = await LoginStore.loginOut();
-                    if (code === 0) {
-                        emit('tokenTimeout');
-                        message.success('退出登陆成功！');
-                    } else {
-                        message.error('退出登陆失败，请重试！');
-                    }
-                },
-                onCancel() {},
-            });
-        },
         menuHeaderRender: () => {
             return <img style={{ width: 140, height: 25 }} src={titleImg}></img>;
         },
         onPageChange: (location) => {
-            console.log('location', location);
+            setPathName(location?.pathname || '');
         },
         contentStyle: {
             margin: 0,
@@ -62,6 +46,40 @@ export const layout: RunTimeLayoutConfig = () => {
         },
         footerRender: false,
         iconfontUrl: '//at.alicdn.com/t/c/font_4623872_hny225brcta.js',
+        rightRender: () => {
+            return (
+                <Popover
+                    className={styles.userInfo}
+                    content={<DropContent isSinger={pathName?.includes('singer-pc')} logout={() => {
+                        confirm({
+                            title: '是否确认退出登录',
+                            icon: <ExclamationCircleFilled rev={undefined} />,
+                            content: '',
+                            centered: true,
+                            okText: '退出',
+                            cancelText: '取消',
+                            async onOk() {
+                                const { code } = await LoginStore.loginOut();
+                                if (code === 0) {
+                                    emit('tokenTimeout');
+                                    message.success('退出登陆成功！');
+                                } else {
+                                    message.error('退出登陆失败，请重试！');
+                                }
+                            },
+                            onCancel() {},
+                        });
+                    }}/>}
+                    title=''
+                    trigger='click'
+                    placement='bottomRight'
+                >
+                    <Avatar icon={<UserOutlined />} src={UserInfoStore.userInfo?.avatar} size={28} />
+                    <span style={{ marginLeft: 10, marginRight: 8, color: 'white' }}>{UserInfoStore.tenant?.name || '--'}</span>
+                    <DownOutlined style={{ color: 'white' }} />
+                </Popover>
+            );
+        }
     };
 };
 
