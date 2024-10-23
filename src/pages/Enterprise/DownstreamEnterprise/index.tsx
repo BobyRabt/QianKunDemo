@@ -1,11 +1,17 @@
 import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
-import { Button, message, Table } from 'antd';
+import { Button, Form, Input, message, Modal, Table } from 'antd';
 import { cloneDeep } from 'lodash';
+import { observer, useLocalObservable } from 'mobx-react-lite';
+import { useEffect } from 'react';
 import styles from './index.less';
+import DownstreamEnterpriseStore from './store/DownstreamEnterpriseStore';
 
-const DownstreamEnterprise = () => {
-    const filterItems = cloneDeep(FILTER_ARR.selectCustomer);
+const DownstreamEnterprise = observer(() => {
+    const [form] = Form.useForm();
+    const store = useLocalObservable(() => new DownstreamEnterpriseStore());
+    const { dataSource, showEnterpriseModal } = store;
+    const filterItems = cloneDeep(FILTER_ARR.downstreamEnterprise);
     const columns = [
         {
             title: '序号',
@@ -111,12 +117,18 @@ const DownstreamEnterprise = () => {
         },
     };
 
+    useEffect(() => {
+        store.queryChannelList();
+    }, []);
+
     const onPaginationChange = (current: number, pageSize?: number) => {
         // if (pageSize) {
         //     store.setParams({ current, pageSize });
         // }
         // store.queryCustomerWithPagination({});
     };
+
+    const handleCreateDownEnp = () => {};
 
     return (
         <div className={styles.container}>
@@ -152,7 +164,7 @@ const DownstreamEnterprise = () => {
                         loading={false}
                         scroll={{ x: window.innerWidth - 500, y: window.innerHeight - 370 }}
                         columns={columns}
-                        // dataSource={dataSource}
+                        dataSource={dataSource}
                         rowKey='id'
                         pagination={{
                             // current,
@@ -168,8 +180,80 @@ const DownstreamEnterprise = () => {
                     />
                 </div>
             </div>
+            <Modal
+                title='新建下游企业'
+                width={800}
+                className='base-modal'
+                centered
+                destroyOnClose
+                open={showEnterpriseModal}
+                onOk={handleCreateDownEnp}
+                onCancel={() => {
+                    store.setParams({ showEnterpriseModal: false });
+                }}
+            >
+                <Form form={form} style={{ width: 350 }} clearOnDestroy={true}>
+                    <Form.Item
+                        label='下游企业名称'
+                        name=''
+                        rules={[{ required: true, message: '请填写下游企业名称' }]}
+                    >
+                        <Input></Input>
+                    </Form.Item>
+                    <Form.Item
+                        label='联系人'
+                        name=''
+                        rules={[{ required: true, message: '请填写联系人' }]}
+                    >
+                        <Input></Input>
+                    </Form.Item>
+                    <Form.Item
+                        label='联系方式'
+                        name=''
+                        rules={[{ required: true, message: '请填写联系方式' }]}
+                    >
+                        <Input></Input>
+                    </Form.Item>
+                </Form>
+            </Modal>
+            <Modal
+                title='采销协同配置'
+                width={800}
+                className='base-modal'
+                centered
+                destroyOnClose
+                open={showEnterpriseModal}
+                onOk={handleCreateDownEnp}
+                onCancel={() => {
+                    // store.setParams({ showEnterpriseModal: false });
+                }}
+            >
+                <Form form={form} style={{ width: 350 }} clearOnDestroy={true}>
+                    <Form.Item
+                        label='客户'
+                        name=''
+                        rules={[{ required: true, message: '请选择客户' }]}
+                    >
+                        <Input></Input>
+                    </Form.Item>
+                    <Form.Item
+                        label='业务员'
+                        name=''
+                        rules={[{ required: true, message: '请选择业务员' }]}
+                    >
+                        <Input></Input>
+                    </Form.Item>
+                    <Form.Item
+                        label='仓库'
+                        name=''
+                        rules={[{ required: true, message: '请选择仓库' }]}
+                    >
+                        <Input></Input>
+                    </Form.Item>
+                </Form>
+            </Modal>
         </div>
     );
-};
+});
 
 export default DownstreamEnterprise;

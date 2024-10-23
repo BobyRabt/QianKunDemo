@@ -1,11 +1,12 @@
 // import { ListFilter } from '@/components';
+import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
 import { Button, message, Table } from 'antd';
 import { cloneDeep } from 'lodash';
 import styles from './index.less';
 
 const GoodsManagement = () => {
-    const filterItems = cloneDeep(FILTER_ARR.selectCustomer);
+    const filterItems = cloneDeep(FILTER_ARR.goodsManagement);
     const columns = [
         {
             title: '序号',
@@ -121,7 +122,7 @@ const GoodsManagement = () => {
     return (
         <div className={styles.container}>
             <div className={styles.filterContainer}>
-                {/* <ListFilter filterItems={filterItems} btnGroupConfig={btnGroupConfig} /> */}
+                <ListFilter filterItems={filterItems} btnGroupConfig={btnGroupConfig} />
             </div>
             <div className={styles.optBtnWrapper}>
                 <Button
@@ -132,16 +133,7 @@ const GoodsManagement = () => {
                         message.success('开始导出，即将自动下载文件');
                     }}
                 >
-                    导出
-                </Button>
-                <Button
-                    type='default'
-                    className={styles.createBtn}
-                    onClick={() => {
-                        // store.exportReport('已解锁门店信息');
-                    }}
-                >
-                    新建
+                    批量下发
                 </Button>
             </div>
             <div className={styles.tableContainer}>

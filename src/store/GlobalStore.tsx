@@ -81,7 +81,7 @@ class GlobalStore {
 
     // 构建一个固定的Tab项
     buildTab = (key: string, params: any) => {
-        const find = allTabs.find((i) => i.key === key);
+        const find = allTabs.find((i) => i?.key === key);
         if (find) {
             const clone = cloneDeep(find);
             clone.children = <find.component {...params} />;
@@ -101,7 +101,7 @@ class GlobalStore {
         }
         // CustomizedReportDisplay-12，取-前面的部分
         const originKey = key.split('-')[0];
-        const find = allTabs.find((i) => i.key === originKey);
+        const find = allTabs.find((i) => i?.key === originKey);
         if (find) {
             const clone = cloneDeep(find);
             clone.key = key;

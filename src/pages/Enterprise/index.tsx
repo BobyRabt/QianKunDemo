@@ -70,7 +70,7 @@ const Enterprise = () => {
         (event: any) => {
             const { key, params } = event;
             // setSearchParams({ tab: key });
-            const find = tabs.find((i) => i.key === key);
+            const find = tabs.find((i) => i?.key === key);
             if (find) {
                 GlobalStore.removeTab(key);
             }
@@ -94,7 +94,7 @@ const Enterprise = () => {
             const { key, title, params } = event;
             // setSearchParams({ tab: key });
 
-            const find = tabs.find((i) => i.key === key);
+            const find = tabs.find((i) => i?.key === key);
             if (find) {
                 setActiveTabKey(key);
             } else {
@@ -114,7 +114,7 @@ const Enterprise = () => {
     const messageCloseTab = useCallback(
         (event: any) => {
             const { key } = event;
-            const find = tabs.find((i) => i.key === key);
+            const find = tabs.find((i) => i?.key === key);
             if (!find) {
                 return;
             }
@@ -140,7 +140,7 @@ const Enterprise = () => {
 
     const onMenuClick: MenuProps['onClick'] = (e) => {
         // setSearchParams({ tab: e.key });
-        const find = tabs.find((i) => i.key === e?.key);
+        const find = tabs.find((i) => i?.key === e?.key);
         if (find) {
             setActiveTabKey(find.key);
         } else {
@@ -150,7 +150,7 @@ const Enterprise = () => {
     };
 
     const remove = (targetKey: TargetKey) => {
-        const targetIndex = tabs.findIndex((i) => i.key === targetKey);
+        const targetIndex = tabs.findIndex((i) => i?.key === targetKey);
         const newPanes = tabs.filter((i) => i.key !== targetKey);
         if (newPanes.length && targetKey === activeTabKey) {
             const { key } =
