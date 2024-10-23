@@ -18,9 +18,9 @@ export default class DownstreamEnterpriseStore {
     };
 
     // 获取渠道列表
-    queryChannelList = flow(function* (this: DownstreamEnterpriseStore) {
+    queryDownstreamEnterpriseList = flow(function* (this: DownstreamEnterpriseStore, param) {
         try {
-            const { code, data } = yield request('getChannelTree', {});
+            const { code, data } = yield request('', param);
             if (code === 0 && data) {
                 this.dataSource = data;
             }

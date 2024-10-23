@@ -1083,4 +1083,4 @@ const ListFilter = (props, ref) => {
         </Container>
     );
 };
-export default observer(ListFilter, { forwardRef: true });
+export default observer(React.forwardRef(ListFilter));

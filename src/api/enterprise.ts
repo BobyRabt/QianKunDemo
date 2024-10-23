@@ -1,21 +1,21 @@
 export default {
     // 渠道管理-渠道列表
-    getChannelTree: {
+    apiGetChannelTree: {
         url: '/api/channel/tree',
         method: 'get',
     },
     // 渠道管理-创建渠道
-    createChannel: {
+    apiCreateChannel: {
         url: '/api/channel/add',
         method: 'post',
     },
     // 渠道管理-删除渠道
-    deleteChannel: {
+    apiDeleteChannel: {
         url: '/api/channel/delete',
         method: 'post',
     },
     // 渠道管理-更新渠道
-    updateChannel: {
+    apiUpdateChannel: {
         url: '/api/channel/update',
         method: 'post',
     },

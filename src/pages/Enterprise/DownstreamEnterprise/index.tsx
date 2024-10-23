@@ -118,7 +118,7 @@ const DownstreamEnterprise = observer(() => {
     };
 
     useEffect(() => {
-        store.queryChannelList();
+        // store.queryDownstreamEnterpriseList({});
     }, []);
 
     const onPaginationChange = (current: number, pageSize?: number) => {

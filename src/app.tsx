@@ -3,6 +3,7 @@ import titleImg from '@/assets/img/tittle.png';
 import { listen, unlisten } from '@/utils/event';
 import * as Storage from '@/utils/storage';
 import { useCallback, useEffect, useState } from 'react';
+import './overrides-antd.less';
 import UserInfoStore from './store/UserInfoStore';
 import { emit } from '@/utils/event';
 import { RunTimeLayoutConfig } from '@umijs/max';
@@ -50,6 +51,9 @@ export const layout: RunTimeLayoutConfig = () => {
         },
         menuHeaderRender: () => {
             return <img style={{ width: 140, height: 25 }} src={titleImg}></img>;
+        },
+        onPageChange: (location) => {
+            console.log('location', location);
         },
         contentStyle: {
             margin: 0,
