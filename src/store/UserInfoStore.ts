@@ -1,24 +1,23 @@
-import { action, observable } from 'mobx';
 import { emit } from '@/utils/event';
+import { action, observable } from 'mobx';
 
 class UserInfoStore {
     @observable tenant: Tenant | null = null;
 
-    @observable userInfo: UserInfo | undefined = undefined;
+    @observable userInfo: UserInfo | null = null;
 
     @action
-    setUserInfo = (_userInfo: UserInfo) => {
-        console.log(`## 设置userInfo=${JSON.stringify(_userInfo)}`);
+    setUserInfo = (_userInfo: UserInfo | null) => {
         if (!_userInfo) {
+            this.userInfo = null;
             return;
         }
-        this.userInfo = {..._userInfo, appType: 'SINGER_PLUS_WEB'};
+        this.userInfo = { ..._userInfo, appType: 'SINGER_PLUS_WEB' };
         emit('updateUserInfo', _userInfo);
     };
 
     @action
-    setTenant = (_tenant: Tenant) => {
-        console.log(`## 设置tenant=${JSON.stringify(_tenant)}`);
+    setTenant = (_tenant: Tenant | null) => {
         this.tenant = _tenant;
     };
 }

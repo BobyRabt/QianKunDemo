@@ -1,9 +1,8 @@
-import { Outlet } from 'umi';
-import { useEffect } from 'react';
-import * as Storage from '@/utils/storage';
-import { history } from 'umi';
-import { listen } from '@/utils/event';
 import UserInfoStore from '@/store/UserInfoStore';
+import { listen } from '@/utils/event';
+import * as Storage from '@/utils/storage';
+import { useEffect } from 'react';
+import { history, Outlet } from 'umi';
 
 export default () => {
     if (!UserInfoStore.tenant) {
@@ -25,6 +24,8 @@ export default () => {
             Storage.remove('refreshToken');
             Storage.remove('tenant');
             Storage.remove('userInfo');
+            UserInfoStore.setUserInfo(null);
+            UserInfoStore.setTenant(null);
             history.replace('/login');
         });
 
@@ -35,4 +36,4 @@ export default () => {
     }, []);
 
     return <Outlet />;
-}
+};
