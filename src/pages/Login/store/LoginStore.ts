@@ -135,7 +135,7 @@ class LoginStore {
 
     loginOut = flow(function* () {
         try {
-            return yield request('starShipLogout');
+            return yield authSphereRequest('starShipLogout');
         } catch (error) {}
     });
 }
