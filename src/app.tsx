@@ -1,6 +1,5 @@
 // 运行时配置
 import titleImg from '@/assets/img/tittle.png';
-import { listen, unlisten } from '@/utils/event';
 import * as Storage from '@/utils/storage';
 import { useCallback, useEffect, useState } from 'react';
 import './overrides-antd.less';
@@ -11,10 +10,11 @@ import { ExclamationCircleFilled } from '@ant-design/icons';
 import { Modal, message, Popover, Avatar } from 'antd';
 import LoginStore from './pages/Login/store/LoginStore';
 const { confirm } = Modal;
-import { useModel } from "umi";
+import { useModel, history } from "umi";
 import styles from './app.less';
 import DropContent from './components/dropContent/index';
 import { UserOutlined, DownOutlined } from '@ant-design/icons';
+import { listen, unlisten } from '@/utils/event';
 
 // 全局初始化数据配置，用于 Layout 用户信息和权限初始化
 // 更多信息见文档：https://umijs.org/docs/api/runtime-config#getinitialstate
@@ -99,7 +99,6 @@ export const useQiankunStateForSlave = () => {
     const { refresh } = useModel("@@initialState");
 
     // 处理长token过期
-    // 短token过期各个子应用自己刷新
     const handleTokenExpire = useCallback(() => {
         emit('tokenTimeout');
     }, []);
@@ -107,25 +106,44 @@ export const useQiankunStateForSlave = () => {
     const [globalState, setGlobalState] = useState<any>({
         authorization: '',
         refreshToken: '',
-        tenant: UserInfoStore.tenant,
-        userInfo: UserInfoStore.userInfo,
+        tenant: null,
+        userInfo: null,
         onTokenExpire: handleTokenExpire,
     });
 
     const handlerUserInfo = useCallback(() => {
-        if (UserInfoStore.userInfo) {
-            refresh();
+        const tenantCache = Storage.load('tenant');
+        const userInfoCache = Storage.load('userInfo');
+        const authorization = Storage.load('authorization');
+        const refreshToken = Storage.load('refreshToken')
+
+        if (tenantCache && userInfoCache) {
             setGlobalState({
-                authorization: Storage.load('authorization'),
-                refreshToken: Storage.load('refreshToken'),
-                tenant: UserInfoStore.tenant,
-                userInfo: UserInfoStore.userInfo,
+                authorization: authorization,
+                refreshToken: refreshToken,
+                tenant: JSON.parse(tenantCache),
+                userInfo: JSON.parse(userInfoCache),
                 onTokenExpire: handleTokenExpire,
             });
+
+            UserInfoStore.setTenant(JSON.parse(tenantCache));
+            UserInfoStore.setUserInfo(JSON.parse(userInfoCache));
+            refresh();
         }
     }, []);
 
     useEffect(() => {
+        listen('tokenTimeout', () => {
+            Storage.remove('authorization');
+            Storage.remove('refreshToken');
+            Storage.remove('tenant');
+            Storage.remove('userInfo');
+            UserInfoStore.setUserInfo(null);
+            UserInfoStore.setTenant(null);
+            history.replace('/login');
+        });
+        handlerUserInfo();
+
         listen('updateUserInfo', handlerUserInfo);
         return () => {
             unlisten('updateUserInfo', handlerUserInfo);

@@ -1,4 +1,3 @@
-import { emit } from '@/utils/event';
 import { action, observable } from 'mobx';
 
 class UserInfoStore {
@@ -13,7 +12,6 @@ class UserInfoStore {
             return;
         }
         this.userInfo = { ..._userInfo, appType: 'SINGER_PLUS_WEB' };
-        emit('updateUserInfo', _userInfo);
     };
 
     @action

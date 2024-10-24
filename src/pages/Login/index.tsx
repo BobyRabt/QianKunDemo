@@ -1,4 +1,3 @@
-import GlobalStore from '@/store/GlobalStore';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import { Button, Checkbox, Form, Input, message } from 'antd';
 import { observer } from 'mobx-react-lite';
@@ -6,8 +5,7 @@ import { useEffect } from 'react';
 import { history } from 'umi';
 import styles from './index.less';
 import LoginStore from './store/LoginStore';
-import UserInfoStore from '@/store/UserInfoStore';
-import * as Storage from '@/utils/storage';
+import { emit } from '@/utils/event';
 
 message.config({
     top: 200,
@@ -88,6 +86,7 @@ const Login = observer(() => {
                             if (tenants?.length) {
                                 LoginStore.getUserInfo((userInfo: UserInfo | null) => {
                                     if (userInfo) {
+                                        emit('updateUserInfo', userInfo);
                                         setTimeout(() => {
                                             history.replace({
                                                 pathname: '/home',

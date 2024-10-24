@@ -30,7 +30,8 @@ export default () => {
         });
 
         const cacheToken = Storage.load('authorization');
-        if (!cacheToken) {
+        const refreshToken = Storage.load('refreshToken');
+        if (!cacheToken || !refreshToken) {
             history.replace('/login');
         }
     }, []);

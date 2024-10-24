@@ -39,19 +39,20 @@ export default defineConfig({
             name: '企业互联',
             path: '/enterprise',
             component: './Enterprise',
+            wrappers: ['@/layouts/auth'],
             icon: 'icon-qiye',
         },
         {
             name: '云管家',
             path: 'https://test4-portal.sobeter.com/saas/tologin',
             target: '_blank', // 新页面打开
-            // microApp: 'app3',
             icon: 'icon-yunguanjia',
         },
         {
             name: '营销通',
             path: '/market',
             component: './Market',
+            wrappers: ['@/layouts/auth'],
             icon: 'icon-yingxiaotong',
         },
         {
