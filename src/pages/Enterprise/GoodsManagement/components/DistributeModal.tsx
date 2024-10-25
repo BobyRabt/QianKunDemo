@@ -32,6 +32,15 @@ export default observer(forwardRef((props: Props, ref) => {
         onFinishDistribute,
     } = props;
 
+    const { 
+        distributedData,
+        noDistributedData,
+        distributeSearchKey,
+        distributeCurrent,
+        distributePageSize,
+        distributeTotal,
+     } = store;
+
     const [open, setOpen] = useState<boolean>(false);
 
     const [goodsId, setGoodsId] = useState<number>(0);
@@ -40,10 +49,8 @@ export default observer(forwardRef((props: Props, ref) => {
 
     const [distributeTab, setDistributeTab] = useState<0 | 1>(tab || 0);
 
-    const [selectedCompany, setSelectedCompany] = useState<any[]>([]);
-
     useEffect(() => {
-        // store.
+        store.distributeCompanyList(false, distributeTab === 0 ? true : false);
     }, []);
 
     const show = (_tab: 0 | 1, _goodsId: number, _goodsName: string) => {
@@ -69,8 +76,8 @@ export default observer(forwardRef((props: Props, ref) => {
         [ButtonType.QUERY]: {
             callback: {
                 onClick: (params: any) => {
-                    // store.setParams(params);
-                    // store.queryCustomerWithPagination({});
+                    store.setDistributeSearchKey = params.keyword
+                    store.distributeCompanyList(false, distributeTab === 0 ? true : false);
                 },
             },
             auth: true,
@@ -126,19 +133,19 @@ export default observer(forwardRef((props: Props, ref) => {
     ];
 
     const onPaginationChange = (current: number, pageSize?: number) => {
-        // if (pageSize) {
-        //     store.setParams({ current, pageSize });
-        // }
-        // store.queryCustomerWithPagination({});
+        if (pageSize) {
+            store.setDistributeCurrent(current);
+            store.setDistributePageSize(pageSize);
+        }
+        store.distributeCompanyList(false, distributeTab === 0 ? true : false);
     };
 
     const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
-        console.log(`## newSelectedRowKeys=${JSON.stringify(newSelectedRowKeys)}`);
-        setSelectedCompany(newSelectedRowKeys);
+        store.setSelectedCompany(newSelectedRowKeys);
     };
 
     const rowSelection: TableRowSelection<any> = {
-        selectedRowKeys: selectedCompany,
+        selectedRowKeys: store.selectedCompany,
         onChange: onSelectChange,
     };
 
@@ -187,9 +194,9 @@ export default observer(forwardRef((props: Props, ref) => {
                     rowKey='id'
                     rowSelection={distributeTab === 1 ? rowSelection : undefined}
                     pagination={{
-                        // current,
-                        // pageSize,
-                        // total,
+                        current: distributeCurrent,
+                        pageSize: distributePageSize,
+                        total: distributeTotal,
                         pageSizeOptions: [10, 20, 50, 100, 200],
                         onChange: onPaginationChange,
                         showSizeChanger: true,

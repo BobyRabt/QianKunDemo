@@ -7,15 +7,17 @@ import { useEffect, useRef } from 'react';
 import GoodsManagementStore from './store/GoodsManagementStore';
 import { useLocalObservable, observer } from 'mobx-react-lite';
 import DistributeModal, { DistributeModalRef } from './components/DistributeModal';
+import BatchDistributeModal, { BatchDistributeModalRef } from './components/BatchDistributeModal';
 import type { TableProps } from 'antd';
 
 type TableRowSelection<T extends object = object> = TableProps<T>['rowSelection'];
 
 const GoodsManagement = () => {
     const store = useLocalObservable(() => new GoodsManagementStore());
-    const { footer, pageData, total, current, selectedGoods } = store;
+    const { pageData, total, current, pageSize, selectedGoods } = store;
 
     const distributeModalRef = useRef<DistributeModalRef>(null);
+    const batchDistributeModalRef = useRef<BatchDistributeModalRef>(null);
 
     const filterItems = cloneDeep(FILTER_ARR.goodsManagement);
 
@@ -124,8 +126,8 @@ const GoodsManagement = () => {
         [ButtonType.QUERY]: {
             callback: {
                 onClick: (params: any) => {
-                    // store.setParams(params);
-                    // store.queryCustomerWithPagination({});
+                    store.setSearchKey(params.keyword);
+                    store.queryGoodsList();
                 },
             },
             auth: true,
@@ -136,14 +138,14 @@ const GoodsManagement = () => {
     };
 
     const onPaginationChange = (current: number, pageSize?: number) => {
-        // if (pageSize) {
-        //     store.setParams({ current, pageSize });
-        // }
-        // store.queryCustomerWithPagination({});
+        if (pageSize) {
+            store.setCurrent(current);
+            store.setPageSize(pageSize);
+        }
+        store.queryGoodsList();
     };
 
     const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
-        console.log(`## newSelectedRowKeys=${JSON.stringify(newSelectedRowKeys)}`);
         store.setSelectedGoods(newSelectedRowKeys);
     };
 
@@ -162,7 +164,7 @@ const GoodsManagement = () => {
                     type='primary'
                     className={styles.importBtn}
                     onClick={() => {
-                        
+                        store.pullGoodsList();
                     }}
                 >
                     刷新
@@ -171,7 +173,7 @@ const GoodsManagement = () => {
                     type='primary'
                     className={styles.importBtn}
                     onClick={() => {
-                        
+                        batchDistributeModalRef.current?.show();
                     }}
                 >
                     批量下发
@@ -189,9 +191,9 @@ const GoodsManagement = () => {
                         rowKey='id'
                         rowSelection={rowSelection}
                         pagination={{
-                            // current,
-                            // pageSize,
-                            // total,
+                            current,
+                            pageSize,
+                            total,
                             pageSizeOptions: [10, 20, 50, 100, 200],
                             onChange: onPaginationChange,
                             showSizeChanger: true,
@@ -207,6 +209,14 @@ const GoodsManagement = () => {
                 ref={distributeModalRef}
                 store={store}
                 tab={0}
+                onFinishDistribute={() => {
+
+                }}
+            />
+
+            <BatchDistributeModal
+                ref={batchDistributeModalRef}
+                store={store}
                 onFinishDistribute={() => {
 
                 }}
