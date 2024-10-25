@@ -4,28 +4,17 @@ import { emit, listen, unlisten } from '@/utils/event';
 import * as Storage from '@/utils/storage';
 import { DownOutlined, ExclamationCircleFilled, UserOutlined } from '@ant-design/icons';
 import { RunTimeLayoutConfig } from '@umijs/max';
-<<<<<<< Updated upstream
+
 import { Avatar, message, Modal, Popover } from 'antd';
 import { useCallback, useEffect, useState } from 'react';
 import { history, useModel } from 'umi';
 import styles from './app.less';
 import DropContent from './components/dropContent/index';
 import './overrides-antd.less';
-=======
-import styles from './app.less';
-import { ExclamationCircleFilled } from '@ant-design/icons';
-import { Modal, message, Popover, Avatar } from 'antd';
-import { UserOutlined, DownOutlined } from '@ant-design/icons';
->>>>>>> Stashed changes
+
 import LoginStore from './pages/Login/store/LoginStore';
 import UserInfoStore from './store/UserInfoStore';
 const { confirm } = Modal;
-<<<<<<< Updated upstream
-=======
-import { useModel } from "umi";
-import DropContent from './components/dropContent/index';
-import { observer } from 'mobx-react-lite';
->>>>>>> Stashed changes
 
 // 全局初始化数据配置，用于 Layout 用户信息和权限初始化
 // 更多信息见文档：https://umijs.org/docs/api/runtime-config#getinitialstate
@@ -60,7 +49,6 @@ export const layout: RunTimeLayoutConfig = () => {
         footerRender: false,
         iconfontUrl: '//at.alicdn.com/t/c/font_4623872_hny225brcta.js',
         rightRender: () => {
-<<<<<<< Updated upstream
             return (
                 <Popover
                     className={styles.userInfo}
@@ -89,37 +77,10 @@ export const layout: RunTimeLayoutConfig = () => {
                             }}
                         />
                     }
-=======
-            console.log(`## 顶部name=${UserInfoStore.tenant?.name}`);
-            return (
-                <Popover
-                    className={styles.userInfo}
-                    content={<DropContent logout={() => {
-                        confirm({
-                            title: '是否确认退出登录',
-                            icon: <ExclamationCircleFilled rev={undefined} />,
-                            content: '',
-                            centered: true,
-                            okText: '退出',
-                            cancelText: '取消',
-                            async onOk() {
-                                const { code } = await LoginStore.loginOut();
-                                if (code === 0) {
-                                    emit('tokenTimeout');
-                                    message.success('退出登陆成功！');
-                                } else {
-                                    message.error('退出登陆失败，请重试！');
-                                }
-                            },
-                            onCancel() {},
-                        });
-                    }} />}
->>>>>>> Stashed changes
                     title=''
                     trigger='click'
                     placement='bottomRight'
                 >
-<<<<<<< Updated upstream
                     <Avatar
                         icon={<UserOutlined />}
                         src={UserInfoStore.userInfo?.avatar}
@@ -128,10 +89,6 @@ export const layout: RunTimeLayoutConfig = () => {
                     <span style={{ marginLeft: 10, marginRight: 8, color: 'white' }}>
                         {UserInfoStore.tenant?.name || '--'}
                     </span>
-=======
-                    <Avatar icon={<UserOutlined />} src={UserInfoStore.userInfo?.avatar} size={28} />
-                    <span style={{ marginLeft: 10, marginRight: 8, color: 'white' }}>{UserInfoStore.tenant?.name || '--'}</span>
->>>>>>> Stashed changes
                     <DownOutlined style={{ color: 'white' }} />
                 </Popover>
             );
