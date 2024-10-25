@@ -1,25 +1,25 @@
-import { Button, Cascader, Form, Input, message, Modal, Table } from 'antd';
+import { Button, Form, Input, Modal, Table, TreeSelect } from 'antd';
+import cn from 'classnames';
 import { observer, useLocalObservable } from 'mobx-react-lite';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import styles from './index.less';
 import ChannelManagementStore from './store/ChannelManagementStore';
+
+type OPT_TYPE = 'create' | 'update';
+const TYPE = {
+    create: '增加下级',
+    update: '编辑',
+};
 
 const ChannelManagement = observer(() => {
     const [form] = Form.useForm();
     const store = useLocalObservable(() => new ChannelManagementStore());
-    const { showLowLevelModal } = store;
-    const { dataSource } = store;
+    const { showLowLevelModal, dataSource } = store;
+    const [modal, contextHolder] = Modal.useModal();
+    const [optType, setOptType] = useState<OPT_TYPE>();
+    const [curId, setCurId] = useState();
 
     const columns = [
-        {
-            title: '序号',
-            dataIndex: 'index',
-            key: 'index',
-            width: 50,
-            render: (text: number, record: any, index: number) => {
-                return <span>{index + 1}</span>;
-            },
-        },
         {
             title: '渠道名称',
             dataIndex: 'name',
@@ -37,27 +37,43 @@ const ChannelManagement = observer(() => {
             render: (text, record, index) => {
                 return (
                     <div className={styles.optWrapper}>
-                        <span
+                        <Button
+                            disabled={!record.parentId}
                             className={styles.optBtn}
                             onClick={() => {
-                                // setAcctype(1);
-                                // setPoiId(record.poiId);
+                                setOptType('create');
+                                setCurId(record.id);
+                                form.setFieldValue('parentId', record.id);
                                 store.setParams({ showLowLevelModal: true });
                             }}
                         >
                             增加下级
-                        </span>
-                        <span
-                            className={styles.optBtn}
+                        </Button>
+                        <Button
+                            className={cn(styles.optBtn, !record.parentId && styles.disabledBtn)}
                             onClick={() => {
+                                setOptType('update');
+                                setCurId(record.id);
+                                form.setFieldValue('parentId', record.parentId);
+                                form.setFieldValue('name', record.name);
                                 store.setParams({ showLowLevelModal: true });
                             }}
                         >
                             编辑
-                        </span>
-                        <span className={styles.optBtn} onClick={() => {}}>
+                        </Button>
+                        <Button
+                            className={cn(styles.optBtn, !record.parentId && styles.disabledBtn)}
+                            onClick={async (event) => {
+                                event.stopPropagation();
+                                const confirmed = await modal.confirm({
+                                    title: '是否确认删除该渠道',
+                                });
+                                // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+                                confirmed && store.deleteChannel({ id: record.id });
+                            }}
+                        >
                             删除
-                        </span>
+                        </Button>
                     </div>
                 );
             },
@@ -68,31 +84,24 @@ const ChannelManagement = observer(() => {
         store.queryChannelList({});
     }, []);
 
-    const onPaginationChange = (current: number, pageSize?: number) => {
-        // if (pageSize) {
-        //     store.setParams({ current, pageSize });
-        // }
-        // store.queryCustomerWithPagination({});
-    };
-
     const handleLowLevel = () => {
-        form.validateFields().then(async (values) => {
-            const params = {
+        form.validateFields().then((values) => {
+            let params = {
                 parentId: values.parentId,
                 name: values.name,
             };
-            const { code } = await store.addChannel(params);
-            if (code === 0) {
-                message.success('新增成功');
-                store.setParams({ showLowLevelModal: false });
-                store.queryChannelList({});
+            if (optType === 'create') {
+                store.addChannel(params);
+            } else {
+                params = Object.assign({}, params, { id: curId });
+                store.updateChannel(params);
             }
         });
     };
 
     return (
         <div className={styles.container}>
-            <div className={styles.optBtnWrapper}>
+            {/* <div className={styles.optBtnWrapper}>
                 <Button
                     type='default'
                     className={styles.createBtn}
@@ -102,7 +111,7 @@ const ChannelManagement = observer(() => {
                 >
                     新建
                 </Button>
-            </div>
+            </div> */}
             <div className={styles.tableContainer}>
                 <div className='base-table' style={{ width: '100%' }}>
                     <Table
@@ -113,22 +122,16 @@ const ChannelManagement = observer(() => {
                         columns={columns}
                         dataSource={dataSource}
                         rowKey='id'
-                        pagination={{
-                            // current,
-                            // pageSize,
-                            // total,
-                            pageSizeOptions: [10, 20, 50, 100, 200],
-                            onChange: onPaginationChange,
-                            showSizeChanger: true,
-                            showTotal: (total) => {
-                                return `共${total}条记录`;
-                            },
+                        expandable={{
+                            defaultExpandAllRows: true,
+                            // defaultExpandedRowKeys: [-1],
                         }}
+                        pagination={false}
                     />
                 </div>
             </div>
             <Modal
-                title='增加下级'
+                title={TYPE[optType]}
                 width={600}
                 className='base-modal'
                 centered
@@ -152,11 +155,12 @@ const ChannelManagement = observer(() => {
                         name='parentId'
                         rules={[{ required: true, message: '请选择父类' }]}
                     >
-                        <Cascader
-                            options={
-                                dataSource?.length > 0 ? dataSource : [{ value: -1, label: '无' }]
-                            }
-                            changeOnSelect
+                        <TreeSelect
+                            dropdownStyle={{ maxHeight: 400, overflow: 'auto' }}
+                            allowClear
+                            treeDefaultExpandAll
+                            treeData={dataSource}
+                            fieldNames={{ label: 'name', value: 'id' }}
                         />
                     </Form.Item>
                     <Form.Item
@@ -168,6 +172,7 @@ const ChannelManagement = observer(() => {
                     </Form.Item>
                 </Form>
             </Modal>
+            {contextHolder}
         </div>
     );
 });
