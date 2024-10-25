@@ -14,15 +14,13 @@ type TableRowSelection<T extends object = object> = TableProps<T>['rowSelection'
 const distributeTabs = [{label: '已下发下游企业', value: 0}, {label: '未下发下游企业', value: 1}];
 
 export interface DistributeModalRef {
-    show: (_tab: 0 | 1) => void;
+    show: (_tab: 0 | 1, goodsId: number, goodsName: string) => void;
     hide: () => void;
 }
 
 type Props = {
     store: GoodsManagementStore,
     tab: 0 | 1,
-    goodsId: number;
-    goodsName: string;
     onFinishDistribute: () => void;
 };
 
@@ -31,12 +29,14 @@ export default observer(forwardRef((props: Props, ref) => {
     const {
         store,
         tab,
-        goodsId,
-        goodsName,
         onFinishDistribute,
     } = props;
 
     const [open, setOpen] = useState<boolean>(false);
+
+    const [goodsId, setGoodsId] = useState<number>(0);
+
+    const [goodsName, setGoodsName] = useState<string>('');
 
     const [distributeTab, setDistributeTab] = useState<0 | 1>(tab || 0);
 
@@ -46,8 +46,10 @@ export default observer(forwardRef((props: Props, ref) => {
         // store.
     }, []);
 
-    const show = (_tab: 0 | 1) => {
+    const show = (_tab: 0 | 1, _goodsId: number, _goodsName: string) => {
         setDistributeTab(_tab);
+        setGoodsId(_goodsId);
+        setGoodsName(_goodsName);
         setOpen(true);
     }
 

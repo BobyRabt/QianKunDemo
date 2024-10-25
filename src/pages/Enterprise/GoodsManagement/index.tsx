@@ -1,6 +1,6 @@
 import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
-import { Button, message, Table } from 'antd';
+import { Button, Table } from 'antd';
 import { cloneDeep } from 'lodash';
 import styles from './index.less';
 import { useEffect, useRef } from 'react';
@@ -99,7 +99,7 @@ const GoodsManagement = () => {
             width: 120,
             render: (text: number, record: any, index: number) => {
                 return <span className={styles.distributeCount} onClick={() => {
-                    distributeModalRef.current?.show(0);
+                    distributeModalRef.current?.show(0, record.id, record.goodsName);
                 }}>{text}</span>;
             },
         },
@@ -110,7 +110,7 @@ const GoodsManagement = () => {
             width: 90,
             render: (text: number, record: any, index: number) => {
                 return <span className={styles.distribute} onClick={() => {
-                    distributeModalRef.current?.show(1);
+                    distributeModalRef.current?.show(1, record.id, record.goodsName);
                 }}>下发</span>;
             },
         },
@@ -207,8 +207,6 @@ const GoodsManagement = () => {
                 ref={distributeModalRef}
                 store={store}
                 tab={0}
-                goodsId={1}
-                goodsName={'五得利牛板筋900g'}
                 onFinishDistribute={() => {
 
                 }}
