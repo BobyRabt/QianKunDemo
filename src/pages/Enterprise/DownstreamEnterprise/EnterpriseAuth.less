@@ -22,15 +22,15 @@
         border-bottom: 1px #f0f0f0 solid;
 
         .label {
-            color: '#666';
+            color: #999;
             font-size: 16px;
         }
 
         :global(.ant-input) {
             position: relative;
             flex: 1;
-            color: '#333';
-            font-size: 16px;
+            color: #333;
+            font-size: 18px;
         }
     }
 
@@ -44,15 +44,15 @@
         border-bottom: 1px #f0f0f0 solid;
 
         .label {
-            color: '#666';
+            color: #999;
             font-size: 16px;
         }
 
         :global(.ant-input) {
             position: relative;
             flex: 1;
-            color: '#333';
-            font-size: 15px;
+            color: #333;
+            font-size: 18px;
         }
     }
 
@@ -86,5 +86,28 @@
         color: #333;
         font-size: 16px;
         word-break: break-all;
+    }
+}
+
+:global(.ant-drawer-body) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    .confirmSelect {
+        width: calc(100% - 40px);
+        left: 20px;
+        right: 20px;
+        height: 36px;
+        font-size: 14px;
+        background-color: #1876ff;
+        border: 0;
+        border-radius: 4px;
+        position: absolute;
+        bottom: 16px;
+
+        &:focus {
+            border-radius: 4px;
+        }
     }
 }
