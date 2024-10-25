@@ -43,6 +43,13 @@ export default defineConfig({
             icon: 'icon-qiye',
         },
         {
+            name: '企业互联授权',
+            path: '/enterpriseAuth',
+            component: './Enterprise/DownstreamEnterprise/EnterpriseAuth',
+            icon: 'icon-qiye',
+            layout: false,
+        },
+        {
             name: '云管家',
             path: 'https://test4-portal.sobeter.com/saas/tologin',
             target: '_blank', // 新页面打开

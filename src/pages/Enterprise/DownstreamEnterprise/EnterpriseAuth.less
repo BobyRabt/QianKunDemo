@@ -1,0 +1,90 @@
+.loginPage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 24px;
+    background-color: white;
+
+    .titleTxt {
+        margin-top: 32px;
+        color: '#333';
+        font-size: 20px;
+    }
+
+    .phoneRow {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        margin-top: 64px;
+        padding: 6px 0;
+        border-bottom: 1px #f0f0f0 solid;
+
+        .label {
+            color: '#666';
+            font-size: 16px;
+        }
+
+        :global(.ant-input) {
+            position: relative;
+            flex: 1;
+            color: '#333';
+            font-size: 16px;
+        }
+    }
+
+    .codeRow {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        margin-top: 16px;
+        padding: 6px 0;
+        border-bottom: 1px #f0f0f0 solid;
+
+        .label {
+            color: '#666';
+            font-size: 16px;
+        }
+
+        :global(.ant-input) {
+            position: relative;
+            flex: 1;
+            color: '#333';
+            font-size: 15px;
+        }
+    }
+
+    .tipsTxt {
+        width: 100%;
+        margin-top: 32px;
+        color: '#999';
+        font-size: 14px;
+
+        // &:span {
+        //     font-weight: bold;
+        //     color: '#333';
+        // }
+    }
+
+    .login {
+        height: 36px;
+        margin-top: 48px;
+        font-size: 14px;
+        background-color: #1876ff;
+        border: 0;
+        border-radius: 4px;
+
+        &:focus {
+            border-radius: 4px;
+        }
+    }
+
+    .testMessage {
+        margin-top: 12px;
+        color: #333;
+        font-size: 16px;
+        word-break: break-all;
+    }
+}
