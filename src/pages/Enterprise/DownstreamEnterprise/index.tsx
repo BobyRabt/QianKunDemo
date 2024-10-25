@@ -115,6 +115,9 @@ const DownstreamEnterprise = observer(() => {
             },
             auth: true,
         },
+        [ButtonType.RESET]: {
+            auth: true,
+        },
     };
 
     useEffect(() => {

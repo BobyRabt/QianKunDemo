@@ -41,11 +41,7 @@ class GlobalStore {
         if (!UserInfoStore.userInfo) {
             return '';
         }
-        if (UserInfoStore.userInfo?.appType === 'SINGER_PLUS_WEB') {
-            return 'BranchArchive';
-        } else {
-            return 'DashBoard';
-        }
+        return 'DownstreamEnterprise';
     };
 
     // Tab是否在Menu菜单中
@@ -149,7 +145,11 @@ class GlobalStore {
     @action
     removeTab = (_key: string): string => {
         this.tabs = this.tabs.filter((i) => i.key !== _key);
-        return this.tabs[this.tabs.length - 1].key;
+        if (this.tabs?.length === 0) {
+            return '';
+        } else {
+            return this.tabs[this.tabs.length - 1].key;
+        }
     };
 
     constructor() {
