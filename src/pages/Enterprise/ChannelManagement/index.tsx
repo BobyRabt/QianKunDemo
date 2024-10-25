@@ -38,7 +38,6 @@ const ChannelManagement = observer(() => {
                 return (
                     <div className={styles.optWrapper}>
                         <Button
-                            disabled={!record.parentId}
                             className={styles.optBtn}
                             onClick={() => {
                                 setOptType('create');
@@ -50,6 +49,7 @@ const ChannelManagement = observer(() => {
                             增加下级
                         </Button>
                         <Button
+                            disabled={!record.parentId}
                             className={cn(styles.optBtn, !record.parentId && styles.disabledBtn)}
                             onClick={() => {
                                 setOptType('update');
@@ -62,6 +62,7 @@ const ChannelManagement = observer(() => {
                             编辑
                         </Button>
                         <Button
+                            disabled={!record.parentId}
                             className={cn(styles.optBtn, !record.parentId && styles.disabledBtn)}
                             onClick={async (event) => {
                                 event.stopPropagation();
