@@ -38,6 +38,11 @@
     .menus {
         flex-shrink: 0;
 
+        :global(.ant-menu-item) {
+            margin: 16px;
+            width: calc(100% - 35px) !important;
+        }
+
         :global(.ant-menu-item-selected) {
             background-color: #1876ff;
             color: white;
