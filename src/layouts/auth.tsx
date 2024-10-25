@@ -20,6 +20,7 @@ export default () => {
 
     useEffect(() => {
         listen('tokenTimeout', () => {
+            console.log(`## 处理token过期 ...`);
             Storage.remove('authorization');
             Storage.remove('refreshToken');
             Storage.remove('tenant');

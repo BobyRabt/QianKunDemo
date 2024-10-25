@@ -86,4 +86,16 @@ export const FILTER_ARR = {
             defaultValue: '',
         },
     ],
+    //商品管理下发弹窗
+    goodsManagementDistribute: [
+        {
+            name: FilterItems.INPUT,
+            mode: FilterMode.DEFAULT,
+            placeholder: '请输入企业名称',
+            paramName: '',
+            label: '',
+            value: '',
+            defaultValue: '',
+        },
+    ],
 };

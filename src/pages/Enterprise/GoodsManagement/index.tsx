@@ -1,12 +1,24 @@
-// import { ListFilter } from '@/components';
 import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
 import { Button, message, Table } from 'antd';
 import { cloneDeep } from 'lodash';
 import styles from './index.less';
+import { useEffect, useRef } from 'react';
+import GoodsManagementStore from './store/GoodsManagementStore';
+import { useLocalObservable, observer } from 'mobx-react-lite';
+import DistributeModal, { DistributeModalRef } from './components/DistributeModal';
+import type { TableProps } from 'antd';
+
+type TableRowSelection<T extends object = object> = TableProps<T>['rowSelection'];
 
 const GoodsManagement = () => {
+    const store = useLocalObservable(() => new GoodsManagementStore());
+    const { footer, pageData, total, current, selectedGoods } = store;
+
+    const distributeModalRef = useRef<DistributeModalRef>(null);
+
     const filterItems = cloneDeep(FILTER_ARR.goodsManagement);
+
     const columns = [
         {
             title: '序号',
@@ -19,8 +31,8 @@ const GoodsManagement = () => {
         },
         {
             title: '商品编号',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'goodsCode',
+            key: 'goodsCode',
             width: 125,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -28,26 +40,26 @@ const GoodsManagement = () => {
         },
         {
             title: '商品名称',
-            dataIndex: '',
-            key: '',
-            width: 90,
+            dataIndex: 'goodsName',
+            key: 'goodsName',
+            width: 150,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
             },
         },
         {
             title: '品牌',
-            dataIndex: '',
-            key: '',
-            width: 90,
+            dataIndex: 'brandName',
+            key: 'brandName',
+            width: 120,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
             },
         },
         {
             title: '单位换算',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'unitFactorName',
+            key: 'unitFactorName',
             width: 90,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -55,8 +67,8 @@ const GoodsManagement = () => {
         },
         {
             title: '小单位编码',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'baseBarcode',
+            key: 'baseBarcode',
             width: 90,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -64,8 +76,8 @@ const GoodsManagement = () => {
         },
         {
             title: '大单位编码',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'pkgBarcode',
+            key: 'pkgBarcode',
             width: 90,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -73,8 +85,8 @@ const GoodsManagement = () => {
         },
         {
             title: '规格',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'specification',
+            key: 'specification',
             width: 90,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -82,23 +94,31 @@ const GoodsManagement = () => {
         },
         {
             title: '已下发下游企业',
-            dataIndex: '',
-            key: '',
-            width: 90,
+            dataIndex: 'distributeCount',
+            key: 'distributeCount',
+            width: 120,
             render: (text: number, record: any, index: number) => {
-                return <span>{text || '-'}</span>;
+                return <span className={styles.distributeCount} onClick={() => {
+                    distributeModalRef.current?.show(0);
+                }}>{text}</span>;
             },
         },
         {
             title: '操作',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'action',
+            key: 'action',
             width: 90,
             render: (text: number, record: any, index: number) => {
-                return <span>{text || '-'}</span>;
+                return <span className={styles.distribute} onClick={() => {
+                    distributeModalRef.current?.show(1);
+                }}>下发</span>;
             },
         },
     ];
+
+    useEffect(() => {
+        store.queryGoodsList();
+    }, []);
 
     const btnGroupConfig = {
         [ButtonType.QUERY]: {
@@ -110,6 +130,9 @@ const GoodsManagement = () => {
             },
             auth: true,
         },
+        [ButtonType.RESET]: {
+            auth: true,
+        },
     };
 
     const onPaginationChange = (current: number, pageSize?: number) => {
@@ -117,6 +140,16 @@ const GoodsManagement = () => {
         //     store.setParams({ current, pageSize });
         // }
         // store.queryCustomerWithPagination({});
+    };
+
+    const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
+        console.log(`## newSelectedRowKeys=${JSON.stringify(newSelectedRowKeys)}`);
+        store.setSelectedGoods(newSelectedRowKeys);
+    };
+
+    const rowSelection: TableRowSelection<any> = {
+        selectedRowKeys: selectedGoods,
+        onChange: onSelectChange,
     };
 
     return (
@@ -129,8 +162,16 @@ const GoodsManagement = () => {
                     type='primary'
                     className={styles.importBtn}
                     onClick={() => {
-                        // store.exportReport('已解锁门店信息');
-                        message.success('开始导出，即将自动下载文件');
+                        
+                    }}
+                >
+                    刷新
+                </Button>
+                <Button
+                    type='primary'
+                    className={styles.importBtn}
+                    onClick={() => {
+                        
                     }}
                 >
                     批量下发
@@ -144,8 +185,9 @@ const GoodsManagement = () => {
                         loading={false}
                         scroll={{ x: window.innerWidth - 500, y: window.innerHeight - 370 }}
                         columns={columns}
-                        dataSource={[]}
+                        dataSource={pageData}
                         rowKey='id'
+                        rowSelection={rowSelection}
                         pagination={{
                             // current,
                             // pageSize,
@@ -160,8 +202,19 @@ const GoodsManagement = () => {
                     />
                 </div>
             </div>
+
+            <DistributeModal
+                ref={distributeModalRef}
+                store={store}
+                tab={0}
+                goodsId={1}
+                goodsName={'五得利牛板筋900g'}
+                onFinishDistribute={() => {
+
+                }}
+            />
         </div>
     );
 };
 
-export default GoodsManagement;
+export default observer(GoodsManagement);

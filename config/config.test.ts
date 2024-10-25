@@ -5,6 +5,6 @@ export default defineConfig({
         env: 'test',
         BASE_URL: 'https://test4-singer-plus.sobeter.com',
         APP_CENTER_URL: 'https://test-app-center.sobeter.com',
-        AUTH_SPHERE: 'https://test7-auth-sphere.sobeter.com',
+        AUTH_SPHERE: 'https://test4-auth-sphere.sobeter.com',
     },
 });
