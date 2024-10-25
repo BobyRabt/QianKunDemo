@@ -19,4 +19,24 @@ export default {
         url: '/api/channel/update',
         method: 'post',
     },
+    // 下游企业-列表
+    apiQueryDownstreamEnterpriseList: {
+        url: '/api/subCompany/page',
+        method: 'post',
+    },
+    // 下游企业-新增
+    apiAddDownstreamEnterprise: {
+        url: '/api/subCompany/add',
+        method: 'post',
+    },
+    // 下游企业-绑定
+    apiBindDownstreamEnterprise: {
+        url: '/api/subCompany/bind',
+        method: 'post',
+    },
+    // 下游企业-列表
+    apiUnbindDownstreamEnterprise: {
+        url: '/api/subCompany/unbind',
+        method: 'post',
+    },
 };

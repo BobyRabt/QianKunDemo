@@ -1,6 +1,5 @@
 import FilterItem, { FilterType } from '@/components/FilterItem';
 import { ButtonType, FilterItems } from '@/constants/filterConstants';
-import UserInfoStore from '@/store/UserInfoStore';
 import request from '@/utils/request';
 import { Button, DatePicker, Input, Select, Tag, TreeSelect } from 'antd';
 import dayjs from 'dayjs';
@@ -639,29 +638,6 @@ const ListFilter = (props, ref) => {
                 }
                 if (filterItem.endDateName === name) {
                     filterItem[filterItem.endDateName] = resultValue;
-                }
-            }
-
-            //当筛选项中有片区的时候需要选择了子公司后再选择片区（集团版逻辑）
-            const isPlus = UserInfoStore.isSingerPlus();
-            if (isPlus) {
-                const cidFilter = filterItems.filter((item) => item.paramName === 'cid');
-                const cidValueList =
-                    cidFilter && cidFilter[0]?.value.length > 0
-                        ? cidFilter[0].value.split(',')
-                        : [];
-                const index = filterItems.findIndex((item) => item.paramName === 'area_id');
-                if (cidFilter?.length > 0 && cidValueList?.length === 1) {
-                    if (index >= 0) {
-                        filterItems[index].disabled = false;
-                        filterItems[index].params = { cid: Number(cidFilter[0].value) };
-                    }
-                } else {
-                    if (index >= 0) {
-                        filterItems[index].disabled = true;
-                        filterItems[index].params = { cid: '' };
-                        filterItems[index].value = '';
-                    }
                 }
             }
 

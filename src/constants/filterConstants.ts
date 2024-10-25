@@ -56,22 +56,30 @@ export const FILTER_ARR = {
             name: FilterItems.INPUT,
             mode: FilterMode.DEFAULT,
             placeholder: '请输入下游企业名称、联系人、手机号查询',
-            paramName: '',
+            paramName: 'keyWord',
             label: '',
             value: '',
             defaultValue: '',
         },
         {
-            name: FilterItems.SELECT_FILTER,
+            name: FilterItems.SELECT,
             mode: FilterMode.DEFAULT,
-            paramName: '',
+            paramName: 'bindStatus',
             label: '授权状态',
             multiple: false,
             value: '',
             defaultValue: '',
-            apiName: '',
-            configId: '',
-            configName: '',
+            list: [
+                {
+                    value: 'YES',
+                    label: '已授权',
+                },
+                {
+                    value: 'NO',
+                    label: '未授权',
+                },
+                
+            ],
         },
     ],
     //商品管理
