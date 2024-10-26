@@ -11,7 +11,7 @@ export default defineConfig({
         title: '总部运营中心',
         locale: false, // 默认开启，如无需菜单国际化可关闭
     },
-    define: { 'process.env': { ...process.env } },
+    define: { 'process.env.NODE_ENV': process.env.UMI_ENV },
     qiankun: {
         master: {},
     },
