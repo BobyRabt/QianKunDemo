@@ -5,6 +5,7 @@ import { action, flow, makeAutoObservable } from 'mobx';
 export default class ChannelManagementStore {
     dataSource = [];
     showLowLevelModal: boolean = false; //下级渠道弹窗展示
+    tableKey: number = 0; //用来触发树状表格的异步展开
 
     constructor() {
         makeAutoObservable(this, {}, { autoBind: true });
@@ -36,6 +37,7 @@ export default class ChannelManagementStore {
                         children: children,
                     },
                 ];
+                this.tableKey = 1;
             }
         } catch {}
     });

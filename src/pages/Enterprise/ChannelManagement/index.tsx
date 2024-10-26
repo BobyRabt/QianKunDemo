@@ -1,7 +1,7 @@
 import { Button, Form, Input, Modal, Table, TreeSelect } from 'antd';
 import cn from 'classnames';
 import { observer, useLocalObservable } from 'mobx-react-lite';
-import { useEffect, useState } from 'react';
+import { SetStateAction, useEffect, useState } from 'react';
 import styles from './index.less';
 import ChannelManagementStore from './store/ChannelManagementStore';
 
@@ -14,18 +14,17 @@ const TYPE = {
 const ChannelManagement = observer(() => {
     const [form] = Form.useForm();
     const store = useLocalObservable(() => new ChannelManagementStore());
-    const { showLowLevelModal, dataSource } = store;
+    const { showLowLevelModal, dataSource, tableKey } = store;
     const [modal, contextHolder] = Modal.useModal();
     const [optType, setOptType] = useState<OPT_TYPE>();
-    const [curId, setCurId] = useState();
+    const [curId, setCurId] = useState<number>();
 
     const columns = [
         {
             title: '渠道名称',
             dataIndex: 'name',
             key: 'name',
-            width: 175,
-            render: (text: number, record: any, index: number) => {
+            render: (text: number) => {
                 return <span>{text || '-'}</span>;
             },
         },
@@ -33,8 +32,16 @@ const ChannelManagement = observer(() => {
             title: '操作',
             dataIndex: 'opt',
             key: '',
-            width: 90,
-            render: (text, record, index) => {
+            width: 200,
+            render: (
+                text: any,
+                record: {
+                    children: any;
+                    id: SetStateAction<undefined>;
+                    parentId: any;
+                    name: any;
+                },
+            ) => {
                 return (
                     <div className={styles.optWrapper}>
                         <Button
@@ -62,8 +69,11 @@ const ChannelManagement = observer(() => {
                             编辑
                         </Button>
                         <Button
-                            disabled={!record.parentId}
-                            className={cn(styles.optBtn, !record.parentId && styles.disabledBtn)}
+                            disabled={!record.parentId || !!record.children}
+                            className={cn(
+                                styles.optBtn,
+                                (!record.parentId || !!record.children) && styles.disabledBtn,
+                            )}
                             onClick={async (event) => {
                                 event.stopPropagation();
                                 const confirmed = await modal.confirm({
@@ -100,6 +110,38 @@ const ChannelManagement = observer(() => {
         });
     };
 
+    // 获取选中父类
+    const getSelectedItem = (id, treeData) => {
+        let selectedItem = null;
+        function childrenEach(children) {
+            return children.some((item) => {
+                if (item.id === id) {
+                    selectedItem = item;
+                    return true;
+                } else if (item.children) {
+                    return childrenEach(item.children);
+                }
+            });
+        }
+        childrenEach(treeData);
+        return selectedItem;
+    };
+
+    // 校验 不能选择自身及后代作为父类
+    const checkSelectedSelf = (selectedId: number, selfId: number, treeData: any) => {
+        const selfItem = getSelectedItem(selfId, treeData);
+        function childrenEach(children) {
+            return children.some((item) => {
+                if (item.id === selectedId) {
+                    return true;
+                } else if (item.children) {
+                    return childrenEach(item.children);
+                }
+            });
+        }
+        return childrenEach([selfItem]);
+    };
+
     return (
         <div className={styles.container}>
             {/* <div className={styles.optBtnWrapper}>
@@ -122,6 +164,7 @@ const ChannelManagement = observer(() => {
                         scroll={{ x: window.innerWidth - 500, y: window.innerHeight - 370 }}
                         columns={columns}
                         dataSource={dataSource}
+                        key={tableKey}
                         rowKey='id'
                         expandable={{
                             defaultExpandAllRows: true,
@@ -137,6 +180,7 @@ const ChannelManagement = observer(() => {
                 className='base-modal'
                 centered
                 destroyOnClose
+                forceRender
                 open={showLowLevelModal}
                 onOk={handleLowLevel}
                 onCancel={() => {
@@ -154,7 +198,28 @@ const ChannelManagement = observer(() => {
                     <Form.Item
                         label='父类'
                         name='parentId'
-                        rules={[{ required: true, message: '请选择父类' }]}
+                        rules={[
+                            { required: true, message: '请选择父类' },
+                            {
+                                validator(_, value) {
+                                    if (value) {
+                                        const isSelectedSelf = checkSelectedSelf(
+                                            value,
+                                            curId,
+                                            dataSource,
+                                        );
+                                        console.log('isSelectedSelf: ', isSelectedSelf);
+                                        if (optType === 'update' && isSelectedSelf) {
+                                            return Promise.reject('不能选择自身及以下作为父类');
+                                        }
+                                        // if (checkLevelLimit(selectedId)) {
+                                        //     return Promise.reject('调整后超过4级结构，请重新处理');
+                                        // }
+                                    }
+                                    return Promise.resolve();
+                                },
+                            },
+                        ]}
                     >
                         <TreeSelect
                             dropdownStyle={{ maxHeight: 400, overflow: 'auto' }}
