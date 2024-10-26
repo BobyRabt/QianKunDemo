@@ -356,7 +356,8 @@ export const requestFactory = (baseURL: string) => {
 };
 
 export const request = requestFactory(BASE_URL);
-export const authSphereRequest = requestFactory(AUTH_SPHERE);
+
+console.log('封装请求类AUTH_SPHERE', AUTH_SPHERE);
 
 // 根据域名，使用不同的请求对象
 const getRequest = (url: string) => {

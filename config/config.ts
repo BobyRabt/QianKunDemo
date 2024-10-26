@@ -1,4 +1,5 @@
 import { defineConfig } from '@umijs/max';
+console.log('config配置文件AUTH_SPHERE', AUTH_SPHERE);
 
 export default defineConfig({
     title: '总部运营中心',
@@ -10,10 +11,6 @@ export default defineConfig({
     layout: {
         title: '总部运营中心',
         locale: false, // 默认开启，如无需菜单国际化可关闭
-    },
-    define: {
-        'process.env.NODE_ENV': process.env.NODE_ENV,
-        'process.env.UMI_ENV': process.env.UMI_ENV,
     },
     qiankun: {
         master: {},

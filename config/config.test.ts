@@ -1,4 +1,5 @@
 import { defineConfig } from 'umi';
+console.log('test.config配置文件AUTH_SPHERE', AUTH_SPHERE);
 
 export default defineConfig({
     define: {
