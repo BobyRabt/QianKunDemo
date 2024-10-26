@@ -22,7 +22,7 @@ export default class EnterpriseAuthStore {
 
     constructor() {
         makeAutoObservable(this, {}, { autoBind: true });
-        this.authBindSuccess = true;
+        this.authBindSuccess = false;
     }
 
     @action
