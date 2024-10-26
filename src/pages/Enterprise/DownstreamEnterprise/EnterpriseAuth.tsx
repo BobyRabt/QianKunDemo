@@ -5,6 +5,8 @@ import styles from './EnterpriseAuth.less';
 import { Button, Input, message, Image, Drawer, Radio, Space } from 'antd';
 import zhoupu_logo from '@/assets/img/zhoupu_logo.png';
 import type { RadioChangeEvent } from 'antd';
+import { getHashParams } from "@/utils/stringUtil";
+import { CheckCircleOutlined } from '@ant-design/icons';
 
 export default observer(() => {
 
@@ -12,6 +14,9 @@ export default observer(() => {
     const {
         account,
         pwd,
+        tenants,
+        authBindSuccess,
+        hashParams,
     } = store;
 
     const [open, setOpen] = useState<boolean>(false);
@@ -30,6 +35,24 @@ export default observer(() => {
         const params = JSON.parse(captchaVerifyParam);
         await store.login(params, (success: boolean) => {
             captchaResult = success;
+            if (success) {
+                store.getTenantList((tenants: Tenant[]) => {
+                    if (tenants?.length === 0) {
+                        message.error('获取账号失败，请稍后再试～');
+                    } else if (tenants?.length === 1) {
+                        store.setCurrentTenant(tenants[0]);
+                        store.authBind((success: boolean) => {
+                            if (success) {
+                                message.success('授权成功～');
+                            }
+                        });
+                    } else {
+                        setOpen(true);
+                    }
+                });
+            } else {
+                message.error('授权失败，请稍后重试～');
+            }
         });
         return {
             captchaResult,
@@ -60,6 +83,9 @@ export default observer(() => {
             region: 'cn', //验证码示例所属地区，支持中国内地（cn）、新加坡（sgp）
         });
 
+        const hashParams = getHashParams();
+        store.setHashParams(hashParams);
+
         return () => {
             // 必须删除相关元素，否则再次mount多次调用 initAliyunCaptcha 会导致多次回调 captchaVerifyCallback
             document.getElementById('aliyunCaptcha-mask')?.remove();
@@ -73,9 +99,12 @@ export default observer(() => {
     };
 
     const onLoginPress = () => {
-        // setOpen(true);
         if (account?.length !== 11) {
             message.error('请输入正确手机号！');
+            return;
+        }
+        if (!pwd?.length) {
+            message.error('请输入密码!');
             return;
         }
         const openButton =
@@ -83,6 +112,15 @@ export default observer(() => {
                 'captcha-button',
             );
         openButton?.click();
+    }
+
+    if (authBindSuccess) {
+        return (
+            <div className={styles.successContainer}>
+                <CheckCircleOutlined style={{ fontSize: 32, color: '#666' }} />
+                <p className={styles.successTxt}>授权成功</p>
+            </div>
+        );
     }
 
     return (
@@ -116,7 +154,7 @@ export default observer(() => {
             </div>
 
             <div className={styles.codeRow}>
-                <span className={styles.label}>验证码</span>
+                <span className={styles.label}>密码</span>
                 <Input
                     placeholder='请输入登陆密码'
                     maxLength={12}
@@ -133,7 +171,7 @@ export default observer(() => {
 
             <p className={styles.tipsTxt}>
                 授权后即可与
-                <span>五得利面粉集团有限公司</span>
+                <span>{hashParams?.sgName || '--'}</span>
                 互联
             </p>
 
@@ -162,9 +200,11 @@ export default observer(() => {
             >
                 <Radio.Group onChange={onChange} value={selectAccount}>
                 <Space direction="vertical">
-                    <Radio value={1}>南京高盛阳光科技（100000012）</Radio>
-                    <Radio value={2}>南京高盛阳光科技（100000013）</Radio>
-                    <Radio value={3}>南京高盛阳光科技（100000014）</Radio>
+                    {tenants?.map((item: Tenant) => {
+                        return (
+                            <Radio key={item.id} value={item.id}>{item.id}(${item.name})</Radio>
+                        );
+                    })}
                 </Space>
                 </Radio.Group>
 
