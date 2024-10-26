@@ -1,5 +1,4 @@
 import { defineConfig } from '@umijs/max';
-console.log('config配置文件AUTH_SPHERE', AUTH_SPHERE);
 
 export default defineConfig({
     title: '总部运营中心',
