@@ -71,7 +71,7 @@ const GoodsManagement = () => {
             title: '小单位编码',
             dataIndex: 'baseBarcode',
             key: 'baseBarcode',
-            width: 90,
+            width: 120,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
             },
@@ -80,7 +80,7 @@ const GoodsManagement = () => {
             title: '大单位编码',
             dataIndex: 'pkgBarcode',
             key: 'pkgBarcode',
-            width: 90,
+            width: 120,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
             },
@@ -138,10 +138,9 @@ const GoodsManagement = () => {
     };
 
     const onPaginationChange = (current: number, pageSize?: number) => {
-        if (pageSize) {
-            store.setCurrent(current);
-            store.setPageSize(pageSize);
-        }
+        console.log(`## onPaginationChange current=${current}, pageSize=${pageSize}`);
+        store.setCurrent(current || 1);
+        store.setPageSize(pageSize || 10);
         store.queryGoodsList();
     };
 
@@ -210,7 +209,7 @@ const GoodsManagement = () => {
                 store={store}
                 tab={0}
                 onFinishDistribute={() => {
-
+                    store.queryGoodsList();
                 }}
             />
 
@@ -218,7 +217,7 @@ const GoodsManagement = () => {
                 ref={batchDistributeModalRef}
                 store={store}
                 onFinishDistribute={() => {
-
+                    store.queryGoodsList();
                 }}
             />
         </div>

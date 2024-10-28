@@ -39,6 +39,8 @@ export default observer(forwardRef((props: Props, ref) => {
         distributeCurrent,
         distributePageSize,
         distributeTotal,
+
+        selectedCompany,
      } = store;
 
     const [open, setOpen] = useState<boolean>(false);
@@ -49,15 +51,13 @@ export default observer(forwardRef((props: Props, ref) => {
 
     const [distributeTab, setDistributeTab] = useState<0 | 1>(tab || 0);
 
-    useEffect(() => {
-        store.distributeCompanyList(false, distributeTab === 0 ? true : false);
-    }, []);
-
     const show = (_tab: 0 | 1, _goodsId: number, _goodsName: string) => {
         setDistributeTab(_tab);
         setGoodsId(_goodsId);
         setGoodsName(_goodsName);
         setOpen(true);
+
+        store.distributeCompanyList(false, _tab === 0 ? true : false, { goodsId: _goodsId });
     }
 
     const hide = () => {
@@ -77,7 +77,7 @@ export default observer(forwardRef((props: Props, ref) => {
             callback: {
                 onClick: (params: any) => {
                     store.setDistributeSearchKey = params.keyword
-                    store.distributeCompanyList(false, distributeTab === 0 ? true : false);
+                    store.distributeCompanyList(false, distributeTab === 0 ? true : false, { goodsId });
                 },
             },
             auth: true,
@@ -96,8 +96,8 @@ export default observer(forwardRef((props: Props, ref) => {
         },
         {
             title: '下游企业名称',
-            dataIndex: 'goodsCode',
-            key: 'goodsCode',
+            dataIndex: 'cidName',
+            key: 'cidName',
             width: 125,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -105,8 +105,8 @@ export default observer(forwardRef((props: Props, ref) => {
         },
         {
             title: '联系人',
-            dataIndex: 'goodsName',
-            key: 'goodsName',
+            dataIndex: 'linkman',
+            key: 'linkman',
             width: 90,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -114,8 +114,8 @@ export default observer(forwardRef((props: Props, ref) => {
         },
         {
             title: '联系人手机号',
-            dataIndex: 'brandName',
-            key: 'brandName',
+            dataIndex: 'linkmanPhone',
+            key: 'linkmanPhone',
             width: 90,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -123,8 +123,8 @@ export default observer(forwardRef((props: Props, ref) => {
         },
         {
             title: '舟谱帐套编号',
-            dataIndex: 'unitFactorName',
-            key: 'unitFactorName',
+            dataIndex: 'cid',
+            key: 'cid',
             width: 90,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -133,11 +133,9 @@ export default observer(forwardRef((props: Props, ref) => {
     ];
 
     const onPaginationChange = (current: number, pageSize?: number) => {
-        if (pageSize) {
-            store.setDistributeCurrent(current);
-            store.setDistributePageSize(pageSize);
-        }
-        store.distributeCompanyList(false, distributeTab === 0 ? true : false);
+        store.setDistributeCurrent(current || 1);
+        store.setDistributePageSize(pageSize || 10);
+        store.distributeCompanyList(false, distributeTab === 0 ? true : false, { goodsId });
     };
 
     const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
@@ -157,11 +155,24 @@ export default observer(forwardRef((props: Props, ref) => {
             centered
             destroyOnClose
             open={open}
-            onOk={() => {
+            onOk={async () => {
                 if (distributeTab === 0) {
                     setOpen(false);
                 } else {
-
+                    if (!selectedCompany?.length) {
+                        message.error('请选择下发的企业');
+                        return;
+                    }
+                    // @ts-ignore
+                    const { code } = await store.distribute({goodsIdList: [goodsId]});
+                    if (code === 0) {
+                        message.success('商品下发成功～');
+                        onFinishDistribute?.();
+                        store.setSelectedCompany([]);
+                        setOpen(false);
+                    } else {
+                        message.error('下发失败，请稍后再试～');
+                    }
                 }
             }}
             cancelText={''}
@@ -190,7 +201,7 @@ export default observer(forwardRef((props: Props, ref) => {
                     loading={false}
                     scroll={{ y: 300 }}
                     columns={distributeColumns}
-                    dataSource={[{}, {}, {}]}
+                    dataSource={distributeTab === 0 ? distributedData : noDistributedData}
                     rowKey='id'
                     rowSelection={distributeTab === 1 ? rowSelection : undefined}
                     pagination={{

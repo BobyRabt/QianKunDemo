@@ -1,4 +1,5 @@
 import request from '@/utils/request';
+import { message } from 'antd';
 import { action, flow, makeAutoObservable } from 'mobx';
 
 export default class GoodsManagementStore {
@@ -8,11 +9,7 @@ export default class GoodsManagementStore {
     current: number = 1;
     pageSize: number = 10;
     total: number = 1;
-    pageData: any[] = [
-        { id: 1, goodsName: '五得利牛板筋500g', distributeCount: 2, },
-        { id: 2, goodsName: '五得利精选面粉', distributeCount: 4, },
-        { id: 3, goodsName: '五得利特级铁板烧', distributeCount: 5, },
-    ];
+    pageData: any[] = [];
 
     // 选中商品
     selectedGoods: any[] = [];
@@ -25,7 +22,7 @@ export default class GoodsManagementStore {
     distributePageSize: number = 1;
     distributeTotal: number = 1;
 
-    // 选中商品
+    // 选中下游企业
     selectedCompany: any[] = [];
     
     constructor() {
@@ -82,7 +79,7 @@ export default class GoodsManagementStore {
             };
             const { code, data } = yield request('apiGoodsList', params);
             if (code === 0 && data) {
-                const { footer, records, total } = data;
+                const { records, total } = data;
                 this.pageData = records;
                 this.total = total;
             }
@@ -92,29 +89,26 @@ export default class GoodsManagementStore {
     // 拉取（刷新后台数据）
     pullGoodsList = flow(function* (this: GoodsManagementStore) {
         try {
-            const { code, data } = yield request('apiPullGoodsList', {});
-            if (code === 0 && data) {
-                // TODO
+            const { code } = yield request('apiPullGoodsList', {});
+            if (code === 0) {
+                message.success('刷新成功，稍后数据即会更新');
             }
         } catch {}
     });
 
     // 下发
-    distribute = flow(function* (this: GoodsManagementStore) {
+    distribute = flow(function* (this: GoodsManagementStore, subParams?: any) {
         try {
             const params = {
-                companyIdList: [],
-                goodsIdList: [],
+                companyIdList: this.selectedCompany,
+                goodsIdList: this.selectedGoods,
             };
-            const { code, data } = yield request('apiDistribute', params);
-            if (code === 0 && data) {
-                // TODO
-            }
+            return request('apiDistribute', {...params, ...(subParams || {})});
         } catch {}
     });
 
     // apiDistributeCompanyList
-    distributeCompanyList = flow(function* (this: GoodsManagementStore, isBatch: any, _hasDistributed: boolean) {
+    distributeCompanyList = flow(function* (this: GoodsManagementStore, isBatch: any, _hasDistributed: boolean, subParams?: any) {
         try {
             const params: any = {
                 companyName: this.distributeSearchKey,
@@ -126,9 +120,15 @@ export default class GoodsManagementStore {
                 params['goodsId'] = this.selectedGoods;
                 params['hasDistributed'] = _hasDistributed;
             }
-            const { code, data } = yield request('apiDistributeCompanyList', params);
+            const { code, data } = yield request('apiDistributeCompanyList', {...params, ...(subParams || {})});
             if (code === 0 && data) {
-                // TODO
+                const { records, total } = data;
+                if (_hasDistributed) {
+                    this.distributedData = records;
+                } else {
+                    this.noDistributedData = records;
+                }
+                this.distributeTotal = total;
             }
         } catch {}
     });
