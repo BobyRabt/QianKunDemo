@@ -57,6 +57,7 @@ export default observer(forwardRef((props: Props, ref) => {
         setGoodsName(_goodsName);
         setOpen(true);
 
+        store.setDistributeCurrent(1);
         store.distributeCompanyList(false, _tab === 0 ? true : false, { goodsId: _goodsId });
     }
 
