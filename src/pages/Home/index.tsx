@@ -4,7 +4,7 @@ import styles from './index.less';
 const HomePage: React.FC = () => {
     return (
         <div className={styles.container}>
-            <h1>你好，欢迎来到舟谱总部运营中心！</h1>
+            <h1>你好，欢迎来到总部运营中心！</h1>
             <img src={img}></img>
         </div>
     );
