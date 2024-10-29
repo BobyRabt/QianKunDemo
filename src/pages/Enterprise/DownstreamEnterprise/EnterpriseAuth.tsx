@@ -125,11 +125,9 @@ export default observer(() => {
 
     return (
         <div className={styles.loginPage}>
-            <p className={styles.titleTxt}>企业互联授权</p>
-
             <Image
-                width={160}
-                style={{ marginTop: 32 }}
+                width={180}
+                style={{ marginTop: 96 }}
                 src={zhoupu_logo}
                 preview={false}
             />

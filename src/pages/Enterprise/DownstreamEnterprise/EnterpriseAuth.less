@@ -18,19 +18,13 @@
         align-items: center;
         width: 100%;
         margin-top: 64px;
-        padding: 6px 0;
+        padding: 12px 0;
         border-bottom: 1px #f0f0f0 solid;
 
         .label {
             color: #999;
             font-size: 16px;
-        }
-
-        :global(.ant-input) {
-            position: relative;
-            flex: 1;
-            color: #333;
-            font-size: 18px;
+            font-weight: 400;
         }
     }
 
@@ -40,27 +34,22 @@
         align-items: center;
         width: 100%;
         margin-top: 16px;
-        padding: 6px 0;
+        padding: 12px 0;
         border-bottom: 1px #f0f0f0 solid;
 
         .label {
             color: #999;
             font-size: 16px;
-        }
-
-        :global(.ant-input) {
-            position: relative;
-            flex: 1;
-            color: #333;
-            font-size: 18px;
+            font-weight: 400;
         }
     }
 
     .tipsTxt {
         width: 100%;
         margin-top: 32px;
-        color: '#999';
+        color: #333;
         font-size: 14px;
+        font-weight: 400;
 
         // &:span {
         //     font-weight: bold;
@@ -69,7 +58,7 @@
     }
 
     .login {
-        height: 36px;
+        height: 48px;
         margin-top: 48px;
         font-size: 14px;
         background-color: #1876ff;
@@ -110,6 +99,14 @@
             border-radius: 4px;
         }
     }
+}
+
+:global(.ant-input) {
+    position: relative;
+    flex: 1;
+    color: #333;
+    font-size: 15px !important;
+    font-weight: 400;
 }
 
 .successContainer {
