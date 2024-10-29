@@ -2,7 +2,7 @@ import { defineConfig } from '@umijs/max';
 
 export default defineConfig({
     title: '总部运营中心',
-    antd: {},
+    // antd: {},
     access: {},
     model: {},
     initialState: {},
@@ -71,22 +71,4 @@ export default defineConfig({
     ],
     npmClient: 'npm',
     scripts: [`https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js`],
-    // chainWebpack: function (config) {
-    //     config.merge({
-    //         optimization: {
-    //             splitChunks: {
-    //                 chunks: 'all',
-    //                 minChunks: 2,
-    //                 automaticNameDelimiter: '.',
-    //                 cacheGroups: {
-    //                     vendor: {
-    //                         name: 'vendors',
-    //                         test: /[\\/]node_modules[\\/]/,
-    //                         priority: 10,
-    //                     },
-    //                 },
-    //             },
-    //         },
-    //     });
-    // },
 });

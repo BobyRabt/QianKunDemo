@@ -78,7 +78,6 @@ export const FILTER_ARR = {
                     value: 'NO',
                     label: '未授权',
                 },
-                
             ],
         },
     ],
@@ -100,6 +99,18 @@ export const FILTER_ARR = {
             name: FilterItems.INPUT,
             mode: FilterMode.DEFAULT,
             placeholder: '请输入企业名称',
+            paramName: 'keyword',
+            label: '',
+            value: '',
+            defaultValue: '',
+        },
+    ],
+    //下游企业-采销协同-客户弹窗
+    selectCustomer: [
+        {
+            name: FilterItems.INPUT,
+            mode: FilterMode.DEFAULT,
+            placeholder: '请输入客户名称',
             paramName: 'keyword',
             label: '',
             value: '',

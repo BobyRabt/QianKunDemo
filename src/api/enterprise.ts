@@ -39,4 +39,24 @@ export default {
         url: '/api/subCompany/unbind',
         method: 'post',
     },
+    // 下游企业-仓库列表
+    apiQueryDownstreamWarehouseList: {
+        url: '/api/subCompanyConfig/query-down-warehouse-list',
+        method: 'get',
+    },
+    // 下游企业-客户列表
+    apiQueryDownstreamConsumerList: {
+        url: '/api/subCompanyConfig/query-top-consumer-list',
+        method: 'get',
+    },
+    // 下游企业-采销协同查询
+    apiQueryDownstreamEnterpriseConfig: {
+        url: '/api/subCompanyConfig/query',
+        method: 'get',
+    },
+    // 下游企业-采销协同保存
+    apiSaveDownstreamEnterpriseConfig: {
+        url: '/api/subCompanyConfig/config/save',
+        method: 'post',
+    },
 };

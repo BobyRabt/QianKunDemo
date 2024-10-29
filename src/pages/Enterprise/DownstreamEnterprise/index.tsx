@@ -1,10 +1,11 @@
-import { ListFilter } from '@/components';
+import { BatchImport, ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
-import { QuestionCircleOutlined } from '@ant-design/icons';
+import { QuestionCircleOutlined, SearchOutlined } from '@ant-design/icons';
 import { Button, Form, Input, message, Modal, Select, Table, Tooltip } from 'antd';
-import { cloneDeep } from 'lodash';
+import { cloneDeep, debounce } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
-import { useEffect } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import SelectCustomer from './components/SelectCustomer';
 import styles from './index.less';
 import DownstreamEnterpriseStore from './store/DownstreamEnterpriseStore';
 
@@ -17,17 +18,30 @@ const DownstreamEnterprise = observer(() => {
     const [enpForm] = Form.useForm();
     const [confForm] = Form.useForm();
     const store = useLocalObservable(() => new DownstreamEnterpriseStore());
-    const { dataSource, addEnterpriseModal, synConfigureModal, queryParams } = store;
+    const {
+        dataSource,
+        addEnterpriseModal,
+        synConfigureModal,
+        customerModal,
+        queryParams,
+        consumerList,
+        warehouseList,
+        downWarehouseId,
+        topConsumerId,
+        customerQueryParams,
+        selectCompId,
+    } = store;
     const { current, pageSize, total } = queryParams;
     const filterItems = cloneDeep(FILTER_ARR.downstreamEnterprise);
     const [modal, contextHolder] = Modal.useModal();
+    const [selectCustomerId, setSelectCustomerId] = useState<number>();
     const columns = [
         {
             title: '序号',
             dataIndex: 'index',
             key: 'index',
             width: 50,
-            render: (text: number, record: any, index: number) => {
+            render: (_text: number, _record: any, index: number) => {
                 return <span>{index + 1}</span>;
             },
         },
@@ -35,8 +49,7 @@ const DownstreamEnterprise = observer(() => {
             title: '下游企业名称',
             dataIndex: 'cidName',
             key: 'cidName',
-            // width: 175,
-            render: (text: number, record: any, index: number) => {
+            render: (text: number, _record: any, _index: number) => {
                 return <span>{text || '-'}</span>;
             },
         },
@@ -45,7 +58,7 @@ const DownstreamEnterprise = observer(() => {
             dataIndex: 'linkman',
             key: 'linkman',
             width: 120,
-            render: (text: number, record: any, index: number) => {
+            render: (text: number, _record: any, _index: number) => {
                 return <span>{text || '-'}</span>;
             },
         },
@@ -54,7 +67,7 @@ const DownstreamEnterprise = observer(() => {
             dataIndex: 'linkmanPhone',
             key: 'linkmanPhone',
             width: 120,
-            render: (text: number, record: any, index: number) => {
+            render: (text: number, _record: any, _index: number) => {
                 return <span>{text || '-'}</span>;
             },
         },
@@ -63,7 +76,7 @@ const DownstreamEnterprise = observer(() => {
             dataIndex: 'bindStatus',
             key: 'bindStatus',
             width: 90,
-            render: (text: number, record: any, index: number) => {
+            render: (text: number, _record: any, _index: number) => {
                 return <span>{BIND_STATUS[text] || '-'}</span>;
             },
         },
@@ -72,7 +85,7 @@ const DownstreamEnterprise = observer(() => {
             dataIndex: 'cid',
             key: 'cid',
             width: 120,
-            render: (text: number, record: any, index: number) => {
+            render: (text: number, _record: any, _index: number) => {
                 return <span>{text || '-'}</span>;
             },
         },
@@ -81,7 +94,7 @@ const DownstreamEnterprise = observer(() => {
             dataIndex: 'syncGoodsCount',
             key: 'syncGoodsCount',
             width: 90,
-            render: (text: number, record: any, index: number) => {
+            render: (text: number, _record: any, _index: number) => {
                 return <span>{text || '-'}</span>;
             },
         },
@@ -97,7 +110,7 @@ const DownstreamEnterprise = observer(() => {
             dataIndex: '',
             key: '',
             width: 90,
-            render: (text, record, index) => {
+            render: (_text, record, _index) => {
                 return (
                     <div className={styles.optWrapper}>
                         <Button
@@ -146,13 +159,28 @@ const DownstreamEnterprise = observer(() => {
             dataIndex: '',
             key: '',
             width: 90,
-            render: (text, record, index) => {
+            render: (_text, record, _index) => {
                 return (
                     <div className={styles.optWrapper}>
                         <Button
                             className={styles.optBtn}
                             onClick={() => {
-                                store.setParams({ synConfigureModal: true });
+                                if (record.bindStatus === 'NO') {
+                                    message.error('请先进行数据授权后重试！');
+                                    return;
+                                }
+
+                                store.queryDownstreamWarehouseList({ subCompanyId: record.id });
+                                store.queryDownstreamConsumerList({
+                                    subCompanyId: record.id,
+                                    current: 1,
+                                    size: 50,
+                                });
+                                store.queryDownstreamEnterpriseConfig({ subCompanyId: record.id });
+                                store.setParams({
+                                    synConfigureModal: true,
+                                    selectCompId: record.id,
+                                });
                             }}
                         >
                             协同配置
@@ -189,6 +217,35 @@ const DownstreamEnterprise = observer(() => {
         store.queryDownstreamEnterpriseList({});
     };
 
+    const loadMore = useCallback(
+        (e: { target: any }) => {
+            const { target } = e;
+            if (target.scrollTop + target.offsetHeight === target.scrollHeight) {
+                const { current, total } = customerQueryParams;
+                if (consumerList.length < total) {
+                    store.queryDownstreamConsumerList({
+                        current: current + 1,
+                    });
+                }
+            }
+        },
+        [consumerList.length, customerQueryParams],
+    );
+
+    const onSearch = useMemo(
+        () =>
+            debounce((value) => {
+                if (value?.length > 887) {
+                    return;
+                }
+                const queryText = value.trim();
+                store.queryDownstreamConsumerList({
+                    keyword: queryText,
+                });
+            }, 300),
+        [],
+    );
+
     const handleCreateDownEnp = () => {
         enpForm.validateFields().then((values) => {
             const param = {
@@ -200,7 +257,23 @@ const DownstreamEnterprise = observer(() => {
         });
     };
 
-    const handleSynConfigure = () => {};
+    // 采销协同配置
+    const handleSynConfigure = () => {
+        confForm.validateFields().then((values) => {
+            const params = {
+                subCompanyId: selectCompId,
+                topConsumerId: values.topConsumerId,
+                downWarehouseId: values.downWarehouseId,
+            };
+            store.saveDownstreamEnterpriseConfig(params);
+        });
+    };
+
+    // 客户选择
+    const handleSelectCustomer = (selectedRowKey) => {
+        confForm.setFieldValue('topConsumerId', selectedRowKey);
+        store.setParams({ customerModal: false });
+    };
 
     return (
         <div className={styles.container}>
@@ -232,7 +305,7 @@ const DownstreamEnterprise = observer(() => {
                 <div className='base-table' style={{ width: '100%' }}>
                     <Table
                         id={`DownstreamEnterpriseTable`}
-                        rowClassName={(record, i) => (i % 2 === 1 ? styles.even : '')}
+                        rowClassName={(_record, i) => (i % 2 === 1 ? styles.even : '')}
                         loading={false}
                         scroll={{ x: window.innerWidth - 500, y: window.innerHeight - 370 }}
                         columns={columns}
@@ -299,6 +372,7 @@ const DownstreamEnterprise = observer(() => {
                 title='采销协同配置'
                 width={650}
                 className='base-modal'
+                wrapClassName={styles.container}
                 centered
                 destroyOnClose
                 open={synConfigureModal}
@@ -313,25 +387,105 @@ const DownstreamEnterprise = observer(() => {
                     layout='horizontal'
                     labelCol={{ span: 4 }}
                     wrapperCol={{ span: 20 }}
+                    initialValues={{
+                        topConsumerId: topConsumerId,
+                        downWarehouseId: downWarehouseId,
+                    }}
                 >
                     <p style={{ marginBottom: 20 }}>
                         当总部账套销售订单完成时，对应的下游企业账套下自动采购入库。
                     </p>
                     <Form.Item
                         label='客户'
-                        name=''
+                        name='topConsumerId'
                         rules={[{ required: true, message: '请选择客户' }]}
                     >
-                        <Select placeholder={'为当前下游企业关联总部账套中的客户'}></Select>
+                        <Select
+                            allowClear
+                            showSearch
+                            fieldNames={{ label: 'name', value: 'id' }}
+                            options={consumerList}
+                            placeholder={'为当前下游企业关联总部账套中的客户'}
+                            optionFilterProp='label'
+                            filterOption={(input, option) =>
+                                (option?.name ?? '').toLowerCase().includes(input.toLowerCase())
+                            }
+                            onPopupScroll={loadMore}
+                            onSearch={onSearch}
+                            suffixIcon={
+                                <SearchOutlined
+                                    style={{ fontSize: 16, color: '#3333338a' }}
+                                    onClick={() => {
+                                        const selected = confForm.getFieldValue('topConsumerId');
+                                        selected && setSelectCustomerId(selected);
+                                        store.setParams({ customerModal: true });
+                                    }}
+                                />
+                            }
+                        ></Select>
                     </Form.Item>
                     <Form.Item
                         label='仓库'
-                        name=''
+                        name='downWarehouseId'
                         rules={[{ required: true, message: '请选择仓库' }]}
                     >
-                        <Select placeholder={'为当前下游企业选择采购入库仓库'}></Select>
+                        <Select
+                            allowClear
+                            showSearch
+                            fieldNames={{ label: 'name', value: 'id' }}
+                            options={warehouseList}
+                            placeholder={'为当前下游企业选择采购入库仓库'}
+                            optionFilterProp='label'
+                            filterOption={(input, option) =>
+                                (option?.name ?? '').toLowerCase().includes(input.toLowerCase())
+                            }
+                        ></Select>
                     </Form.Item>
                 </Form>
+            </Modal>
+            <Modal
+                title='选择客户'
+                width={900}
+                className='base-modal'
+                wrapClassName={styles.container}
+                centered
+                destroyOnClose
+                open={customerModal}
+                onOk={handleSelectCustomer}
+                onCancel={() => {
+                    store.setParams({ customerModal: false });
+                }}
+                footer={() => {
+                    return (
+                        <div className={styles.footerWrapper}>
+                            <div className={styles.leftWrapper}>
+                                <span>提示：双击客户可直接选中并关闭弹窗</span>
+                            </div>
+                            <div>
+                                <Button
+                                    style={{ marginRight: 10 }}
+                                    onClick={() => {
+                                        store.setParams({ customerModal: false });
+                                    }}
+                                >
+                                    取消
+                                </Button>
+                                <Button type='primary' onClick={handleSelectCustomer}>
+                                    确定
+                                </Button>
+                            </div>
+                        </div>
+                    );
+                }}
+            >
+                <SelectCustomer
+                    store={store}
+                    selectCustomerId={selectCustomerId}
+                    onOk={handleSelectCustomer}
+                ></SelectCustomer>
+            </Modal>
+            <Modal>
+                <BatchImport></BatchImport>
             </Modal>
             {contextHolder}
         </div>

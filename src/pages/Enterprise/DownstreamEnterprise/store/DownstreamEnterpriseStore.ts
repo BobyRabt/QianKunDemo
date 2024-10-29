@@ -5,12 +5,25 @@ import { action, flow, makeAutoObservable } from 'mobx';
 export default class DownstreamEnterpriseStore {
     addEnterpriseModal: boolean = false; //创建下游企业弹窗
     synConfigureModal: boolean = false; //采销协同弹窗
+    customerModal: boolean = false; //采销协同-客户选择弹窗
     dataSource = [];
     queryParams = {
         current: 1,
         pageSize: 10,
         total: 0,
     };
+    warehouseList: [] = []; //采销协同仓库列表
+    consumerList: [] = []; //采销协同客户列表
+    downWarehouseId = null; //仓库id
+    topConsumerId = null; //客户id
+    customerQueryParams = {
+        keyword: '',
+        current: 1,
+        pageSize: 50,
+        total: 0,
+        loading: false,
+    };
+    selectCompId = null; //选择的下游企业id
 
     constructor() {
         makeAutoObservable(this, {}, { autoBind: true });
@@ -54,12 +67,12 @@ export default class DownstreamEnterpriseStore {
         } catch {}
     });
 
-    // 绑定下游企业
+    // 绑定下游企业-发送短信
     bindDownstreamEnterprise = flow(function* (this: DownstreamEnterpriseStore, param) {
         try {
             const { code } = yield request('apiBindDownstreamEnterprise', param);
             if (code === 0) {
-                message.success('绑定成功');
+                message.success('授权短信已发送，等待企业联系人授权');
                 this.queryDownstreamEnterpriseList({});
             }
         } catch {}
@@ -72,6 +85,68 @@ export default class DownstreamEnterpriseStore {
             if (code === 0) {
                 message.success('解绑成功');
                 this.queryDownstreamEnterpriseList({});
+            }
+        } catch {}
+    });
+
+    // 查询仓库列表
+    queryDownstreamWarehouseList = flow(function* (this: DownstreamEnterpriseStore, param) {
+        try {
+            const { code, data } = yield request('apiQueryDownstreamWarehouseList', param);
+            if (code === 0) {
+                this.warehouseList = data;
+            }
+        } catch {}
+    });
+
+    // 查询客户列表-分页
+    queryDownstreamConsumerList = flow(function* (this: DownstreamEnterpriseStore, param) {
+        try {
+            this.customerQueryParams.loading = true;
+            const params = Object.assign(
+                {},
+                this.customerQueryParams,
+                { subCompanyId: this.selectCompId, size: this.customerQueryParams.pageSize },
+                param,
+            );
+            const { code, data } = yield request('apiQueryDownstreamConsumerList', params);
+            if (code === 0) {
+                const { current, records, size, total } = data;
+                //选择客户弹窗的数据不拼接
+                if (!!param.isTable) {
+                    this.consumerList = records;
+                } else {
+                    this.consumerList = this.consumerList.concat(records);
+                }
+                this.customerQueryParams = {
+                    keyword: this.customerQueryParams.keyword,
+                    current,
+                    pageSize: size,
+                    total,
+                    loading: false,
+                };
+            }
+        } catch {}
+    });
+
+    // 查询配置详情
+    queryDownstreamEnterpriseConfig = flow(function* (this: DownstreamEnterpriseStore, param) {
+        try {
+            const { code, data } = yield request('apiQueryDownstreamEnterpriseConfig', param);
+            if (code === 0) {
+                const { downWarehouseId, topConsumerId } = data;
+                this.downWarehouseId = downWarehouseId;
+                this.topConsumerId = topConsumerId;
+            }
+        } catch {}
+    });
+
+    // 保存配置详情
+    saveDownstreamEnterpriseConfig = flow(function* (this: DownstreamEnterpriseStore, param) {
+        try {
+            const { code } = yield request('apiSaveDownstreamEnterpriseConfig', param);
+            if (code === 0) {
+                message.success('保存成功');
             }
         } catch {}
     });
