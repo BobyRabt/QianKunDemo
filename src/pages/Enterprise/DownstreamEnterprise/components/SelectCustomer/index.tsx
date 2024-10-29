@@ -3,16 +3,16 @@ import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
 import { Table } from 'antd';
 import { cloneDeep } from 'lodash';
 import { observer } from 'mobx-react-lite';
-import { Key, useState } from 'react';
+import { Key, useImperativeHandle, useState } from 'react';
 import styles from './index.less';
 
 type Props = {
     store: any;
     selectCustomerId: number | undefined;
-    onOk: (id: number) => void;
+    onOk: () => void;
 };
 
-const SelectCustomer = observer((props: Props) => {
+const SelectCustomer = (props: Props, ref: any) => {
     const { store, selectCustomerId, onOk } = props;
     const [selectedRowKey, setSelectedRowKey] = useState<React.Key[]>([selectCustomerId]);
     const { consumerList, customerQueryParams } = store;
@@ -40,6 +40,16 @@ const SelectCustomer = observer((props: Props) => {
             dataIndex: 'address',
         },
     ];
+
+    useImperativeHandle(
+        ref,
+        () => {
+            return {
+                selectedRowKey,
+            };
+        },
+        [selectedRowKey],
+    );
 
     const btnGroupConfig = {
         [ButtonType.QUERY]: {
@@ -110,7 +120,7 @@ const SelectCustomer = observer((props: Props) => {
                                 e.stopPropagation();
                                 setSelectedRowKey([record.id]);
                                 // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-                                onOk && onOk(selectedRowKey[0]);
+                                onOk && onOk();
                             },
                         })}
                     />
@@ -118,6 +128,6 @@ const SelectCustomer = observer((props: Props) => {
             </div>
         </div>
     );
-});
+};
 
-export default SelectCustomer;
+export default observer(SelectCustomer, { forwardRef: true });

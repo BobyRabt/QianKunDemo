@@ -4,7 +4,7 @@ import { QuestionCircleOutlined, SearchOutlined } from '@ant-design/icons';
 import { Button, Form, Input, message, Modal, Select, Table, Tooltip } from 'antd';
 import { cloneDeep, debounce } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import SelectCustomer from './components/SelectCustomer';
 import styles from './index.less';
 import DownstreamEnterpriseStore from './store/DownstreamEnterpriseStore';
@@ -35,6 +35,7 @@ const DownstreamEnterprise = observer(() => {
     const filterItems = cloneDeep(FILTER_ARR.downstreamEnterprise);
     const [modal, contextHolder] = Modal.useModal();
     const [selectCustomerId, setSelectCustomerId] = useState<number>();
+    const customersRef = useRef(null); // 客户弹窗ref
     const columns = [
         {
             title: '序号',
@@ -272,9 +273,12 @@ const DownstreamEnterprise = observer(() => {
     };
 
     // 客户选择
-    const handleSelectCustomer = (selectedRowKey) => {
-        confForm.setFieldValue('topConsumerId', selectedRowKey);
-        store.setParams({ customerModal: false });
+    const handleSelectCustomer = () => {
+        if (customersRef && customersRef?.current) {
+            const selectedId = customersRef?.current?.selectedRowKey[0];
+            confForm.setFieldValue('topConsumerId', selectedId);
+            store.setParams({ customerModal: false });
+        }
     };
 
     return (
@@ -481,6 +485,7 @@ const DownstreamEnterprise = observer(() => {
                 }}
             >
                 <SelectCustomer
+                    ref={customersRef}
                     store={store}
                     selectCustomerId={selectCustomerId}
                     onOk={handleSelectCustomer}
