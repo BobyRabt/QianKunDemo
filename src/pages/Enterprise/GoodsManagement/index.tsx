@@ -127,6 +127,7 @@ const GoodsManagement = () => {
             callback: {
                 onClick: (params: any) => {
                     store.setSearchKey(params.keyword);
+                    store.setCurrent(1);
                     store.queryGoodsList();
                 },
             },

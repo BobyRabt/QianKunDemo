@@ -61,10 +61,6 @@ class LoginStore {
             } else if (code === 10011) {
                 // 验证码校验失败
                 callback?.(false);
-            } else if (code === 10080) {
-                // 验证码发送失败
-                message.error(msg);
-                callback?.(true);
             } else {
                 callback?.(true);
             }
