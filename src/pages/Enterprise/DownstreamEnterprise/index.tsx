@@ -175,6 +175,7 @@ const DownstreamEnterprise = observer(() => {
                                     subCompanyId: record.id,
                                     current: 1,
                                     size: 50,
+                                    isTable: true,
                                 });
                                 store.queryDownstreamEnterpriseConfig({ subCompanyId: record.id });
                                 store.setParams({
@@ -241,6 +242,7 @@ const DownstreamEnterprise = observer(() => {
                 const queryText = value.trim();
                 store.queryDownstreamConsumerList({
                     keyword: queryText,
+                    isTable: true,
                 });
             }, 300),
         [],

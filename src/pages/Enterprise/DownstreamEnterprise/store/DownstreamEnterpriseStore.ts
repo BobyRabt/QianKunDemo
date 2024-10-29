@@ -147,6 +147,8 @@ export default class DownstreamEnterpriseStore {
             const { code } = yield request('apiSaveDownstreamEnterpriseConfig', param);
             if (code === 0) {
                 message.success('保存成功');
+                this.synConfigureModal = false;
+                this.queryDownstreamEnterpriseList({});
             }
         } catch {}
     });
