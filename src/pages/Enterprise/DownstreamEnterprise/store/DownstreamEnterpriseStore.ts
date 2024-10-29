@@ -24,6 +24,7 @@ export default class DownstreamEnterpriseStore {
         loading: false,
     };
     selectCompId = null; //选择的下游企业id
+    importModal: boolean = false; //导入弹窗
 
     constructor() {
         makeAutoObservable(this, {}, { autoBind: true });
@@ -148,6 +149,20 @@ export default class DownstreamEnterpriseStore {
             if (code === 0) {
                 message.success('保存成功');
                 this.synConfigureModal = false;
+                this.queryDownstreamEnterpriseList({});
+            }
+        } catch {}
+    });
+
+    // 保存配置详情
+    importDownstreamEnterprise = flow(function* (this: DownstreamEnterpriseStore, param) {
+        try {
+            const { code } = yield request('apiImportDownstreamEnterprise', param, {
+                'Content-Type': 'multipart/form-data',
+            });
+            if (code === 0) {
+                message.success('导入成功');
+                this.importModal = false;
                 this.queryDownstreamEnterpriseList({});
             }
         } catch {}

@@ -1,10 +1,11 @@
-import { BatchImport, ListFilter } from '@/components';
+import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
 import { QuestionCircleOutlined, SearchOutlined } from '@ant-design/icons';
 import { Button, Form, Input, message, Modal, Select, Table, Tooltip } from 'antd';
 import { cloneDeep, debounce } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import BatchImport from './components/BatchImport';
 import SelectCustomer from './components/SelectCustomer';
 import styles from './index.less';
 import DownstreamEnterpriseStore from './store/DownstreamEnterpriseStore';
@@ -23,6 +24,7 @@ const DownstreamEnterprise = observer(() => {
         addEnterpriseModal,
         synConfigureModal,
         customerModal,
+        importModal,
         queryParams,
         consumerList,
         warehouseList,
@@ -291,8 +293,7 @@ const DownstreamEnterprise = observer(() => {
                     type='primary'
                     className={styles.importBtn}
                     onClick={() => {
-                        // store.exportReport('已解锁门店信息');
-                        message.success('开始导入，即将刷新列表');
+                        store.setParams({ importModal: true });
                     }}
                 >
                     导入
@@ -491,8 +492,23 @@ const DownstreamEnterprise = observer(() => {
                     onOk={handleSelectCustomer}
                 ></SelectCustomer>
             </Modal>
-            <Modal>
-                <BatchImport></BatchImport>
+            <Modal
+                title='批量导入'
+                width={600}
+                className='base-modal'
+                wrapClassName={styles.container}
+                centered
+                destroyOnClose
+                open={importModal}
+                onOk={() => {
+                    message.success('开始导入，即将刷新列表');
+                }}
+                onCancel={() => {
+                    store.setParams({ importModal: false });
+                }}
+                footer={null}
+            >
+                <BatchImport store={store}></BatchImport>
             </Modal>
             {contextHolder}
         </div>

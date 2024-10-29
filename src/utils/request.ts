@@ -314,6 +314,9 @@ export const requestFactory = (baseURL: string) => {
                 if (ct === 'application/x-www-form-urlencoded') {
                     return qs.stringify(_data);
                 }
+                if (ct === 'multipart/form-data') {
+                    return _data;
+                }
                 return JSON.stringify(_data);
             },
         });

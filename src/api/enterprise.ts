@@ -59,4 +59,9 @@ export default {
         url: '/api/subCompanyConfig/config/save',
         method: 'post',
     },
+    // 下游企业-导入
+    apiImportDownstreamEnterprise: {
+        url: '/api/subCompany/import-by-excel',
+        method: 'post',
+    },
 };

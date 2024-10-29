@@ -33,11 +33,12 @@
         "jquery": "^3.7.1",
         "jquery.actual": "^1.0.19",
         "js-cookies": "^1.0.4",
+        "js-file-download": "^0.4.9",
         "mobx": "^6.12.3",
         "mobx-react": "^9.1.1",
         "mobx-react-lite": "^4.0.7",
-        "styled-components": "^6.1.9",
-        "query-string": "^9.0.0"
+        "query-string": "^9.0.0",
+        "styled-components": "^6.1.9"
     },
     "devDependencies": {
         "@types/jquery": "^3.5.31",
