@@ -104,7 +104,10 @@ const DownstreamEnterprise = observer(() => {
         {
             title: (
                 <span>
-                    <Tooltip placement='top' title={''}>
+                    <Tooltip
+                        placement='top'
+                        title={'下游企业联系人收到短信后，通过短信中的链接完成数据授权'}
+                    >
                         数据授权
                         <QuestionCircleOutlined />
                     </Tooltip>
