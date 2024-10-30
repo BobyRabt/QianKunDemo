@@ -4,6 +4,7 @@ import { emit, listen, unlisten } from '@/utils/event';
 import * as Storage from '@/utils/storage';
 import { DownOutlined, ExclamationCircleFilled, UserOutlined } from '@ant-design/icons';
 import { RunTimeLayoutConfig } from '@umijs/max';
+import { cloneDeep } from 'lodash';
 
 import { Avatar, message, Modal, Popover } from 'antd';
 import { useCallback, useEffect, useState } from 'react';
@@ -40,7 +41,8 @@ export const layout: RunTimeLayoutConfig = () => {
             request: async (params, defaultMenuData) => {
                 // @ts-ignore
                 const { code, data } = await LoginStore.saasAutoLogin();
-                defaultMenuData.forEach((item: any) => {
+                const copy = cloneDeep(defaultMenuData);
+                copy.forEach((item: any) => {
                     if (item.name === '云管家' && code === 0 && data) {
                         const { ticket, tenantType, tenantId } = data;
                         item.path =
@@ -48,6 +50,7 @@ export const layout: RunTimeLayoutConfig = () => {
                             `?tenantType=${tenantType}&tenantId=${tenantId}&ticket=${ticket}`;
                     }
                 });
+                return copy;
             },
         },
         layout: 'top',

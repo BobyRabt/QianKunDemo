@@ -139,8 +139,8 @@ class LoginStore {
     saasAutoLogin = flow(function* () {
         try {
             const params = {
-                tenantId: UserInfoStore.tenant?.id,
-                tenantType: UserInfoStore.tenant?.tenantType,
+                tenantId: UserInfoStore.userInfo?.erpCode,
+                tenantType: 'SAAS_50',
             };
             return authSphereRequest('saasAutoLogin', params);
         } catch (error) {}
