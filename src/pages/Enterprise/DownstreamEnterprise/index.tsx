@@ -275,6 +275,7 @@ const DownstreamEnterprise = observer(() => {
             };
             store.saveDownstreamEnterpriseConfig(params);
         });
+        store.setParams({ downWarehouseId: null, topConsumerId: null });
     };
 
     // 客户选择
@@ -388,6 +389,7 @@ const DownstreamEnterprise = observer(() => {
                 open={synConfigureModal}
                 onOk={handleSynConfigure}
                 onCancel={() => {
+                    store.setParams({ downWarehouseId: null, topConsumerId: null });
                     store.setParams({ synConfigureModal: false });
                 }}
             >
@@ -444,7 +446,7 @@ const DownstreamEnterprise = observer(() => {
                             showSearch
                             fieldNames={{ label: 'name', value: 'id' }}
                             options={warehouseList}
-                            placeholder={'为当前下游企业选择采购入库仓库'}
+                            placeholder={'为当前下游企业账套选择采购入库的仓库'}
                             optionFilterProp='label'
                             filterOption={(input, option) =>
                                 (option?.name ?? '').toLowerCase().includes(input.toLowerCase())

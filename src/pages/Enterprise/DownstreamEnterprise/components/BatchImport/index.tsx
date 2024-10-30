@@ -1,6 +1,5 @@
 import { UploadOutlined } from '@ant-design/icons';
 import { Button, Upload } from 'antd';
-import fileDownload from 'js-file-download';
 import styles from './index.less';
 
 const BatchImport = ({ store }) => {
@@ -19,15 +18,11 @@ const BatchImport = ({ store }) => {
                 <div className={styles.importTemplateTipInfo}>
                     导入说明：下载模板，填入下游企业信息
                 </div>
-                <Button
-                    type='primary'
-                    className={styles.download_btn}
-                    onClick={() => {
-                        fileDownload(templateURL, '下游企业导入模版');
-                    }}
-                >
-                    下载文件模板
-                </Button>
+                <div className={styles.download_btn}>
+                    <a href={templateURL} download={templateURL}>
+                        点击下载模板
+                    </a>
+                </div>
             </div>
             <div className={styles.uploadFileArea}>
                 <Upload customRequest={handleCustomRequest} maxCount={1}>

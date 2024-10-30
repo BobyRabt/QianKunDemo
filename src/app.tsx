@@ -13,6 +13,8 @@ import styles from './app.less';
 import DropContent from './components/dropContent/index';
 import './overrides-antd.less';
 
+import singerplus_logo from '@/assets/img/singerplus_logo.png';
+import user_avatar from '@/assets/img/user_avatar.png';
 import LoginStore from './pages/Login/store/LoginStore';
 import UserInfoStore from './store/UserInfoStore';
 const { confirm } = Modal;
@@ -119,7 +121,7 @@ export const layout: RunTimeLayoutConfig = () => {
                 >
                     <Avatar
                         icon={<UserOutlined />}
-                        src={UserInfoStore.userInfo?.avatar}
+                        src={UserInfoStore.userInfo?.avatar || user_avatar}
                         size={28}
                     />
                     <span style={{ marginLeft: 10, marginRight: 8, color: 'white' }}>
