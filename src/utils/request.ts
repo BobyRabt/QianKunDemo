@@ -198,6 +198,11 @@ export const createAxios = (config: AxiosRequestConfig = {}, authKey = 'authoriz
                                 params: requestParams,
                                 data: requestData,
                             } = error.config;
+                            if (requestUrl.includes('/auth/refresh-token')) {
+                                message.error('登录已过期，请重新登录');
+                                emit('tokenTimeout');
+                                return Promise.reject(error);
+                            }
                             const retryTokenRequest = new Promise((resolve) => {
                                 subscriber.push(() => {
                                     // console.log(`## 重发请求 baseUrl=${requestBaseUrl}, url=${requestUrl}, requestHeader=${JSON.stringify(requestHeader)}, data=${JSON.stringify(requestData)}, params=${JSON.stringify(requestParams)}, method=${requestMethod}`);

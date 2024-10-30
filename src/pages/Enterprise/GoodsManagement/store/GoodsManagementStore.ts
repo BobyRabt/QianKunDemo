@@ -20,7 +20,7 @@ export default class GoodsManagementStore {
     distributeSearchKey: string = '';
     distributeCurrent: number = 1;
     distributePageSize: number = 1;
-    distributeTotal: number = 1;
+    distributeTotal: number = 0;
 
     // 选中下游企业
     selectedCompany: any[] = [];
@@ -129,6 +129,8 @@ export default class GoodsManagementStore {
                     this.noDistributedData = records;
                 }
                 this.distributeTotal = total;
+            } else {
+                this.distributeTotal = 0;
             }
         } catch {}
     });

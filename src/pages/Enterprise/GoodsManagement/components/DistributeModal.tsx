@@ -1,7 +1,7 @@
 import SimpleTab, { Tab } from "@/components/SimpleTab";
 import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
-import { Button, message, Table, Modal } from 'antd';
+import { message, Table, Modal } from 'antd';
 import { cloneDeep } from 'lodash';
 import styles from '../index.less';
 import GoodsManagementStore from "../store/GoodsManagementStore";
@@ -50,6 +50,10 @@ export default observer(forwardRef((props: Props, ref) => {
     const [goodsName, setGoodsName] = useState<string>('');
 
     const [distributeTab, setDistributeTab] = useState<0 | 1>(tab || 0);
+
+    useEffect(() => {
+        store.distributeCompanyList(false, distributeTab === 0 ? true : false, { goodsId });
+    }, [distributeTab]);
 
     const show = (_tab: 0 | 1, _goodsId: number, _goodsName: string) => {
         setDistributeTab(_tab);
@@ -148,6 +152,7 @@ export default observer(forwardRef((props: Props, ref) => {
         onChange: onSelectChange,
     };
 
+    const tableData = distributeTab === 0 ? distributedData : noDistributedData;
     return (
         <Modal
             title='商品档案下发'
@@ -202,7 +207,7 @@ export default observer(forwardRef((props: Props, ref) => {
                     loading={false}
                     scroll={{ y: 300 }}
                     columns={distributeColumns}
-                    dataSource={distributeTab === 0 ? distributedData : noDistributedData}
+                    dataSource={tableData}
                     rowKey='id'
                     rowSelection={distributeTab === 1 ? rowSelection : undefined}
                     pagination={{

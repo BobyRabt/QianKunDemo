@@ -18,4 +18,34 @@ export default defineConfig({
     hash: true,
     npmClient: 'npm',
     scripts: [`https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js`],
+    metas: [
+        {
+            httpEquiv: 'Cache-Control',
+            content: 'no-cache, max-age=0',
+        },
+        {
+            httpEquiv: 'Cache',
+            content: 'no-cache',
+        },
+        {
+            httpEquiv: 'Pragma',
+            content: 'no-cache',
+        },
+        {
+            httpEquiv: 'Expires',
+            content: '0',
+        },
+        {
+            name: 'renderer',
+            content: 'webkit',
+        },
+        {
+            name: 'force-rendering',
+            content: 'webkit',
+        },
+        {
+            name: 'X-UA-Compatible',
+            content: 'IE=Edge,chrome=1',
+        },
+    ],
 });
