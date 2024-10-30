@@ -4,16 +4,14 @@ import { emit, listen, unlisten } from '@/utils/event';
 import * as Storage from '@/utils/storage';
 import { DownOutlined, ExclamationCircleFilled, UserOutlined } from '@ant-design/icons';
 import { RunTimeLayoutConfig } from '@umijs/max';
-import { cloneDeep } from 'lodash';
 
 import { Avatar, message, Modal, Popover } from 'antd';
 import { useCallback, useEffect, useState } from 'react';
-import { history, useModel, Link } from 'umi';
+import { history, Link, useModel } from 'umi';
 import styles from './app.less';
 import DropContent from './components/dropContent/index';
 import './overrides-antd.less';
 
-import singerplus_logo from '@/assets/img/singerplus_logo.png';
 import user_avatar from '@/assets/img/user_avatar.png';
 import LoginStore from './pages/Login/store/LoginStore';
 import UserInfoStore from './store/UserInfoStore';
@@ -59,19 +57,24 @@ export const layout: RunTimeLayoutConfig = () => {
         menuItemRender: (menuItemProps, defaultDom) => {
             if (menuItemProps.name === '云管家') {
                 return (
-                    <a onClick={async () => {
-                        // @ts-ignore
-                        const { code, data } = await LoginStore.saasAutoLogin();
-                        if (code === 0 && data) {
-                            const { ticket, tenantType, tenantId } = data;
-                            window.open(menuItemProps.path + `?tenantType=${tenantType}&tenantId=${tenantId}&ticket=${ticket}`);
-                        }
-                    }}>{defaultDom}</a>
+                    <a
+                        onClick={async () => {
+                            // @ts-ignore
+                            const { code, data } = await LoginStore.saasAutoLogin();
+                            if (code === 0 && data) {
+                                const { ticket, tenantType, tenantId } = data;
+                                window.open(
+                                    menuItemProps.path +
+                                        `?tenantType=${tenantType}&tenantId=${tenantId}&ticket=${ticket}`,
+                                );
+                            }
+                        }}
+                    >
+                        {defaultDom}
+                    </a>
                 );
             }
-            return (
-                <Link to={menuItemProps.path || ''}>{defaultDom}</Link>
-            );
+            return <Link to={menuItemProps.path || ''}>{defaultDom}</Link>;
         },
         menuHeaderRender: () => {
             return <img style={{ width: 140, height: 25 }} src={titleImg}></img>;
@@ -138,7 +141,7 @@ export const qiankun = {
     apps: [
         {
             name: 'singer-pc',
-            entry: 'http://localhost:8002/singer-pc/',
+            entry: SINGER_URL,
             props: {
                 type: 'starShip',
             },
