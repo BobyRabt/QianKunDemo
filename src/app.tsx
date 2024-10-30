@@ -29,23 +29,25 @@ export async function getInitialState(): Promise<{ name: string; avatar: string 
 
 export const layout: RunTimeLayoutConfig = () => {
     const [pathName, setPathName] = useState<string>('');
+    const { userInfo } = UserInfoStore;
+
     return {
         menu: {
             locale: false,
             params: {
-                pathName: pathName,
+                userInfo: userInfo,
             },
             request: async (params, defaultMenuData) => {
                 // @ts-ignore
                 const { code, data } = await LoginStore.saasAutoLogin();
                 defaultMenuData.forEach((item: any) => {
                     if (item.name === '云管家' && code === 0 && data) {
-                        const {
-                            ticket, tenantType, tenantId
-                        } = data;
-                        item.path = item.path + `?tenantType=${tenantType}&tenantId=${tenantId}&ticket=${ticket}`;
+                        const { ticket, tenantType, tenantId } = data;
+                        item.path =
+                            item.path +
+                            `?tenantType=${tenantType}&tenantId=${tenantId}&ticket=${ticket}`;
                     }
-                })
+                });
             },
         },
         layout: 'top',
