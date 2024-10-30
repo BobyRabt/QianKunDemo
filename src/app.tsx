@@ -32,6 +32,14 @@ export const layout: RunTimeLayoutConfig = () => {
     return {
         menu: {
             locale: false,
+            params: {
+                pathName: pathName,
+            },
+            request: async (params, defaultMenuData) => {
+                // initialState.currentUser 中包含了所有用户信息
+                // todo
+                console.log('defaultMenuData', defaultMenuData);
+            },
         },
         layout: 'top',
         fixedHeader: true,
