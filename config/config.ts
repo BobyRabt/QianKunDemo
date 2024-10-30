@@ -16,58 +16,6 @@ export default defineConfig({
     },
     history: { type: 'hash' },
     hash: true,
-    routes: [
-        {
-            path: '/',
-            redirect: '/home',
-        },
-        {
-            name: '登录',
-            path: '/login',
-            component: './Login',
-            layout: false,
-        },
-        {
-            name: '首页',
-            path: '/home',
-            component: './Home',
-            wrappers: ['@/layouts/auth'],
-            icon: 'icon-shouye',
-        },
-        {
-            name: '企业互联',
-            path: '/enterprise',
-            component: './Enterprise',
-            wrappers: ['@/layouts/auth'],
-            icon: 'icon-qiye',
-        },
-        {
-            name: '企业互联授权',
-            path: '/enterpriseAuth',
-            component: './Enterprise/DownstreamEnterprise/EnterpriseAuth',
-            icon: 'icon-qiye',
-            layout: false,
-        },
-        {
-            name: '云管家',
-            path: 'https://test4-portal.sobeter.com/saas/auto-login',
-            target: '_blank', // 新页面打开
-            icon: 'icon-yunguanjia',
-        },
-        {
-            name: '营销通',
-            path: '/market',
-            component: './Market',
-            wrappers: ['@/layouts/auth'],
-            icon: 'icon-yingxiaotong',
-        },
-        {
-            name: '舟谱易商',
-            path: '/singer-pc/*',
-            microApp: 'singer-pc',
-            icon: 'icon-zhouyi',
-        },
-    ],
     npmClient: 'npm',
     scripts: [`https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js`],
 });

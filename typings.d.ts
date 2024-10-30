@@ -42,7 +42,8 @@ type Tenant = {
     id: number;
     name: string;
     tenantType: 'TV' | 'SINGER' | 'SINGER_ULTRA' | 'SINGER_PLUS';
-}
+};
 
 declare const BASE_URL: string;
 declare const AUTH_SPHERE: string;
+declare const SAAS_URL: string;

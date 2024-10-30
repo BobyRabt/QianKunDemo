@@ -1,3 +1,5 @@
+import login_logo from '@/assets/img/login_logo.png';
+import { emit } from '@/utils/event';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import { Button, Checkbox, Form, Input, message } from 'antd';
 import { observer } from 'mobx-react-lite';
@@ -5,7 +7,6 @@ import { useEffect } from 'react';
 import { history } from 'umi';
 import styles from './index.less';
 import LoginStore from './store/LoginStore';
-import { emit } from '@/utils/event';
 
 message.config({
     top: 200,
@@ -114,7 +115,7 @@ const Login = observer(() => {
         <Form form={form}>
             <div className={styles.container}>
                 <div className={styles.banner}>
-                    <img src={''} />
+                    <img src={login_logo} />
                 </div>
                 <div className={styles.contentWrapper}>
                     <div className={styles.loginContainer}>
