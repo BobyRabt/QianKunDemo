@@ -1,6 +1,6 @@
 import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
-import { Button, Table } from 'antd';
+import { Button, message, Table } from 'antd';
 import { cloneDeep } from 'lodash';
 import styles from './index.less';
 import { useEffect, useRef } from 'react';
@@ -139,7 +139,6 @@ const GoodsManagement = () => {
     };
 
     const onPaginationChange = (current: number, pageSize?: number) => {
-        console.log(`## onPaginationChange current=${current}, pageSize=${pageSize}`);
         store.setCurrent(current || 1);
         store.setPageSize(pageSize || 10);
         store.queryGoodsList();
@@ -173,6 +172,10 @@ const GoodsManagement = () => {
                     type='primary'
                     className={styles.importBtn}
                     onClick={() => {
+                        if (!selectedGoods?.length) {
+                            message.error('请先选择商品');
+                            return;
+                        }
                         batchDistributeModalRef.current?.show();
                     }}
                 >

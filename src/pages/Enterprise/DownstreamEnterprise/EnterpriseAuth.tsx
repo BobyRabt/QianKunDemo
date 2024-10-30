@@ -159,6 +159,7 @@ export default observer(() => {
                     bordered={false}
                     // type='number'
                     value={pwd}
+                    type='password'
                     onChange={(e: any) => {
                         const txt = e.nativeEvent.target.value;
                         console.log(`## 密码 txt=${txt}`);
