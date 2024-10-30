@@ -8,7 +8,7 @@ import { cloneDeep } from 'lodash';
 
 import { Avatar, message, Modal, Popover } from 'antd';
 import { useCallback, useEffect, useState } from 'react';
-import { history, useModel } from 'umi';
+import { history, useModel, Link } from 'umi';
 import styles from './app.less';
 import DropContent from './components/dropContent/index';
 import './overrides-antd.less';
@@ -30,31 +30,47 @@ export async function getInitialState(): Promise<{ name: string; avatar: string 
 
 export const layout: RunTimeLayoutConfig = () => {
     const [pathName, setPathName] = useState<string>('');
-    const { userInfo } = UserInfoStore;
 
     return {
-        menu: {
-            locale: false,
-            params: {
-                userInfo: userInfo,
-            },
-            request: async (params, defaultMenuData) => {
-                // @ts-ignore
-                const { code, data } = await LoginStore.saasAutoLogin();
-                const copy = cloneDeep(defaultMenuData);
-                copy.forEach((item: any) => {
-                    if (item.name === '云管家' && code === 0 && data) {
-                        const { ticket, tenantType, tenantId } = data;
-                        item.path =
-                            item.path +
-                            `?tenantType=${tenantType}&tenantId=${tenantId}&ticket=${ticket}`;
-                    }
-                });
-                return copy;
-            },
-        },
+        // menu: {
+        //     locale: false,
+        //     params: {
+        //         userInfo: userInfo,
+        //     },
+        //     request: async (params, defaultMenuData) => {
+        //         // @ts-ignore
+        //         const { code, data } = await LoginStore.saasAutoLogin();
+        //         const copy = cloneDeep(defaultMenuData);
+        //         copy.forEach((item: any) => {
+        //             if (item.name === '云管家' && code === 0 && data) {
+        //                 const { ticket, tenantType, tenantId } = data;
+        //                 item.path =
+        //                     item.path +
+        //                     `?tenantType=${tenantType}&tenantId=${tenantId}&ticket=${ticket}`;
+        //             }
+        //         });
+        //         return copy;
+        //     },
+        // },
         layout: 'top',
         fixedHeader: true,
+        menuItemRender: (menuItemProps, defaultDom) => {
+            if (menuItemProps.name === '云管家') {
+                return (
+                    <a onClick={async () => {
+                        // @ts-ignore
+                        const { code, data } = await LoginStore.saasAutoLogin();
+                        if (code === 0 && data) {
+                            const { ticket, tenantType, tenantId } = data;
+                            window.open(menuItemProps.path + `?tenantType=${tenantType}&tenantId=${tenantId}&ticket=${ticket}`);
+                        }
+                    }}>{defaultDom}</a>
+                );
+            }
+            return (
+                <Link to={menuItemProps.path || ''}>{defaultDom}</Link>
+            );
+        },
         menuHeaderRender: () => {
             return <img style={{ width: 140, height: 25 }} src={titleImg}></img>;
         },
