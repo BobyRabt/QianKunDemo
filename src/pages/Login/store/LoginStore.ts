@@ -134,6 +134,17 @@ class LoginStore {
             return yield authSphereRequest('starShipLogout');
         } catch (error) {}
     });
+
+    // 管家自动登陆
+    saasAutoLogin = flow(function* () {
+        try {
+            const params = {
+                tenantId: UserInfoStore.tenant?.id,
+                tenantType: UserInfoStore.tenant?.tenantType,
+            };
+            return authSphereRequest('saasAutoLogin', params);
+        } catch (error) {}
+    })
 }
 
 export default new LoginStore();

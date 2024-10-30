@@ -34,4 +34,10 @@ export default {
         url: '/auth/refresh-token',
         method: 'post',
     },
+
+    // 给管家web自动授权登陆
+    saasAutoLogin: {
+        url: '/auth/auto-login',
+        method: 'post',
+    },
 };

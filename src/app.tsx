@@ -36,9 +36,16 @@ export const layout: RunTimeLayoutConfig = () => {
                 pathName: pathName,
             },
             request: async (params, defaultMenuData) => {
-                // initialState.currentUser 中包含了所有用户信息
-                // todo
-                console.log('defaultMenuData', defaultMenuData);
+                // @ts-ignore
+                const { code, data } = await LoginStore.saasAutoLogin();
+                defaultMenuData.forEach((item: any) => {
+                    if (item.name === '云管家' && code === 0 && data) {
+                        const {
+                            ticket, tenantType, tenantId
+                        } = data;
+                        item.path = item.path + `?tenantType=${tenantType}&tenantId=${tenantId}&ticket=${ticket}`;
+                    }
+                })
             },
         },
         layout: 'top',
