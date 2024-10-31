@@ -31,27 +31,12 @@ export async function getInitialState(): Promise<{ name: string; avatar: string 
 export const layout: RunTimeLayoutConfig = () => {
     const [pathName, setPathName] = useState<string>('');
 
+    const getSelectedKeyByPath = (pathName: string) => {
+        const key = pathName.replace(/^\/|\/$/g, '');
+        return [key];
+    };
+
     return {
-        // menu: {
-        //     locale: false,
-        //     params: {
-        //         userInfo: userInfo,
-        //     },
-        //     request: async (params, defaultMenuData) => {
-        //         // @ts-ignore
-        //         const { code, data } = await LoginStore.saasAutoLogin();
-        //         const copy = cloneDeep(defaultMenuData);
-        //         copy.forEach((item: any) => {
-        //             if (item.name === '云管家' && code === 0 && data) {
-        //                 const { ticket, tenantType, tenantId } = data;
-        //                 item.path =
-        //                     item.path +
-        //                     `?tenantType=${tenantType}&tenantId=${tenantId}&ticket=${ticket}`;
-        //             }
-        //         });
-        //         return copy;
-        //     },
-        // },
         layout: 'top',
         fixedHeader: true,
         menuItemRender: (menuItemProps, defaultDom) => {
@@ -87,6 +72,7 @@ export const layout: RunTimeLayoutConfig = () => {
             padding: 0,
             backgroundColor: '#ffffff',
         },
+        selectedKeys: getSelectedKeyByPath(pathName),
         footerRender: false,
         iconfontUrl: '//at.alicdn.com/t/c/font_4623872_hny225brcta.js',
         rightRender: () => {
