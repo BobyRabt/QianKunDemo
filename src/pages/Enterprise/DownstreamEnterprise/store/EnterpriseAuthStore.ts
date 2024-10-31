@@ -96,8 +96,8 @@ export default class EnterpriseAuthStore {
             };
             const { code, message: errorMessage } = yield request('apiAuthBind', params, {
                 authorization: this.accessToken,
-                tenant_id: this.currentTenant?.id,
-                tenant_type: this.currentTenant?.tenantType,
+                'tenant-id': this.currentTenant?.id,
+                'tenant-type': this.currentTenant?.tenantType,
             });
             if (code === 0) {
                 this.authBindSuccess = true;
