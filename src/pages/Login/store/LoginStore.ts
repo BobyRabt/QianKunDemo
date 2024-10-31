@@ -142,7 +142,7 @@ class LoginStore {
                 tenantId: UserInfoStore.userInfo?.erpCode,
                 tenantType: 'SAAS_50',
             };
-            return authSphereRequest('saasAutoLogin', params);
+            return authSphereRequest('saasAutoLogin', params, { erpCode: UserInfoStore.userInfo?.erpCode });
         } catch (error) {}
     })
 }
