@@ -215,7 +215,7 @@ const Login = observer(() => {
                                     <Checkbox>
                                         已阅读并同意
                                         <a
-                                            href='https://singer-plus.zhoupudata.com/singer-pc/singer_user_protocol.html'
+                                            href='https://starship.zhoupudata.com/starship_user_protocol.html'
                                             target='_blank'
                                             className={styles.link}
                                             rel='noreferrer'
@@ -223,7 +223,7 @@ const Login = observer(() => {
                                             《舟谱数据用户使用协议》
                                         </a>
                                         <a
-                                            href='https://singer-plus.zhoupudata.com/singer-pc/singer_privacy_protocol.html'
+                                            href='https://starship.zhoupudata.com/starship_privacy_protocol.html'
                                             target='_blank'
                                             className={styles.link}
                                             rel='noreferrer'
