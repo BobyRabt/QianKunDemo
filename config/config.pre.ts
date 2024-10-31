@@ -25,6 +25,7 @@ export default defineConfig({
             component: './Home',
             wrappers: ['@/layouts/auth'],
             icon: 'icon-shouye',
+            key: 'home',
         },
         {
             name: '企业互联',
@@ -32,6 +33,7 @@ export default defineConfig({
             component: './Enterprise',
             wrappers: ['@/layouts/auth'],
             icon: 'icon-qiye',
+            key: 'enterprise',
         },
         {
             name: '企业互联授权',
@@ -45,6 +47,7 @@ export default defineConfig({
             path: 'https://pre02-portal.joypush.com/saas/auto-login',
             target: '_blank', // 新页面打开
             icon: 'icon-yunguanjia',
+            key: 'saas',
         },
         {
             name: '营销通',
@@ -52,12 +55,14 @@ export default defineConfig({
             component: './Market',
             wrappers: ['@/layouts/auth'],
             icon: 'icon-yingxiaotong',
+            key: 'market',
         },
         {
             name: '舟谱易商',
             path: '/singer-pc/*',
             microApp: 'singer-pc',
             icon: 'icon-zhouyi',
+            key: 'singer-pc/home',
         },
     ],
 });
