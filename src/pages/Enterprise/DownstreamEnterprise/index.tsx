@@ -13,6 +13,7 @@ import DownstreamEnterpriseStore from './store/DownstreamEnterpriseStore';
 enum BIND_STATUS {
     YES = '已授权',
     NO = '未授权',
+    WAIT = '等待授权',
 }
 
 const DownstreamEnterprise = observer(() => {
