@@ -85,15 +85,15 @@ const GoodsManagement = () => {
                 return <span>{text || '-'}</span>;
             },
         },
-        {
-            title: '规格',
-            dataIndex: 'specification',
-            key: 'specification',
-            width: 90,
-            render: (text: number, record: any, index: number) => {
-                return <span>{text || '-'}</span>;
-            },
-        },
+        // {
+        //     title: '规格',
+        //     dataIndex: 'specification',
+        //     key: 'specification',
+        //     width: 90,
+        //     render: (text: number, record: any, index: number) => {
+        //         return <span>{text || '-'}</span>;
+        //     },
+        // },
         {
             title: '已下发下游企业',
             dataIndex: 'distributeCount',
