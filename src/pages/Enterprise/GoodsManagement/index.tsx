@@ -214,6 +214,11 @@ const GoodsManagement = () => {
                 tab={0}
                 onFinishDistribute={() => {
                     store.queryGoodsList();
+
+                    // 后台异步数据更新，增加一个延迟查询
+                    setTimeout(() => {
+                        store.queryGoodsList();
+                    }, 3000);
                 }}
             />
 
@@ -222,6 +227,11 @@ const GoodsManagement = () => {
                 store={store}
                 onFinishDistribute={() => {
                     store.queryGoodsList();
+
+                    // 后台异步数据更新，增加一个延迟查询
+                    setTimeout(() => {
+                        store.queryGoodsList();
+                    }, 3000);
                 }}
             />
         </div>
