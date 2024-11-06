@@ -28,11 +28,16 @@ class GlobalStore {
         getItem('渠道管理', 'ChannelManagement', <IconFont type='icon-qudao' />),
     ];
 
+    menuItemsSinger: MenuProps['items'] = [
+        getItem('下游企业', 'DownstreamEnterprise', <IconFont type='icon-qiye1' />),
+        getItem('渠道管理', 'ChannelManagement', <IconFont type='icon-qudao' />),
+    ];
+
     // 根据登录应用类型，返回左右Menu菜单
     getMenuItems = () => {
-        // if (!UserInfoStore.userInfo) {
-        //     return [];
-        // }
+        if (UserInfoStore?.singerPlusVersion === 'SubComp') {
+            return this.menuItemsSinger;
+        }
         return this.menuItems;
     };
 

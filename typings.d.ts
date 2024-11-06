@@ -56,6 +56,9 @@ type Resource = {
     resourceType: 'MENU' | 'BUTTON' | 'LINK';
 };
 
+//舟易集团版子公司模式和二批商模式
+type SingerPlusVersion = 'SubComp' | 'SecWholesaler'
+
 declare const BASE_URL: string;
 declare const AUTH_SPHERE: string;
 declare const SAAS_URL: string;

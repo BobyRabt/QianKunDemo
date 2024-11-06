@@ -190,7 +190,7 @@ export const useQiankunStateForSlave = () => {
         singerPlusVersion: null,
     });
 
-    const handlerUserInfo = useCallback((param: any) => {
+    const handlerUserInfo = useCallback((singerPlusVersion: any) => {
         const tenantCache = Storage.load('tenant');
         const userInfoCache = Storage.load('userInfo');
         const authorization = Storage.load('authorization');
@@ -206,12 +206,13 @@ export const useQiankunStateForSlave = () => {
                         tenant: JSON.parse(tenantCache),
                         userInfo: JSON.parse(userInfoCache),
                         onTokenExpire: handleTokenExpire,
+                        singerPlusVersion: singerPlusVersion,
                     },
-                    param,
                 ),
             );
             UserInfoStore.setTenant(JSON.parse(tenantCache));
             UserInfoStore.setUserInfo(JSON.parse(userInfoCache));
+            UserInfoStore.setSingerVersion(singerPlusVersion);
             refresh();
         }
     }, []);
@@ -224,18 +225,19 @@ export const useQiankunStateForSlave = () => {
             Storage.remove('userInfo');
             UserInfoStore.setUserInfo(null);
             UserInfoStore.setTenant(null);
+            UserInfoStore.setSingerVersion(null);
             history.replace('/login');
         });
-        handlerUserInfo({});
+        handlerUserInfo('');
 
         listen('updateUserInfo', handlerUserInfo);
         listen('updateResource', (singerPlusVersion: any) => {
-            handlerUserInfo({ singerPlusVersion });
+            handlerUserInfo(singerPlusVersion);
         });
         return () => {
             unlisten('updateUserInfo', handlerUserInfo);
             unlisten('updateResource', (singerPlusVersion: any) => {
-                handlerUserInfo({ singerPlusVersion });
+                handlerUserInfo(singerPlusVersion);
             });
         };
     }, []);

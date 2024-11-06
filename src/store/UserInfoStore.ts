@@ -5,6 +5,8 @@ class UserInfoStore {
 
     @observable userInfo: UserInfo | null = null;
 
+    @observable singerPlusVersion: SingerPlusVersion | null = null;
+
     @action
     setUserInfo = (_userInfo: UserInfo | null) => {
         if (!_userInfo) {
@@ -17,6 +19,11 @@ class UserInfoStore {
     @action
     setTenant = (_tenant: Tenant | null) => {
         this.tenant = _tenant;
+    };
+
+    @action
+    setSingerVersion = (_singerPlusVersion: SingerPlusVersion | null) => {
+        this.singerPlusVersion = _singerPlusVersion;
     };
 }
 

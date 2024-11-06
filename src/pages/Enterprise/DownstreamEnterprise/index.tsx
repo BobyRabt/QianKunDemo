@@ -1,5 +1,6 @@
 import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
+import UserInfoStore from '@/store/UserInfoStore';
 import { QuestionCircleOutlined, SearchOutlined } from '@ant-design/icons';
 import { Button, Form, Input, message, Modal, Select, Table, Tooltip } from 'antd';
 import { cloneDeep, debounce } from 'lodash';
@@ -39,7 +40,7 @@ const DownstreamEnterprise = observer(() => {
     const [modal, contextHolder] = Modal.useModal();
     const [selectCustomerId, setSelectCustomerId] = useState<number>();
     const customersRef = useRef(null); // 客户弹窗ref
-    const columns = [
+    let columns = [
         {
             title: '序号',
             dataIndex: 'index',
@@ -198,6 +199,9 @@ const DownstreamEnterprise = observer(() => {
             },
         },
     ];
+    if (UserInfoStore.singerPlusVersion === 'SubComp') {
+        columns = columns.slice(0, -2);
+    }
 
     const btnGroupConfig = {
         [ButtonType.QUERY]: {
