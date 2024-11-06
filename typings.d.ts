@@ -45,6 +45,17 @@ type Tenant = {
     tenantType: 'TV' | 'SINGER' | 'SINGER_ULTRA' | 'SINGER_PLUS';
 };
 
+// 总部平台资源类型
+type Resource = {
+    appType: 'SINGER_PLUS_WEB';
+    orgId: number;
+    parentResourceId: number;
+    resourceCode: number;
+    resourceId: number;
+    resourceName: string;
+    resourceType: 'MENU' | 'BUTTON' | 'LINK';
+};
+
 declare const BASE_URL: string;
 declare const AUTH_SPHERE: string;
 declare const SAAS_URL: string;

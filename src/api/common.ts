@@ -34,10 +34,14 @@ export default {
         url: '/auth/refresh-token',
         method: 'post',
     },
-
     // 给管家web自动授权登陆
     saasAutoLogin: {
         url: '/auth/auto-login',
+        method: 'post',
+    },
+    // 获取总部运营平台资源列表
+    apiQueryResourceList: {
+        url: '/api/resource/list',
         method: 'post',
     },
 };

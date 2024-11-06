@@ -73,8 +73,10 @@ export default class DownstreamEnterpriseStore {
         try {
             const { code } = yield request('apiBindDownstreamEnterprise', param);
             if (code === 0) {
-                message.success('授权短信已发送，等待企业联系人授权');
+                message.success('授权短信已发送，等待企业联系人授权！');
                 this.queryDownstreamEnterpriseList({});
+            } else {
+                message.error('授权短信发送失败，请稍后重试！');
             }
         } catch {}
     });
@@ -86,6 +88,8 @@ export default class DownstreamEnterpriseStore {
             if (code === 0) {
                 message.success('解绑成功');
                 this.queryDownstreamEnterpriseList({});
+            } else {
+                message.error('解绑失败，请稍后重试！');
             }
         } catch {}
     });

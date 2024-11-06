@@ -13,9 +13,25 @@ import DropContent from './components/dropContent/index';
 import './overrides-antd.less';
 
 import user_avatar from '@/assets/img/user_avatar.png';
+import { cloneDeep } from 'lodash';
 import LoginStore from './pages/Login/store/LoginStore';
 import UserInfoStore from './store/UserInfoStore';
 const { confirm } = Modal;
+
+// 前后端路由映射
+const ResourceType = {
+    hq_operations_platform_connect: 'enterprise',
+    hq_operations_platform_erp: 'saas',
+    hq_operations_platform_report: 'singer-pc/home',
+    hq_operations_platform_singer: 'singer-pc/home',
+};
+
+const SingerType = {
+    hq_operations_platform_report: 'SecWholesaler',
+    hq_operations_platform_singer: 'SubComp',
+};
+
+const SingerArr = ['hq_operations_platform_report', 'hq_operations_platform_singer'];
 
 // 全局初始化数据配置，用于 Layout 用户信息和权限初始化
 // 更多信息见文档：https://umijs.org/docs/api/runtime-config#getinitialstate
@@ -37,6 +53,28 @@ export const layout: RunTimeLayoutConfig = () => {
     };
 
     return {
+        menu: {
+            locale: false,
+            params: {
+                userInfo: UserInfoStore.userInfo,
+            },
+            request: async (params, defaultMenuData) => {
+                // 默认路由为首页
+                let defaultMenu = cloneDeep(defaultMenuData).slice(0, 2);
+                const { code, data } = await LoginStore.queryResourceList();
+                if (code === 0 && data) {
+                    data.forEach((item: { resourceName: string }) => {
+                        let key = ResourceType[item.resourceName];
+                        const menuObj = defaultMenuData.find((menu) => menu?.key === key);
+                        defaultMenu.push(menuObj);
+                        if (SingerArr.includes(item.resourceName)) {
+                            emit('updateResource', SingerType[item.resourceName]);
+                        }
+                    });
+                }
+                return defaultMenu;
+            },
+        },
         layout: 'top',
         fixedHeader: true,
         menuItemRender: (menuItemProps, defaultDom) => {
@@ -149,23 +187,29 @@ export const useQiankunStateForSlave = () => {
         tenant: null,
         userInfo: null,
         onTokenExpire: handleTokenExpire,
+        singerPlusVersion: null,
     });
 
-    const handlerUserInfo = useCallback(() => {
+    const handlerUserInfo = useCallback((param: any) => {
         const tenantCache = Storage.load('tenant');
         const userInfoCache = Storage.load('userInfo');
         const authorization = Storage.load('authorization');
         const refreshToken = Storage.load('refreshToken');
 
         if (tenantCache && userInfoCache) {
-            setGlobalState({
-                authorization: authorization,
-                refreshToken: refreshToken,
-                tenant: JSON.parse(tenantCache),
-                userInfo: JSON.parse(userInfoCache),
-                onTokenExpire: handleTokenExpire,
-            });
-
+            setGlobalState(
+                Object.assign(
+                    {},
+                    {
+                        authorization: authorization,
+                        refreshToken: refreshToken,
+                        tenant: JSON.parse(tenantCache),
+                        userInfo: JSON.parse(userInfoCache),
+                        onTokenExpire: handleTokenExpire,
+                    },
+                    param,
+                ),
+            );
             UserInfoStore.setTenant(JSON.parse(tenantCache));
             UserInfoStore.setUserInfo(JSON.parse(userInfoCache));
             refresh();
@@ -182,11 +226,17 @@ export const useQiankunStateForSlave = () => {
             UserInfoStore.setTenant(null);
             history.replace('/login');
         });
-        handlerUserInfo();
+        handlerUserInfo({});
 
         listen('updateUserInfo', handlerUserInfo);
+        listen('updateResource', (singerPlusVersion: any) => {
+            handlerUserInfo({ singerPlusVersion });
+        });
         return () => {
             unlisten('updateUserInfo', handlerUserInfo);
+            unlisten('updateResource', (singerPlusVersion: any) => {
+                handlerUserInfo({ singerPlusVersion });
+            });
         };
     }, []);
 

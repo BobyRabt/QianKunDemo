@@ -142,9 +142,22 @@ class LoginStore {
                 tenantId: UserInfoStore.userInfo?.erpCode,
                 tenantType: 'SAAS_50',
             };
-            return authSphereRequest('saasAutoLogin', params, { erpCode: UserInfoStore.userInfo?.erpCode });
+            return yield authSphereRequest('saasAutoLogin', params, {
+                erpCode: UserInfoStore.userInfo?.erpCode,
+            });
         } catch (error) {}
-    })
+    });
+
+    //请求资源列表
+    queryResourceList = flow(function* () {
+        try {
+            const params = {
+                appType: 'SINGER_PLUS_WEB',
+                orgId: UserInfoStore.userInfo?.sgId,
+            };
+            return yield authSphereRequest('apiQueryResourceList', params);
+        } catch (error) {}
+    });
 }
 
 export default new LoginStore();
