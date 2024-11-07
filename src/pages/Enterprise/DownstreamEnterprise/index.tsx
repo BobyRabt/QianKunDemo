@@ -200,7 +200,7 @@ const DownstreamEnterprise = observer(() => {
         },
     ];
     if (UserInfoStore.singerPlusVersion === 'SubComp') {
-        columns = columns.slice(0, -2);
+        columns = columns.slice(0, -1);
     }
 
     const btnGroupConfig = {
