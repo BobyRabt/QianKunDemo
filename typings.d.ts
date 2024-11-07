@@ -45,17 +45,6 @@ type Tenant = {
     tenantType: 'TV' | 'SINGER' | 'SINGER_ULTRA' | 'SINGER_PLUS';
 };
 
-// 总部平台资源类型
-type Resource = {
-    appType: 'SINGER_PLUS_WEB';
-    orgId: number;
-    parentResourceId: number;
-    resourceCode: number;
-    resourceId: number;
-    resourceName: string;
-    resourceType: 'MENU' | 'BUTTON' | 'LINK';
-};
-
 //舟易集团版子公司模式和二批商模式
 type SingerPlusVersion = 'SubComp' | 'SecWholesaler'
 
