@@ -169,7 +169,7 @@ export const qiankun = {
             props: {
                 type: 'starShip',
             },
-            // credentials: true,
+            credentials: true,
         },
     ],
 };
