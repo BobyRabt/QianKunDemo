@@ -19,7 +19,7 @@ export default class GoodsManagementStore {
     noDistributedData: any[] = [];
     distributeSearchKey: string = '';
     distributeCurrent: number = 1;
-    distributePageSize: number = 1;
+    distributePageSize: number = 10;
     distributeTotal: number = 0;
 
     // 选中下游企业
