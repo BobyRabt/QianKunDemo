@@ -6,7 +6,7 @@ export default defineConfig({
         BASE_URL: 'https://test4-singer-plus.sobeter.com',
         APP_CENTER_URL: 'https://test-app-center.sobeter.com',
         AUTH_SPHERE: 'https://test4-auth-sphere.sobeter.com',
-        SINGER_URL: 'https://test7-singer-plus.sobeter.com/singer-pc/',
+        SINGER_URL: 'https://test4-singer-plus.sobeter.com/singer-pc/',
     },
     routes: [
         {
