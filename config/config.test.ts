@@ -6,7 +6,7 @@ export default defineConfig({
         BASE_URL: 'https://test4-singer-plus.sobeter.com',
         APP_CENTER_URL: 'https://test-app-center.sobeter.com',
         AUTH_SPHERE: 'https://test4-auth-sphere.sobeter.com',
-        SINGER_URL: 'https://test7-singer-plus.sobeter.com/singer-pc/',
+        SINGER_URL: 'https://test4-singer-plus.sobeter.com/singer-pc/',
     },
     routes: [
         {
@@ -51,9 +51,11 @@ export default defineConfig({
         },
         {
             name: '营销通',
-            path: '/market',
-            component: './Market',
-            wrappers: ['@/layouts/auth'],
+            path: '/saas/marketCenter/*',
+            // component: './Market',
+            // wrappers: ['@/layouts/auth'],
+            // path: '/saas/erpweb/*',
+            microApp: 'saas-market',
             icon: 'icon-yingxiaotong',
             key: 'market',
         },
