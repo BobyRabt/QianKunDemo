@@ -13,10 +13,11 @@ import DropContent from './components/dropContent/index';
 import './overrides-antd.less';
 
 import user_avatar from '@/assets/img/user_avatar.png';
+import { legacyLogicalPropertiesTransformer, StyleProvider } from '@ant-design/cssinjs';
 import { cloneDeep } from 'lodash';
+import React from 'react';
 import LoginStore from './pages/Login/store/LoginStore';
 import UserInfoStore from './store/UserInfoStore';
-const { confirm } = Modal;
 
 // 前后端资源映射
 enum ResourceType {
@@ -47,6 +48,7 @@ export async function getInitialState(): Promise<{ name: string; avatar: string 
 
 export const layout: RunTimeLayoutConfig = () => {
     const [pathName, setPathName] = useState<string>('');
+    const [modal, contextHolder] = Modal.useModal();
 
     const getSelectedKeyByPath = (pathName: string) => {
         const key = pathName.replace(/^\/|\/$/g, '');
@@ -122,7 +124,7 @@ export const layout: RunTimeLayoutConfig = () => {
                         <DropContent
                             isSinger={pathName?.includes('singer-pc')}
                             logout={() => {
-                                confirm({
+                                modal.confirm({
                                     title: '是否确认退出登录',
                                     icon: <ExclamationCircleFilled rev={undefined} />,
                                     content: '',
@@ -156,11 +158,23 @@ export const layout: RunTimeLayoutConfig = () => {
                         {UserInfoStore.tenant?.name || '--'}
                     </span>
                     <DownOutlined style={{ color: 'white' }} />
+                    {contextHolder}
                 </Popover>
             );
         },
     };
 };
+
+export function rootContainer(container: React.ReactElement) {
+    return React.createElement(
+        StyleProvider,
+        {
+            hashPriority: 'high',
+            transformers: [legacyLogicalPropertiesTransformer],
+        },
+        container,
+    );
+}
 
 export const qiankun = {
     apps: [

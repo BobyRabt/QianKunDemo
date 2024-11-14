@@ -6,7 +6,7 @@ export default defineConfig({
         BASE_URL: 'https://test4-singer-plus.sobeter.com',
         APP_CENTER_URL: 'https://test-app-center.sobeter.com',
         AUTH_SPHERE: 'https://test4-auth-sphere.sobeter.com',
-        SINGER_URL: 'https://test7-singer-plus.sobeter.com/singer-pc/',
+        SINGER_URL: 'https://test4-singer-plus.sobeter.com/singer-pc/',
     },
     routes: [
         {
@@ -64,4 +64,18 @@ export default defineConfig({
             key: 'singer-pc/home',
         },
     ],
+    proxy: {
+        '/quantum': {
+            target: 'https://test4-portal.sobeter.com/',
+            changeOrigin: true,
+            secure: false,
+        },
+        '/saas': {
+            // target: 'http://10.10.40.232:8080/',
+            // target: 'http://10.10.40.127:8080/',
+            target: 'https://test4-portal.sobeter.com/',
+            changeOrigin: true,
+            secure: false,
+        },
+    },
 });
