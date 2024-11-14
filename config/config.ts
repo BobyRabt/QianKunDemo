@@ -2,8 +2,6 @@ import { defineConfig } from '@umijs/max';
 
 export default defineConfig({
     title: '总部运营中心',
-    // antd: {},
-    access: {},
     model: {},
     initialState: {},
     request: {},
@@ -44,8 +42,8 @@ export default defineConfig({
             content: 'webkit',
         },
         {
-            name: 'X-UA-Compatible',
-            content: 'IE=Edge,chrome=1',
+            'http-equiv': 'X-UA-Compatible',
+            'content': 'IE=Edge,chrome=1',
         },
     ],
 });
