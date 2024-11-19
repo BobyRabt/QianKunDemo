@@ -64,10 +64,10 @@ export default defineConfig({
             key: 'singer-pc/home',
         },
     ],
-    metas: [
-        {
-            'http-equiv': 'Content-Security-Policy',
-            content: 'upgrade-insecure-requests',
-        },
-    ],
+    // metas: [
+    //     {
+    //         'http-equiv': 'Content-Security-Policy',
+    //         content: 'upgrade-insecure-requests',
+    //     },
+    // ],
 });
