@@ -1,5 +1,8 @@
 import { defineConfig } from 'umi';
 
+// 管家后端请求地址
+const serverUrl = 'https://test4-portal.sobeter.com/';
+
 export default defineConfig({
     define: {
         env: 'test',
@@ -68,7 +71,7 @@ export default defineConfig({
         '/saas': {
             // target: 'http://10.10.40.232:8080/',
             // target: 'http://10.10.40.127:8080/',
-            target: 'https://test4-portal.sobeter.com/',
+            target: serverUrl,
             changeOrigin: true,
             secure: false,
         },
@@ -79,40 +82,39 @@ export default defineConfig({
             pathRewrite: { '^/saas/erpweb/': '' },
         },
         '/quantum': {
-            target: 'https://test4-portal.sobeter.com/',
+            target: serverUrl,
             changeOrigin: true,
             secure: false,
         },
         '/messiah': {
             // target: 'http://10.10.40.248:8080/',
-            target: 'https://test4-portal.sobeter.com/',
+            target: serverUrl,
             changeOrigin: true,
             secure: false,
         },
         '/toliman': {
             // target: 'http://172.20.9.38:8080/',
-            target: 'https://test4-portal.sobeter.com/',
+            target: serverUrl,
             changeOrigin: true,
             secure: false,
         },
-
         '/deepspace': {
-            target: 'https://test4-portal.sobeter.com/',
+            target: serverUrl,
             changeOrigin: true,
             secure: false,
         },
         '/redcoast': {
-            target: 'https://test4-portal.sobeter.com/',
+            target: serverUrl,
             changeOrigin: true,
             secure: false,
         },
         '/mantis': {
-            target: 'https://test4-portal.sobeter.com/',
+            target: serverUrl,
             changeOrigin: true,
             secure: false,
         },
         '/trisolaris': {
-            target: 'https://test4-portal.sobeter.com/',
+            target: serverUrl,
             changeOrigin: true,
             secure: false,
         },

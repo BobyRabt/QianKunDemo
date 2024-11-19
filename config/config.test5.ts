@@ -44,7 +44,7 @@ export default defineConfig({
         },
         {
             name: '云管家',
-            path: 'https://test4-portal.sobeter.com/saas/auto-login',
+            path: 'https://test5-portal.sobeter.com/saas/auto-login',
             target: '_blank', // 新页面打开
             icon: 'icon-yunguanjia',
             key: 'saas',
