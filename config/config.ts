@@ -12,6 +12,7 @@ export default defineConfig({
     qiankun: {
         master: {},
     },
+    fastRefresh: true,
     history: { type: 'hash' },
     hash: true,
     npmClient: 'npm',
@@ -43,7 +44,7 @@ export default defineConfig({
         },
         {
             'http-equiv': 'X-UA-Compatible',
-            'content': 'IE=Edge,chrome=1',
+            content: 'IE=Edge,chrome=1',
         },
     ],
 });

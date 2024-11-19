@@ -65,14 +65,53 @@ export default defineConfig({
         },
     ],
     proxy: {
+        '/saas': {
+            // target: 'http://10.10.40.232:8080/',
+            // target: 'http://10.10.40.127:8080/',
+            target: 'https://test4-portal.sobeter.com/',
+            changeOrigin: true,
+            secure: false,
+        },
+        '/saas/erpweb/': {
+            target: 'http://localhost:8000',
+            changeOrigin: true,
+            secure: false,
+            pathRewrite: { '^/saas/erpweb/': '' },
+        },
         '/quantum': {
             target: 'https://test4-portal.sobeter.com/',
             changeOrigin: true,
             secure: false,
         },
-        '/saas': {
-            // target: 'http://10.10.40.232:8080/',
-            // target: 'http://10.10.40.127:8080/',
+        '/messiah': {
+            // target: 'http://10.10.40.248:8080/',
+            target: 'https://test4-portal.sobeter.com/',
+            changeOrigin: true,
+            secure: false,
+        },
+        '/toliman': {
+            // target: 'http://172.20.9.38:8080/',
+            target: 'https://test4-portal.sobeter.com/',
+            changeOrigin: true,
+            secure: false,
+        },
+
+        '/deepspace': {
+            target: 'https://test4-portal.sobeter.com/',
+            changeOrigin: true,
+            secure: false,
+        },
+        '/redcoast': {
+            target: 'https://test4-portal.sobeter.com/',
+            changeOrigin: true,
+            secure: false,
+        },
+        '/mantis': {
+            target: 'https://test4-portal.sobeter.com/',
+            changeOrigin: true,
+            secure: false,
+        },
+        '/trisolaris': {
             target: 'https://test4-portal.sobeter.com/',
             changeOrigin: true,
             secure: false,

@@ -51,11 +51,10 @@ export default defineConfig({
         },
         {
             name: '营销通',
-            path: '/market',
-            component: './Market',
-            wrappers: ['@/layouts/auth'],
+            path: '/marketCenter/*',
+            microApp: 'saas-market',
             icon: 'icon-yingxiaotong',
-            key: 'market',
+            key: 'marketCenter',
         },
         {
             name: '舟谱易商',
