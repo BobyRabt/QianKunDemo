@@ -10,7 +10,7 @@ export default defineConfig({
         APP_CENTER_URL: 'https://test-app-center.sobeter.com',
         AUTH_SPHERE: 'https://test4-auth-sphere.sobeter.com',
         SINGER_URL: 'https://test4-singer-plus.sobeter.com/singer-pc/',
-        MARKET_URL: 'http://10.10.41.157:8000/marketCenter/',
+        MARKET_URL: 'http://test4-starship.sobeter.com/marketCenter/',
     },
     routes: [
         {
