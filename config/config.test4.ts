@@ -66,6 +66,12 @@ export default defineConfig({
             icon: 'icon-zhouyi',
             key: 'singer-pc/home',
         },
+        // {
+        //     exact: true,
+        //     path: '/enterprise/DownstreamEnterprise',
+        //     component:
+        //         '@/pages/market/Enterprise/DownstreamEnterprise',
+        // },
     ],
     proxy: {
         '/saas': {
@@ -119,4 +125,10 @@ export default defineConfig({
             secure: false,
         },
     },
+    metas: [
+        {
+            'http-equiv': 'Content-Security-Policy',
+            content: 'upgrade-insecure-requests',
+        },
+    ],
 });
