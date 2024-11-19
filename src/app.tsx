@@ -188,7 +188,7 @@ export const qiankun = {
         },
         {
             name: 'saas-market',
-            entry: 'http://10.10.41.157:8000/marketCenter/',
+            entry: MARKET_URL,
             // credentials: true,
         },
     ],
