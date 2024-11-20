@@ -7,7 +7,7 @@ export default defineConfig({
         APP_CENTER_URL: 'https://app-center.zhoupu123.com',
         AUTH_SPHERE: 'https://auth-sphere.zhoupudata.com',
         SINGER_URL: 'https://singer-plus.zhoupudata.com/singer-pc/',
-        MARKET_URL: 'https://portal.zhoupudata.com/saas/marketCenter',
+        MARKET_URL: 'https://portal.zhoupudata.com/saas/market-center/',
     },
     routes: [
         {
@@ -52,7 +52,7 @@ export default defineConfig({
         },
         {
             name: '营销通',
-            path: '/marketCenter/*',
+            path: '/market-center/*',
             microApp: 'saas-market',
             icon: 'icon-yingxiaotong',
             key: 'marketCenter',

@@ -7,7 +7,7 @@ export default defineConfig({
         APP_CENTER_URL: 'https://test-app-center.sobeter.com',
         AUTH_SPHERE: 'https://test5-auth-sphere.sobeter.com',
         SINGER_URL: 'https://test5-singer-plus.sobeter.com/singer-pc/',
-        MARKET_URL: 'http://test5-starship.sobeter.com/marketCenter/',
+        MARKET_URL: 'http://test5-starship.sobeter.com/market-center/',
     },
     routes: [
         {
@@ -52,7 +52,7 @@ export default defineConfig({
         },
         {
             name: '营销通',
-            path: '/marketCenter/*',
+            path: '/market-center/*',
             microApp: 'saas-market',
             icon: 'icon-yingxiaotong',
             key: 'marketCenter',
