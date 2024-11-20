@@ -155,7 +155,7 @@ export const layout: RunTimeLayoutConfig = () => {
                         size={28}
                     />
                     <span style={{ marginLeft: 10, marginRight: 8, color: 'white' }}>
-                        {UserInfoStore.tenant?.name || '--'}
+                        {UserInfoStore.tenant?.name ? `(${UserInfoStore.userInfo?.realName})${UserInfoStore.tenant?.name}` : '--'}
                     </span>
                     <DownOutlined style={{ color: 'white' }} />
                     {contextHolder}
