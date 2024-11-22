@@ -7,7 +7,7 @@ export default defineConfig({
         APP_CENTER_URL: 'https://pre-app-center.zhoupu123.com',
         AUTH_SPHERE: 'https://pre02-auth-sphere.zhoupudata.com',
         SINGER_URL: 'https://pre02-singer-plus.zhoupudata.com/singer-pc/',
-        MARKET_URL: 'https://pre02-portal.joypush.com/market-center/',
+        MARKET_URL: 'https://pre02-portal.joypush.com',
     },
     routes: [
         {

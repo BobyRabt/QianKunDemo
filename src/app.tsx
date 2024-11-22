@@ -155,7 +155,9 @@ export const layout: RunTimeLayoutConfig = () => {
                         size={28}
                     />
                     <span style={{ marginLeft: 10, marginRight: 8, color: 'white' }}>
-                        {UserInfoStore.tenant?.name ? `(${UserInfoStore.userInfo?.realName})${UserInfoStore.tenant?.name}` : '--'}
+                        {UserInfoStore.tenant?.name
+                            ? `(${UserInfoStore.userInfo?.realName})${UserInfoStore.tenant?.name}`
+                            : '--'}
                     </span>
                     <DownOutlined style={{ color: 'white' }} />
                     {contextHolder}
@@ -188,7 +190,7 @@ export const qiankun = {
         },
         {
             name: 'saas-market',
-            entry: MARKET_URL,
+            entry: `${MARKET_URL}/market-center/`,
             // credentials: true,
         },
     ],
@@ -209,6 +211,7 @@ export const useQiankunStateForSlave = () => {
         userInfo: null,
         onTokenExpire: handleTokenExpire,
         singerPlusVersion: null,
+        saasMarketURL: MARKET_URL,
     });
 
     const handlerUserInfo = useCallback((singerPlusVersion: any) => {
