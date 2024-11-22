@@ -19,4 +19,14 @@ export default {
         url: '/api/goods/distribute-company-list',
         method: 'post',
     },
+    // 商品管理-品牌列表
+    apiGoodsBrandList: {
+        url: '/api/goods/list-brand',
+        method: 'get',
+    },
+    // 商品管理-类别树
+    apiQueryCategoryTreeList: {
+        url: '/api/goods/tree-category',
+        method: 'get',
+    },
 };

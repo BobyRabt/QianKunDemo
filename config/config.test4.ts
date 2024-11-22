@@ -67,17 +67,9 @@ export default defineConfig({
             icon: 'icon-zhouyi',
             key: 'singer-pc/home',
         },
-        // {
-        //     exact: true,
-        //     path: '/enterprise/DownstreamEnterprise',
-        //     component:
-        //         '@/pages/market/Enterprise/DownstreamEnterprise',
-        // },
     ],
     proxy: {
         '/saas': {
-            // target: 'http://10.10.40.232:8080/',
-            // target: 'http://10.10.40.127:8080/',
             target: serverUrl,
             changeOrigin: true,
             secure: false,
@@ -94,13 +86,11 @@ export default defineConfig({
             secure: false,
         },
         '/messiah': {
-            // target: 'http://10.10.40.248:8080/',
             target: serverUrl,
             changeOrigin: true,
             secure: false,
         },
         '/toliman': {
-            // target: 'http://172.20.9.38:8080/',
             target: serverUrl,
             changeOrigin: true,
             secure: false,
@@ -126,10 +116,4 @@ export default defineConfig({
             secure: false,
         },
     },
-    // metas: [
-    //     {
-    //         'http-equiv': 'Content-Security-Policy',
-    //         content: 'upgrade-insecure-requests',
-    //     },
-    // ],
 });

@@ -54,6 +54,7 @@ const DownstreamEnterprise = observer(() => {
             title: '下游企业名称',
             dataIndex: 'cidName',
             key: 'cidName',
+            width: 200,
             render: (text: number, _record: any, _index: number) => {
                 return <span>{text || '-'}</span>;
             },
@@ -74,6 +75,51 @@ const DownstreamEnterprise = observer(() => {
             width: 120,
             render: (text: number, _record: any, _index: number) => {
                 return <span>{text || '-'}</span>;
+            },
+        },
+        {
+            title: '省',
+            dataIndex: 'province',
+            key: 'province',
+            width: 120,
+            render: (text: number, _record: any, _index: number) => {
+                return <span>{text || '-'}</span>;
+            },
+        },
+        {
+            title: '市',
+            dataIndex: 'city',
+            key: 'city',
+            width: 120,
+            render: (text: number, _record: any, _index: number) => {
+                return <span>{text || '-'}</span>;
+            },
+        },
+        {
+            title: '区',
+            dataIndex: 'district',
+            key: 'district',
+            width: 120,
+            render: (text: number, _record: any, _index: number) => {
+                return <span>{text || '-'}</span>;
+            },
+        },
+        {
+            title: '渠道类型',
+            dataIndex: 'channel',
+            key: 'channel',
+            width: 120,
+            render: (text: number, _record: any, _index: number) => {
+                return <span>{_record?.ext?.channel || '-'}</span>;
+            },
+        },
+        {
+            title: '层级',
+            dataIndex: 'level',
+            key: 'level',
+            width: 120,
+            render: (text: number, _record: any, _index: number) => {
+                return <span>{_record?.ext?.level || '-'}</span>;
             },
         },
         {
