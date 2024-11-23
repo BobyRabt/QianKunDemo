@@ -23,7 +23,7 @@ import UserInfoStore from './store/UserInfoStore';
 enum ResourceType {
     hq_operations_platform_connect = 'enterprise',
     hq_operations_platform_erp = 'saas',
-    hq_operations_platform_mms = 'marketCenter',
+    hq_operations_platform_mms = 'market-center',
     hq_operations_platform_report = 'singer-pc/home',
     hq_operations_platform_singer = 'singer-pc/home',
 }
