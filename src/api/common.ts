@@ -44,4 +44,9 @@ export default {
         url: '/api/resource/list',
         method: 'post',
     },
+    // 通过获取saas系统时间判断营销通灰度环境
+    apiQuerySaasMarketEnv: {
+        url: '/saas/pro/common/get-system-time',
+        method: 'get',
+    },
 };

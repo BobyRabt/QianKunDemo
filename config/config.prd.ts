@@ -6,8 +6,7 @@ export default defineConfig({
         BASE_URL: 'https://singer-plus.zhoupudata.com',
         APP_CENTER_URL: 'https://app-center.zhoupu123.com',
         AUTH_SPHERE: 'https://auth-sphere.zhoupudata.com',
-        SINGER_URL: 'https://singer-plus.zhoupudata.com/singer-pc/',
-        MARKET_URL: 'https://portal.zhoupudata.com',
+        SAAS_URL: 'https://portal.zhoupudata.com',
     },
     routes: [
         {

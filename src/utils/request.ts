@@ -147,10 +147,9 @@ export const createBaseAxios = (
 
     instance.interceptors.response.use((response) => {
         // 处理导出下载文件
-        // if (response?.config?.url?.includes('export')) {
-        //     fileDownload(response.data, extractFilenameFromResponseHeader(response));
-        //     return true;
-        // }
+        if (response?.headers?.env) {
+            return response?.headers?.env;
+        }
         const data = (response && response.data) || {};
         const { [authKey]: authorization } = (response && response.headers) || {};
         // 把authorization挂在到data上
@@ -209,7 +208,9 @@ export const createAxios = (config: AxiosRequestConfig = {}, authKey = 'authoriz
                                     resolve(
                                         getRequest(requestBaseUrl)(
                                             requestUrl,
-                                            requestMethod === 'post' ? JSON.parse(requestData) : requestParams,
+                                            requestMethod === 'post'
+                                                ? JSON.parse(requestData)
+                                                : requestParams,
                                             requestHeader,
                                             requestMethod,
                                         ),
@@ -369,6 +370,7 @@ export const requestFactory = (baseURL: string) => {
 
 export const request = requestFactory(BASE_URL);
 export const authSphereRequest = requestFactory(AUTH_SPHERE);
+export const saasRequest = requestFactory(SAAS_URL);
 
 // 根据域名，使用不同的请求对象
 const getRequest = (url: string) => {

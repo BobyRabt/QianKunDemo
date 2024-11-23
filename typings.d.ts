@@ -51,5 +51,3 @@ type SingerPlusVersion = 'SubComp' | 'SecWholesaler'
 declare const BASE_URL: string;
 declare const AUTH_SPHERE: string;
 declare const SAAS_URL: string;
-declare const SINGER_URL: string;
-declare const MARKET_URL: string;

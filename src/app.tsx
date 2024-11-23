@@ -35,6 +35,9 @@ enum SingerType {
 
 const SingerArr = ['hq_operations_platform_report', 'hq_operations_platform_singer'];
 
+//营销通灰度环境变量
+let SAAS_ENV = 'stable';
+
 // 全局初始化数据配置，用于 Layout 用户信息和权限初始化
 // 更多信息见文档：https://umijs.org/docs/api/runtime-config#getinitialstate
 export async function getInitialState(): Promise<{ name: string; avatar: string }> {
@@ -75,6 +78,12 @@ export const layout: RunTimeLayoutConfig = () => {
                         }
                     });
                 }
+                SAAS_ENV = 'canary';
+                // const { code, data } = await LoginStore.querySaasMarketEnv();
+                // if (code === 0 && data) {
+                //     console.log("11111111")
+                //     SAAS_ENV = 'canary';
+                // }
                 return defaultMenu;
             },
         },
@@ -182,15 +191,19 @@ export const qiankun = {
     apps: [
         {
             name: 'singer-pc',
-            entry: SINGER_URL,
+            entry: `${BASE_URL}/singer-pc/`,
             props: {
                 type: 'starShip',
             },
+            // prefetch: false,
             // credentials: true,
         },
         {
             name: 'saas-market',
-            entry: `${MARKET_URL}/market-center/`,
+            // entry: 'http://10.10.41.157:8000/market-center/',
+            entry: `${SAAS_URL}/market-center/`,
+            // entry: `${SAAS_URL}/market-center/index.html?env=${SAAS_ENV}`,
+            // prefetch: false,
             // credentials: true,
         },
     ],
@@ -211,7 +224,7 @@ export const useQiankunStateForSlave = () => {
         userInfo: null,
         onTokenExpire: handleTokenExpire,
         singerPlusVersion: null,
-        saasMarketURL: MARKET_URL,
+        host: SAAS_URL,
     });
 
     const handlerUserInfo = useCallback((singerPlusVersion: any) => {

@@ -1,20 +1,22 @@
 import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
-import { Button, message, Table } from 'antd';
-import { cloneDeep } from 'lodash';
-import styles from './index.less';
-import { useEffect, useRef } from 'react';
-import GoodsManagementStore from './store/GoodsManagementStore';
-import { useLocalObservable, observer } from 'mobx-react-lite';
-import DistributeModal, { DistributeModalRef } from './components/DistributeModal';
-import BatchDistributeModal, { BatchDistributeModalRef } from './components/BatchDistributeModal';
 import type { TableProps } from 'antd';
+import { Button, message, Table, Tree } from 'antd';
+import { cloneDeep } from 'lodash';
+import { observer, useLocalObservable } from 'mobx-react-lite';
+import { useEffect, useRef } from 'react';
+import BatchDistributeModal, { BatchDistributeModalRef } from './components/BatchDistributeModal';
+import DistributeModal, { DistributeModalRef } from './components/DistributeModal';
+import styles from './index.less';
+import GoodsManagementStore from './store/GoodsManagementStore';
+
+const TreeNode = Tree.TreeNode;
 
 type TableRowSelection<T extends object = object> = TableProps<T>['rowSelection'];
 
 const GoodsManagement = () => {
     const store = useLocalObservable(() => new GoodsManagementStore());
-    const { pageData, total, current, pageSize, selectedGoods } = store;
+    const { pageData, total, current, pageSize, selectedGoods, categoryTree } = store;
 
     const distributeModalRef = useRef<DistributeModalRef>(null);
     const batchDistributeModalRef = useRef<BatchDistributeModalRef>(null);
@@ -85,24 +87,58 @@ const GoodsManagement = () => {
                 return <span>{text || '-'}</span>;
             },
         },
-        // {
-        //     title: '规格',
-        //     dataIndex: 'specification',
-        //     key: 'specification',
-        //     width: 90,
-        //     render: (text: number, record: any, index: number) => {
-        //         return <span>{text || '-'}</span>;
-        //     },
-        // },
+        {
+            title: '重量',
+            dataIndex: '',
+            key: '',
+            width: 120,
+            // render: (text: number, _record: any, _index: number) => {
+            //     return <span>{text || '-'}</span>;
+            // },
+        },
+        {
+            title: '供货渠道',
+            dataIndex: '',
+            key: '',
+            width: 120,
+            // render: (text: number, _record: any, _index: number) => {
+            //     return <span>{text || '-'}</span>;
+            // },
+        },
+        {
+            title: '商品分级',
+            dataIndex: '',
+            key: '',
+            width: 120,
+            // render: (text: number, _record: any, _index: number) => {
+            //     return <span>{text || '-'}</span>;
+            // },
+        },
+        {
+            title: '商品用途',
+            dataIndex: '',
+            key: '',
+            width: 120,
+            // render: (text: number, _record: any, _index: number) => {
+            //     return <span>{text || '-'}</span>;
+            // },
+        },
         {
             title: '已下发下游企业',
             dataIndex: 'distributeCount',
             key: 'distributeCount',
             width: 120,
             render: (text: number, record: any, index: number) => {
-                return <span className={styles.distributeCount} onClick={() => {
-                    distributeModalRef.current?.show(0, record.id, record.goodsName);
-                }}>{text}</span>;
+                return (
+                    <span
+                        className={styles.distributeCount}
+                        onClick={() => {
+                            distributeModalRef.current?.show(0, record.id, record.goodsName);
+                        }}
+                    >
+                        {text}
+                    </span>
+                );
             },
         },
         {
@@ -111,15 +147,23 @@ const GoodsManagement = () => {
             key: 'action',
             width: 90,
             render: (text: number, record: any, index: number) => {
-                return <span className={styles.distribute} onClick={() => {
-                    distributeModalRef.current?.show(1, record.id, record.goodsName);
-                }}>下发</span>;
+                return (
+                    <span
+                        className={styles.distribute}
+                        onClick={() => {
+                            distributeModalRef.current?.show(1, record.id, record.goodsName);
+                        }}
+                    >
+                        下发
+                    </span>
+                );
             },
         },
     ];
 
     useEffect(() => {
         store.queryGoodsList();
+        store.queryCategoryTreeList();
     }, []);
 
     const btnGroupConfig = {
@@ -153,6 +197,24 @@ const GoodsManagement = () => {
         onChange: onSelectChange,
     };
 
+    const renderTreeNodes = (data: any[], keys?: Array<string>) => {
+        if (data && data.length) {
+            return data.map((item) => (
+                <TreeNode key={`${item.code}`} title={item.name}>
+                    {item.children &&
+                        item.children.length > 0 &&
+                        renderTreeNodes(item.children, keys)}
+                </TreeNode>
+            ));
+        }
+    };
+
+    const handleTreeSelect = (val: any) => {
+        // const categoryId = val?.length > 0 ? val[0] : null;
+        // store.setParams({ categoryId });
+        // store.queryGoodsWithPagination({});
+    };
+
     return (
         <div className={styles.container}>
             <div className={styles.filterContainer}>
@@ -183,28 +245,40 @@ const GoodsManagement = () => {
                 </Button>
             </div>
             <div className={styles.tableContainer}>
-                <div className='base-table' style={{ width: '100%' }}>
-                    <Table
-                        id={`GoodsManagementTable`}
-                        rowClassName={(record, i) => (i % 2 === 1 ? styles.even : '')}
-                        loading={false}
-                        scroll={{ x: window.innerWidth - 500, y: window.innerHeight - 370 }}
-                        columns={columns}
-                        dataSource={pageData}
-                        rowKey='id'
-                        rowSelection={rowSelection}
-                        pagination={{
-                            current,
-                            pageSize,
-                            total,
-                            pageSizeOptions: [10, 20, 50, 100, 200],
-                            onChange: onPaginationChange,
-                            showSizeChanger: true,
-                            showTotal: (total) => {
-                                return `共${total}条记录`;
-                            },
-                        }}
-                    />
+                <div className={styles.leftTree}>
+                    <div className={styles.titleWrapper}>
+                        <h3>商品类别</h3>
+                    </div>
+                    <div className={styles.treeWrapper}>
+                        <Tree defaultExpandAll onSelect={handleTreeSelect} height={440}>
+                            {renderTreeNodes(categoryTree)}
+                        </Tree>
+                    </div>
+                </div>
+                <div className={styles.rightTable}>
+                    <div className='base-table' style={{ width: '100%' }}>
+                        <Table
+                            id={`GoodsManagementTable`}
+                            rowClassName={(record, i) => (i % 2 === 1 ? styles.even : '')}
+                            loading={false}
+                            scroll={{ x: window.innerWidth - 500, y: window.innerHeight - 370 }}
+                            columns={columns}
+                            dataSource={pageData}
+                            rowKey='id'
+                            rowSelection={rowSelection}
+                            pagination={{
+                                current,
+                                pageSize,
+                                total,
+                                pageSizeOptions: [10, 20, 50, 100, 200],
+                                onChange: onPaginationChange,
+                                showSizeChanger: true,
+                                showTotal: (total) => {
+                                    return `共${total}条记录`;
+                                },
+                            }}
+                        />
+                    </div>
                 </div>
             </div>
 

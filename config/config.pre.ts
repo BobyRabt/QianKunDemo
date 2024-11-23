@@ -6,8 +6,7 @@ export default defineConfig({
         BASE_URL: 'https://pre02-singer-plus.zhoupudata.com',
         APP_CENTER_URL: 'https://pre-app-center.zhoupu123.com',
         AUTH_SPHERE: 'https://pre02-auth-sphere.zhoupudata.com',
-        SINGER_URL: 'https://pre02-singer-plus.zhoupudata.com/singer-pc/',
-        MARKET_URL: 'https://pre02-portal.joypush.com',
+        SAAS_URL: 'https://pre02-portal.joypush.com',
     },
     routes: [
         {

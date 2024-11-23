@@ -1,5 +1,5 @@
 import UserInfoStore from '@/store/UserInfoStore';
-import request, { authSphereRequest } from '@/utils/request';
+import request, { authSphereRequest, saasRequest } from '@/utils/request';
 import * as Storage from '@/utils/storage';
 import { message } from 'antd';
 import { flow, makeAutoObservable, runInAction } from 'mobx';
@@ -148,7 +148,7 @@ class LoginStore {
         } catch (error) {}
     });
 
-    //请求资源列表
+    // 请求资源列表
     queryResourceList = flow(function* () {
         try {
             const params = {
@@ -156,6 +156,26 @@ class LoginStore {
                 orgId: UserInfoStore.userInfo?.sgId,
             };
             return yield authSphereRequest('apiQueryResourceList', params);
+        } catch (error) {}
+    });
+
+    // 请求营销通发布环境
+    querySaasMarketEnv = flow(function* () {
+        try {
+            // const params = {
+            //     cid: UserInfoStore.userInfo?.erpCode,
+            //     tenantId: UserInfoStore.userInfo?.erpCode,
+            //     tenantType: 'SAAS_50',
+            // };
+            return yield saasRequest(
+                'apiQuerySaasMarketEnv',
+                {},
+                {
+                    cid: UserInfoStore.userInfo?.erpCode,
+                    'tenant-id': UserInfoStore.userInfo?.erpCode,
+                    'tenant-type': 'SAAS_50',
+                },
+            );
         } catch (error) {}
     });
 }
