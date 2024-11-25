@@ -196,7 +196,6 @@ export const qiankun = {
             props: {
                 type: 'starShip',
             },
-            strictStyleIsolation: true,
             // prefetch: false,
             // credentials: true,
         },
@@ -207,7 +206,6 @@ export const qiankun = {
             // entry: `${SAAS_URL}/market-center/index.html?env=${SAAS_ENV}`,
             // prefetch: false,
             // credentials: true,
-            strictStyleIsolation: true,
         },
     ],
 };
