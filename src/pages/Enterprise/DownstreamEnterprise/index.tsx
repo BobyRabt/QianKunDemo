@@ -141,6 +141,24 @@ const DownstreamEnterprise = observer(() => {
             },
         },
         {
+            title: '舟谱帐套名称',
+            dataIndex: '',
+            key: '',
+            width: 120,
+            // render: (text: number, _record: any, _index: number) => {
+            //     return <span>{text || '-'}</span>;
+            // },
+        },
+        {
+            title: '帐套管理员',
+            dataIndex: '',
+            key: '',
+            width: 120,
+            // render: (text: number, _record: any, _index: number) => {
+            //     return <span>{text || '-'}</span>;
+            // },
+        },
+        {
             title: '同步商品数',
             dataIndex: 'syncGoodsCount',
             key: 'syncGoodsCount',

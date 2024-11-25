@@ -9,6 +9,8 @@ export default class GoodsManagementStore {
     pageSize: number = 10;
     total: number = 1;
     pageData: any[] = [];
+    brandName: string = '';
+    categoryChain: string = '';
 
     // 选中商品
     selectedGoods: any[] = [];
@@ -74,6 +76,16 @@ export default class GoodsManagementStore {
         this.selectedCompany = _companys;
     };
 
+    @action
+    setBrandName = (_brandName: string) => {
+        this.brandName = _brandName;
+    };
+
+    @action
+    setCategoryChain = (_categoryChain: string) => {
+        this.categoryChain = _categoryChain;
+    };
+
     // 获取渠道列表
     queryGoodsList = flow(function* (this: GoodsManagementStore) {
         try {
@@ -81,6 +93,8 @@ export default class GoodsManagementStore {
                 current: this.current,
                 size: this.pageSize,
                 keyword: this.searchKey,
+                brandName: this.brandName,
+                categoryChain: this.categoryChain,
             };
             const { code, data } = yield request('apiGoodsList', params);
             if (code === 0 && data) {

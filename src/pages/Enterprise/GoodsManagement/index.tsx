@@ -98,30 +98,30 @@ const GoodsManagement = () => {
         },
         {
             title: '供货渠道',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'channel',
+            key: 'channel',
             width: 120,
-            // render: (text: number, _record: any, _index: number) => {
-            //     return <span>{text || '-'}</span>;
-            // },
+            render: (text: number, _record: any, _index: number) => {
+                return <span>{_record?.extendedField?.channel || '-'}</span>;
+            },
         },
         {
             title: '商品分级',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'useage',
+            key: 'useage',
             width: 120,
-            // render: (text: number, _record: any, _index: number) => {
-            //     return <span>{text || '-'}</span>;
-            // },
+            render: (text: number, _record: any, _index: number) => {
+                return <span>{_record?.extendedField?.useage || '-'}</span>;
+            },
         },
         {
             title: '商品用途',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'grade',
+            key: 'grade',
             width: 120,
-            // render: (text: number, _record: any, _index: number) => {
-            //     return <span>{text || '-'}</span>;
-            // },
+            render: (text: number, _record: any, _index: number) => {
+                return <span>{_record?.extendedField?.grade || '-'}</span>;
+            },
         },
         {
             title: '已下发下游企业',
@@ -171,6 +171,7 @@ const GoodsManagement = () => {
             callback: {
                 onClick: (params: any) => {
                     store.setSearchKey(params.keyword);
+                    store.setBrandName(params.brandName);
                     store.setCurrent(1);
                     store.queryGoodsList();
                 },
@@ -200,7 +201,7 @@ const GoodsManagement = () => {
     const renderTreeNodes = (data: any[], keys?: Array<string>) => {
         if (data && data.length) {
             return data.map((item) => (
-                <TreeNode key={`${item.code}`} title={item.name}>
+                <TreeNode key={`${item.typeChain}`} title={item.name}>
                     {item.children &&
                         item.children.length > 0 &&
                         renderTreeNodes(item.children, keys)}
@@ -210,9 +211,9 @@ const GoodsManagement = () => {
     };
 
     const handleTreeSelect = (val: any) => {
-        // const categoryId = val?.length > 0 ? val[0] : null;
-        // store.setParams({ categoryId });
-        // store.queryGoodsWithPagination({});
+        const categoryId = val?.length > 0 ? val[0] : null;
+        store.setCategoryChain(categoryId);
+        store.queryGoodsList();
     };
 
     return (
@@ -282,6 +283,7 @@ const GoodsManagement = () => {
                 </div>
             </div>
 
+            {/** 已下发模态框 **/}
             <DistributeModal
                 ref={distributeModalRef}
                 store={store}
@@ -296,6 +298,7 @@ const GoodsManagement = () => {
                 }}
             />
 
+            {/** 未下发模态框 **/}
             <BatchDistributeModal
                 ref={batchDistributeModalRef}
                 store={store}
