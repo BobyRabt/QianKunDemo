@@ -80,17 +80,18 @@ class LoginStore {
                 smsCode: this.shortCode,
                 clientType: 'SINGER_PLUS_WEB',
             };
-            const { code, data } = yield authSphereRequest('starShipLogin', params);
+            const { code, data, message: errorMessage } = yield authSphereRequest('starShipLogin', params);
             if (code === 0 && data) {
                 const { accessToken, refreshToken } = data;
                 Storage.save('authorization', accessToken);
                 Storage.save('refreshToken', refreshToken);
                 callback?.(true);
             } else {
-                callback?.(false);
+                message.error(errorMessage ? errorMessage.replace(/"/g, '') : '登录失败，请稍后再试！');
+                // callback?.(false);
             }
         } catch (e) {
-            callback?.(false);
+            message.error('登录失败，请稍后再试！');
         } finally {
             this.loginLoading = false;
         }
