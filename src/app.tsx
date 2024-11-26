@@ -19,6 +19,8 @@ import React from 'react';
 import LoginStore from './pages/Login/store/LoginStore';
 import UserInfoStore from './store/UserInfoStore';
 
+import { loadMicroApp, registerMicroApps } from 'qiankun';
+
 // 前后端资源映射
 enum ResourceType {
     hq_operations_platform_connect = 'enterprise',
@@ -48,6 +50,24 @@ export async function getInitialState(): Promise<{ name: string; avatar: string 
             'https://gw.alipayobjects.com/zos/antfincdn/XAosXuNZyF/BiazfanxmamNRoxxVxka.png',
     };
 }
+
+// registerMicroApps([
+//     {
+//         name: 'singer-pc',
+//         entry: `${BASE_URL}/singer-pc/`,
+//         props: {
+//             type: 'starShip',
+//         },
+//         activeRule: '/singer-pc',
+//         container: '#root',
+//     },
+//     {
+//         name: 'saas-market',
+//         entry: `${SAAS_URL}/market-center/`,
+//         activeRule: '/saas-market',
+//         container: '#root',
+//     },
+// ]);
 
 export const layout: RunTimeLayoutConfig = () => {
     const [pathName, setPathName] = useState<string>('');
@@ -103,6 +123,18 @@ export const layout: RunTimeLayoutConfig = () => {
                                         `?tenantType=${tenantType}&tenantId=${tenantId}&ticket=${ticket}`,
                                 );
                             }
+                        }}
+                    >
+                        {defaultDom}
+                    </a>
+                );
+            }
+            else if (menuItemProps.name === '营销通') {
+                return (
+                    <a
+                        onClick={async () => {
+                            // TODO 请求接口，获取跳转参数
+                            window.location.href = `${ window.location.origin}/#/market-center?env=prd`;
                         }}
                     >
                         {defaultDom}
