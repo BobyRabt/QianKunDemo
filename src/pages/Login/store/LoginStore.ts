@@ -167,8 +167,8 @@ class LoginStore {
                 'apiQuerySaasMarketEnv',
                 {},
                 {
-                    cid: UserInfoStore.userInfo?.erpCode,
-                    'tenant-id': UserInfoStore.userInfo?.erpCode,
+                    cid: UserInfoStore.userInfo?.mmsCode,
+                    'tenant-id': UserInfoStore.userInfo?.mmsCode,
                     'tenant-type': 'SAAS_50',
                 },
             );

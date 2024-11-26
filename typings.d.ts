@@ -36,6 +36,7 @@ type UserInfo = {
     rowState: 'ON' | 'OFF';
     appType: 'SINGER_PLUS_WEB' | 'SINGER_ULTRA_WEB';
     erpCode: string;
+    mmsCode: string;
 };
 
 // 租户类型

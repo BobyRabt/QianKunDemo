@@ -381,6 +381,8 @@ const getRequest = (url: string) => {
         return request;
     } else if (url.includes(AUTH_SPHERE)) {
         return authSphereRequest;
+    } else if (url.includes(SAAS_URL)) {
+        return saasRequest;
     }
     return request;
 };

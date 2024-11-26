@@ -88,7 +88,7 @@ const queryMarketEnv = async () => {
     const { code, data } = await LoginStore.querySaasMarketEnv();
     if (code && code === 0 && data) {
         //pre及生产环境才拼接环境参数
-        if (data === 'stable' || 'canary') {
+        if (data === 'stable' || data === 'canary') {
             // 获取营销通的index
             const marketIndex = qiankun.apps.findIndex((item) => item.name === 'saas-market');
             if (marketIndex) {
