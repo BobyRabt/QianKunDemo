@@ -163,11 +163,6 @@ class LoginStore {
     // 请求营销通发布环境
     querySaasMarketEnv = flow(function* () {
         try {
-            // const params = {
-            //     cid: UserInfoStore.userInfo?.erpCode,
-            //     tenantId: UserInfoStore.userInfo?.erpCode,
-            //     tenantType: 'SAAS_50',
-            // };
             return yield saasRequest(
                 'apiQuerySaasMarketEnv',
                 {},

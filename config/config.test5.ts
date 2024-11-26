@@ -7,7 +7,7 @@ export default defineConfig({
         APP_CENTER_URL: 'https://test-app-center.sobeter.com',
         AUTH_SPHERE: 'https://test5-auth-sphere.sobeter.com',
         SAAS_URL: 'https://test5-portal.sobeter.com',
-        MARET_URL: 'https://test5-market-center.sobeter.com/market-center/',
+        MARKET_URL: 'https://test5-market-center.sobeter.com/market-center/',
     },
     routes: [
         {

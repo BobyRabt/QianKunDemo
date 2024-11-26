@@ -19,8 +19,6 @@ import React from 'react';
 import LoginStore from './pages/Login/store/LoginStore';
 import UserInfoStore from './store/UserInfoStore';
 
-import { loadMicroApp, registerMicroApps } from 'qiankun';
-
 // 前后端资源映射
 enum ResourceType {
     hq_operations_platform_connect = 'enterprise',
@@ -37,8 +35,24 @@ enum SingerType {
 
 const SingerArr = ['hq_operations_platform_report', 'hq_operations_platform_singer'];
 
-//营销通灰度环境变量
-// let SAAS_ENV = 'stable';
+// 营销通灰度环境变量
+let SAAS_ENV = 'stable';
+
+// 导出qiankun对象（只包含子应用配置）
+export const qiankun = {
+    apps: [
+        {
+            name: 'singer-pc',
+            entry: `${BASE_URL}/singer-pc/`,
+            // entry: 'http://localhost:8002/singer-pc/',
+        },
+        {
+            name: 'saas-market',
+            entry: MARKET_URL,
+            // entry: 'http://10.10.41.157:8000/market-center/',
+        },
+    ],
+};
 
 // 全局初始化数据配置，用于 Layout 用户信息和权限初始化
 // 更多信息见文档：https://umijs.org/docs/api/runtime-config#getinitialstate
@@ -51,23 +65,41 @@ export async function getInitialState(): Promise<{ name: string; avatar: string 
     };
 }
 
-// registerMicroApps([
-//     {
-//         name: 'singer-pc',
-//         entry: `${BASE_URL}/singer-pc/`,
-//         props: {
-//             type: 'starShip',
-//         },
-//         activeRule: '/singer-pc',
-//         container: '#root',
-//     },
-//     {
-//         name: 'saas-market',
-//         entry: `${SAAS_URL}/market-center/`,
-//         activeRule: '/saas-market',
-//         container: '#root',
-//     },
-// ]);
+// 获取总部运营中心的资源列表
+const queryResourceList = async (defaultMenuData: any[]) => {
+    let defaultMenu = cloneDeep(defaultMenuData).slice(0, 2);
+    const { code, data } = await LoginStore.queryResourceList();
+    if (code === 0 && data) {
+        data.forEach((item: { resourceName: string }) => {
+            let key = ResourceType[item.resourceName];
+            const menuObj = defaultMenuData.find((menu) => menu?.key === key);
+            defaultMenu.push(menuObj);
+            if (SingerArr.includes(item.resourceName)) {
+                emit('updateResource', SingerType[item.resourceName]);
+            }
+        });
+        Storage.save('sourceList', JSON.stringify(data));
+    }
+    return defaultMenu;
+};
+
+// 获取营销通环境
+const queryMarketEnv = async () => {
+    const { code, data } = await LoginStore.querySaasMarketEnv();
+    if (code && code === 0 && data) {
+        //pre及生产环境才拼接环境参数
+        if (data === 'stable' || 'canary') {
+            // 获取营销通的index
+            const marketIndex = qiankun.apps.findIndex((item) => item.name === 'saas-market');
+            if (marketIndex) {
+                //修改营销通entry
+                qiankun.apps[
+                    marketIndex
+                ].entry = `${qiankun.apps[1].entry}index.html?env=${SAAS_ENV}`;
+            }
+        }
+    }
+};
 
 export const layout: RunTimeLayoutConfig = () => {
     const [pathName, setPathName] = useState<string>('');
@@ -85,25 +117,10 @@ export const layout: RunTimeLayoutConfig = () => {
                 userInfo: UserInfoStore.userInfo,
             },
             request: async (params, defaultMenuData) => {
+                // 获取营销通环境
+                queryMarketEnv();
                 // 默认路由为首页
-                let defaultMenu = cloneDeep(defaultMenuData).slice(0, 2);
-                const { code, data } = await LoginStore.queryResourceList();
-                if (code === 0 && data) {
-                    data.forEach((item: { resourceName: string }) => {
-                        let key = ResourceType[item.resourceName];
-                        const menuObj = defaultMenuData.find((menu) => menu?.key === key);
-                        defaultMenu.push(menuObj);
-                        if (SingerArr.includes(item.resourceName)) {
-                            emit('updateResource', SingerType[item.resourceName]);
-                        }
-                    });
-                    Storage.save('sourceList', JSON.stringify(data));
-                }
-                // const { code, data } = await LoginStore.querySaasMarketEnv();
-                // if (code === 0 && data) {
-                //     console.log("11111111")
-                //     SAAS_ENV = 'canary';
-                // }
+                const defaultMenu = queryResourceList(defaultMenuData);
                 return defaultMenu;
             },
         },
@@ -123,18 +140,6 @@ export const layout: RunTimeLayoutConfig = () => {
                                         `?tenantType=${tenantType}&tenantId=${tenantId}&ticket=${ticket}`,
                                 );
                             }
-                        }}
-                    >
-                        {defaultDom}
-                    </a>
-                );
-            }
-            else if (menuItemProps.name === '营销通') {
-                return (
-                    <a
-                        onClick={async () => {
-                            // TODO 请求接口，获取跳转参数
-                            window.location.href = `${ window.location.origin}/#/market-center?env=prd`;
                         }}
                     >
                         {defaultDom}
@@ -218,29 +223,6 @@ export function rootContainer(container: React.ReactElement) {
         container,
     );
 }
-
-export const qiankun = {
-    apps: [
-        {
-            name: 'singer-pc',
-            entry: `${BASE_URL}/singer-pc/`,
-            // entry: 'http://localhost:8002/singer-pc/',
-            props: {
-                type: 'starShip',
-            },
-            // prefetch: false,
-            // credentials: true,
-        },
-        {
-            name: 'saas-market',
-            // entry: 'http://10.10.41.157:8000/market-center/',
-            entry: MARET_URL,
-            // entry: `${SAAS_URL}/market-center/index.html?env=${SAAS_ENV}`,
-            // prefetch: false,
-            // credentials: true,
-        },
-    ],
-};
 
 export const useQiankunStateForSlave = () => {
     const { refresh } = useModel('@@initialState');
