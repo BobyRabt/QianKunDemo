@@ -93,9 +93,16 @@ export default observer(() => {
         };
     }, []);
 
-    const onChange = (e: RadioChangeEvent) => {
+    const onRadioSelect = (e: RadioChangeEvent) => {
         console.log('radio checked', e.target.value);
         setSelectAccount(e.target.value);
+
+        const find = tenants.find((i: Tenant) => i.id === e.target.value);
+        if (find) {
+            store.setCurrentTenant(find);
+        } else {
+            message.error('该账号不可选！');
+        }
     };
 
     const onLoginPress = () => {
@@ -142,7 +149,6 @@ export default observer(() => {
                     value={account}
                     onChange={(e: any) => {
                         const txt = e.nativeEvent.target.value;
-                        console.log(`## 账号 txt=${txt}`);
                         if (txt?.length > 11) {
                             return;
                         }
@@ -162,7 +168,6 @@ export default observer(() => {
                     type='password'
                     onChange={(e: any) => {
                         const txt = e.nativeEvent.target.value;
-                        console.log(`## 密码 txt=${txt}`);
                         store.setPwd(txt);
                     }}
                 />
@@ -197,7 +202,7 @@ export default observer(() => {
                 key={'bottom'}
                 destroyOnClose={true}
             >
-                <Radio.Group onChange={onChange} value={selectAccount}>
+                <Radio.Group onChange={onRadioSelect} value={selectAccount}>
                 <Space direction="vertical">
                     {tenants?.map((item: Tenant) => {
                         return (
@@ -212,7 +217,14 @@ export default observer(() => {
                     type='primary'
                     size={'middle'}
                     block
-                    onClick={onLoginPress}
+                    onClick={() => {
+                        store.authBind((success: boolean) => {
+                            if (success) {
+                                setOpen(false);
+                                message.success('授权成功～');
+                            }
+                        });
+                    }}
                 >
                     确定
                 </Button>
