@@ -95,7 +95,7 @@ const queryMarketEnv = async () => {
                 //修改营销通entry
                 qiankun.apps[
                     marketIndex
-                ].entry = `${qiankun.apps[1].entry}index.html?env=${SAAS_ENV}`;
+                ].entry = `${qiankun.apps[marketIndex].entry}index.html?env=${SAAS_ENV}`;
             }
         }
     }
