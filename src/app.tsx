@@ -202,7 +202,7 @@ export const qiankun = {
         {
             name: 'saas-market',
             // entry: 'http://10.10.41.157:8000/market-center/',
-            entry: `${SAAS_URL}/market-center/`,
+            entry: MARET_URL,
             // entry: `${SAAS_URL}/market-center/index.html?env=${SAAS_ENV}`,
             // prefetch: false,
             // credentials: true,

@@ -98,29 +98,29 @@ const GoodsManagement = () => {
         },
         {
             title: '供货渠道',
-            dataIndex: 'channel',
-            key: 'channel',
+            dataIndex: 'channelDesc',
+            key: 'channelDesc',
             width: 120,
             render: (text: number, _record: any, _index: number) => {
-                return <span>{_record?.extendedField?.channel || '-'}</span>;
+                return <span>{_record?.extendedField?.channelDesc || '-'}</span>;
             },
         },
         {
             title: '商品分级',
-            dataIndex: 'useage',
-            key: 'useage',
+            dataIndex: 'gradeDesc',
+            key: 'gradeDesc',
             width: 120,
             render: (text: number, _record: any, _index: number) => {
-                return <span>{_record?.extendedField?.useage || '-'}</span>;
+                return <span>{_record?.extendedField?.gradeDesc || '-'}</span>;
             },
         },
         {
             title: '商品用途',
-            dataIndex: 'grade',
-            key: 'grade',
+            dataIndex: 'useageDesc',
+            key: 'useageDesc',
             width: 120,
             render: (text: number, _record: any, _index: number) => {
-                return <span>{_record?.extendedField?.grade || '-'}</span>;
+                return <span>{_record?.extendedField?.useageDesc || '-'}</span>;
             },
         },
         {
