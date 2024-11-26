@@ -251,9 +251,11 @@ const GoodsManagement = () => {
                         <h3>商品类别</h3>
                     </div>
                     <div className={styles.treeWrapper}>
-                        <Tree defaultExpandAll onSelect={handleTreeSelect} height={440}>
-                            {renderTreeNodes(categoryTree)}
-                        </Tree>
+                        {categoryTree && categoryTree.length > 0 && (
+                            <Tree defaultExpandAll onSelect={handleTreeSelect} height={440}>
+                                {renderTreeNodes(categoryTree)}
+                            </Tree>
+                        )}
                     </div>
                 </div>
                 <div className={styles.rightTable}>
