@@ -241,7 +241,7 @@ export const useQiankunStateForSlave = () => {
         // @ts-ignore
         const { code, data } = await authSphereRequest(
             'refreshAccessToken',
-            { clientType: 'SINGER_PLUS_WEB', oldRefreshToken },
+            { clientType: 'SINGER_PLUS_WEB', refreshToken: oldRefreshToken },
             { 'Content-Type': 'application/json' },
         );
 
