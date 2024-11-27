@@ -47,7 +47,7 @@ export const qiankun = {
             // entry: 'http://localhost:8002/singer-pc/',
         },
         {
-            name: 'saas-market',
+            name: 'market-center',
             entry: MARKET_URL,
             // entry: 'http://10.10.41.157:8000/market-center/',
         },
@@ -90,7 +90,7 @@ const queryMarketEnv = async () => {
         //pre及生产环境才拼接环境参数
         if (data === 'stable' || data === 'canary') {
             // 获取营销通的index
-            const marketIndex = qiankun.apps.findIndex((item) => item.name === 'saas-market');
+            const marketIndex = qiankun.apps.findIndex((item) => item.name === 'market-center');
             if (marketIndex) {
                 //修改营销通entry
                 qiankun.apps[

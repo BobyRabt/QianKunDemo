@@ -56,7 +56,7 @@ export default defineConfig({
         {
             name: '营销通',
             path: '/market-center/*',
-            microApp: 'saas-market',
+            microApp: 'market-center',
             icon: 'icon-yingxiaotong',
             key: 'market-center',
         },
