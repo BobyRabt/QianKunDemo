@@ -1,5 +1,8 @@
 import { defineConfig } from 'umi';
 
+// 管家后端请求地址
+const serverUrl = 'https://test5-portal.sobeter.com/';
+
 export default defineConfig({
     define: {
         env: 'test',
@@ -65,4 +68,58 @@ export default defineConfig({
             key: 'singer-pc/home',
         },
     ],
+    proxy: {
+        '/market-center/': {
+            target: 'http://10.10.41.157:8000',
+            changeOrigin: true,
+            secure: false,
+            pathRewrite: { '^/market-center/': '/market-center/' },
+        },
+        '/saas': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/saas/erpweb/': {
+            target: 'http://localhost:8000',
+            changeOrigin: true,
+            secure: false,
+            pathRewrite: { '^/saas/erpweb/': '' },
+        },
+        '/quantum': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/messiah': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/toliman': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/deepspace': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/redcoast': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/mantis': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/trisolaris': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+    },
 });
