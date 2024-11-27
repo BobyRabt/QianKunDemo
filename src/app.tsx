@@ -2,6 +2,7 @@
 import titleImg from '@/assets/img/tittle.png';
 import { emit, listen, unlisten } from '@/utils/event';
 import * as Storage from '@/utils/storage';
+import * as Session from '@/utils/session';
 import { DownOutlined, ExclamationCircleFilled, UserOutlined } from '@ant-design/icons';
 import { RunTimeLayoutConfig } from '@umijs/max';
 
@@ -11,6 +12,7 @@ import { history, Link, useModel } from 'umi';
 import styles from './app.less';
 import DropContent from './components/dropContent/index';
 import './overrides-antd.less';
+import { authSphereRequest } from '@/utils/request';
 
 import user_avatar from '@/assets/img/user_avatar.png';
 import { legacyLogicalPropertiesTransformer, StyleProvider } from '@ant-design/cssinjs';
@@ -202,7 +204,7 @@ export const layout: RunTimeLayoutConfig = () => {
                     />
                     <span style={{ marginLeft: 10, marginRight: 8, color: 'white' }}>
                         {UserInfoStore.tenant?.name
-                            ? `(${UserInfoStore.userInfo?.realName})${UserInfoStore.tenant?.name}`
+                            ? `${UserInfoStore.userInfo?.realName}(${UserInfoStore.tenant?.name})`
                             : '--'}
                     </span>
                     <DownOutlined style={{ color: 'white' }} />
@@ -232,12 +234,35 @@ export const useQiankunStateForSlave = () => {
         emit('tokenTimeout');
     }, []);
 
+    // 处理短token过期
+    const handleShortTokenExpire = useCallback(async () => {
+        const oldRefreshToken = Storage.load('refreshToken');
+
+        // @ts-ignore
+        const { code, data } = await authSphereRequest(
+            'refreshAccessToken',
+            { clientType: 'SINGER_PLUS_WEB', oldRefreshToken },
+            { 'Content-Type': 'application/json' },
+        );
+
+        if (code === 0 && data) {
+            const { accessToken, refreshToken } = data;
+            Storage.save('authorization', accessToken);
+            Storage.save('refreshToken', refreshToken);
+
+            return [accessToken, refreshToken];
+        } else {
+            return undefined;
+        }
+    }, []);
+
     const [globalState, setGlobalState] = useState<any>({
         authorization: '',
         refreshToken: '',
         tenant: null,
         userInfo: null,
         onTokenExpire: handleTokenExpire,
+        onShortTokenExpire: handleShortTokenExpire,
         singerPlusVersion: null,
         host: SAAS_URL,
     });
@@ -249,6 +274,7 @@ export const useQiankunStateForSlave = () => {
         const refreshToken = Storage.load('refreshToken');
 
         if (tenantCache && userInfoCache) {
+            Session.save('isStarShip', '1');
             setGlobalState(
                 Object.assign(
                     {},
@@ -258,6 +284,7 @@ export const useQiankunStateForSlave = () => {
                         tenant: JSON.parse(tenantCache),
                         userInfo: JSON.parse(userInfoCache),
                         onTokenExpire: handleTokenExpire,
+                        onShortTokenExpire: handleShortTokenExpire,
                         singerPlusVersion: singerPlusVersion,
                         host: SAAS_URL,
                     },
