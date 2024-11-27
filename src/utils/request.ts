@@ -147,7 +147,7 @@ export const createBaseAxios = (
 
     instance.interceptors.response.use((response) => {
         // 处理返回header的env环境变量
-        if (response?.headers?.env) {
+        if (response?.headers?.env && response.config.url === '/saas/pro/common/get-system-time') {
             return { code: 0, data: response?.headers.env };
         }
         const data = (response && response.data) || {};
