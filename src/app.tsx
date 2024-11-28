@@ -49,7 +49,7 @@ export const qiankun = {
         {
             name: 'market-center',
             entry: MARKET_URL,
-            // entry: 'http://10.10.41.157:8000/market-center/',
+            // entry: 'http://10.10.40.179:8001/market-center/',
             credentials: true,
         },
     ],
@@ -83,11 +83,6 @@ const queryMarketEnv = async () => {
     // }
     // }
     Cookies.setItem('env', data ?? 'stable');
-    const iframe = document.createElement('iframe');
-    iframe.src = MARKET_URL+`?env=${data ?? 'stable'}`;
-    iframe.style.display = 'none';
-    document.body.appendChild(iframe);
-    // TODO 关闭该iframe
 };
 
 // 获取总部运营中心的资源列表
