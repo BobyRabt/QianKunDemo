@@ -65,24 +65,6 @@ export async function getInitialState(): Promise<{ name: string; avatar: string 
     };
 }
 
-// 获取总部运营中心的资源列表
-const queryResourceList = async (defaultMenuData: any[]) => {
-    let defaultMenu = cloneDeep(defaultMenuData).slice(0, 2);
-    const { code, data } = await LoginStore.queryResourceList();
-    if (code === 0 && data) {
-        data.forEach((item: { resourceName: string }) => {
-            let key = ResourceType[item.resourceName];
-            const menuObj = defaultMenuData.find((menu) => menu?.key === key);
-            defaultMenu.push(menuObj);
-            if (SingerArr.includes(item.resourceName)) {
-                emit('updateResource', SingerType[item.resourceName]);
-            }
-        });
-        Storage.save('sourceList', JSON.stringify(data));
-    }
-    return defaultMenu;
-};
-
 // 获取营销通环境
 const queryMarketEnv = async () => {
     const { code, data } = await LoginStore.querySaasMarketEnv();
@@ -102,6 +84,28 @@ const queryMarketEnv = async () => {
     Cookies.setItem('env', data ?? 'stable');
 };
 
+// 获取总部运营中心的资源列表
+const queryResourceList = async (defaultMenuData: any[]) => {
+    let defaultMenu = cloneDeep(defaultMenuData).slice(0, 2);
+    const { code, data } = await LoginStore.queryResourceList();
+    if (code === 0 && data) {
+        data.forEach((item: { resourceName: string }) => {
+            let key = ResourceType[item.resourceName];
+            const menuObj = defaultMenuData.find((menu) => menu?.key === key);
+            defaultMenu.push(menuObj);
+            if (SingerArr.includes(item.resourceName)) {
+                emit('updateResource', SingerType[item.resourceName]);
+            }
+            if (item.resourceName === 'hq_operations_platform_mms') {
+                // 有营销通资源时获取营销通环境
+                queryMarketEnv();
+            }
+        });
+        Storage.save('sourceList', JSON.stringify(data));
+    }
+    return defaultMenu;
+};
+
 export const layout: RunTimeLayoutConfig = () => {
     const [pathName, setPathName] = useState<string>('');
     const [modal, contextHolder] = Modal.useModal();
@@ -118,8 +122,6 @@ export const layout: RunTimeLayoutConfig = () => {
                 userInfo: UserInfoStore.userInfo,
             },
             request: async (params, defaultMenuData) => {
-                // 获取营销通环境
-                queryMarketEnv();
                 // 默认路由为首页
                 const defaultMenu = queryResourceList(defaultMenuData);
                 return defaultMenu;
