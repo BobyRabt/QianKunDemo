@@ -10,7 +10,7 @@ export default defineConfig({
         APP_CENTER_URL: 'https://app-center.zhoupu123.com',
         AUTH_SPHERE: 'https://auth-sphere.zhoupudata.com',
         SAAS_URL: 'https://portal.zhoupudata.com',
-        MARKET_URL: 'http://market-center.zhoupudata.com/market-center/',
+        MARKET_URL: 'https://starship.zhoupu.com/market-center/',
     },
     routes: [
         {
