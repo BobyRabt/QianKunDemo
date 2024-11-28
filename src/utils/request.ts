@@ -76,20 +76,18 @@ const refreshTokenRequest = (error: any) => {
                 //@ts-ignore
                 .then(async ({ code, data }) => {
                     if (code === 0 && data) {
-                        // if (!refreshTokenTime) {
-                        //     refreshTokenTime = Date.now();
-                        // } else {
-                        //     if (Date.now() - refreshTokenTime < 5000) {
-                        //         refreshTokenTime = 0;
-                        //         message.error('登录已过期，请重新登录');
-                        //         emit('tokenTimeout');
-                        //         return Promise.reject(error);
-                        //     } else {
-                        //         refreshTokenTime = Date.now();
-                        //     }
-                        // }
-
-                        refreshTokenTime = Date.now();
+                        if (refreshTokenTime === 0) {
+                            refreshTokenTime = Date.now();
+                        } else {
+                            if (Date.now() - refreshTokenTime < 5000) {
+                                refreshTokenTime = 0;
+                                message.error('登录已过期，请重新登录');
+                                emit('tokenTimeout');
+                                return Promise.reject(error);
+                            } else {
+                                refreshTokenTime = Date.now();
+                            }
+                        }
 
                         const { accessToken, refreshToken } = data;
                         Storage.save('authorization', accessToken);
