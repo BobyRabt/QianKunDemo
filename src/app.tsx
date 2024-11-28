@@ -1,18 +1,18 @@
 // 运行时配置
 import titleImg from '@/assets/img/tittle.png';
 import { emit, listen, unlisten } from '@/utils/event';
-import * as Storage from '@/utils/storage';
 import * as Session from '@/utils/session';
+import * as Storage from '@/utils/storage';
 import { DownOutlined, ExclamationCircleFilled, UserOutlined } from '@ant-design/icons';
 import { RunTimeLayoutConfig } from '@umijs/max';
 
+import { authSphereRequest } from '@/utils/request';
 import { Avatar, message, Modal, Popover } from 'antd';
 import { useCallback, useEffect, useState } from 'react';
 import { history, Link, useModel } from 'umi';
 import styles from './app.less';
 import DropContent from './components/dropContent/index';
 import './overrides-antd.less';
-import { authSphereRequest } from '@/utils/request';
 
 import user_avatar from '@/assets/img/user_avatar.png';
 import { legacyLogicalPropertiesTransformer, StyleProvider } from '@ant-design/cssinjs';
@@ -36,9 +36,6 @@ enum SingerType {
 }
 
 const SingerArr = ['hq_operations_platform_report', 'hq_operations_platform_singer'];
-
-// 营销通灰度环境变量
-let SAAS_ENV = 'stable';
 
 // 导出qiankun对象（只包含子应用配置）
 export const qiankun = {
@@ -88,7 +85,7 @@ const queryResourceList = async (defaultMenuData: any[]) => {
 // 获取营销通环境
 const queryMarketEnv = async () => {
     const { code, data } = await LoginStore.querySaasMarketEnv();
-    if (code && code === 0 && data) {
+    if (code === 0 && data) {
         //pre及生产环境才拼接环境参数
         if (data === 'stable' || data === 'canary') {
             // 获取营销通的index
@@ -97,7 +94,7 @@ const queryMarketEnv = async () => {
                 //修改营销通entry
                 qiankun.apps[
                     marketIndex
-                ].entry = `${qiankun.apps[marketIndex].entry}index.html?env=${SAAS_ENV}`;
+                ].entry = `${qiankun.apps[marketIndex].entry}index.html?env=${data}`;
             }
         }
     }
