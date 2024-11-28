@@ -10,7 +10,7 @@ export default defineConfig({
         APP_CENTER_URL: 'https://pre-app-center.zhoupu123.com',
         AUTH_SPHERE: 'https://pre02-auth-sphere.zhoupudata.com',
         SAAS_URL: 'https://pre02-portal.joypush.com',
-        MARKET_URL: 'https://pre02-market-center.zhoupudata.com/market-center/',
+        MARKET_URL: 'https://pre02-starship.zhoupudata.com/market-center/',
     },
     routes: [
         {
