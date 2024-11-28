@@ -82,6 +82,11 @@ const queryMarketEnv = async () => {
     // }
     // }
     Cookies.setItem('env', data ?? 'stable');
+    const iframe = document.createElement('iframe');
+    iframe.src = MARKET_URL+`?env=${data ?? 'stable'}`;
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+    // TODO 关闭该iframe
 };
 
 // 获取总部运营中心的资源列表
