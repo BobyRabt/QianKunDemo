@@ -50,6 +50,7 @@ export const qiankun = {
             name: 'market-center',
             entry: MARKET_URL,
             // entry: 'http://10.10.41.157:8000/market-center/',
+            credentials: true,
         },
     ],
 };
