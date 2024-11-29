@@ -3,7 +3,7 @@ import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
 import { Table } from 'antd';
 import { cloneDeep } from 'lodash';
 import { observer } from 'mobx-react-lite';
-import { Key, useImperativeHandle, useState } from 'react';
+import { forwardRef, Key, useImperativeHandle, useState } from 'react';
 import styles from './index.less';
 
 type Props = {
@@ -130,4 +130,4 @@ const SelectCustomer = (props: Props, ref: any) => {
     );
 };
 
-export default observer(SelectCustomer, { forwardRef: true });
+export default observer(forwardRef(SelectCustomer));

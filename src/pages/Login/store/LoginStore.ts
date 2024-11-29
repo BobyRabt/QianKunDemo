@@ -1,5 +1,5 @@
 import UserInfoStore from '@/store/UserInfoStore';
-import request, { authSphereRequest } from '@/utils/request';
+import request, { authSphereRequest, saasRequest } from '@/utils/request';
 import * as Storage from '@/utils/storage';
 import { message } from 'antd';
 import { flow, makeAutoObservable, runInAction } from 'mobx';
@@ -80,17 +80,18 @@ class LoginStore {
                 smsCode: this.shortCode,
                 clientType: 'SINGER_PLUS_WEB',
             };
-            const { code, data } = yield authSphereRequest('starShipLogin', params);
+            const { code, data, message: errorMessage } = yield authSphereRequest('starShipLogin', params);
             if (code === 0 && data) {
                 const { accessToken, refreshToken } = data;
                 Storage.save('authorization', accessToken);
                 Storage.save('refreshToken', refreshToken);
                 callback?.(true);
             } else {
-                callback?.(false);
+                message.error(errorMessage ? errorMessage.replace(/"/g, '') : '登录失败，请稍后再试！');
+                // callback?.(false);
             }
         } catch (e) {
-            callback?.(false);
+            message.error('登录失败，请稍后再试！');
         } finally {
             this.loginLoading = false;
         }
@@ -148,7 +149,7 @@ class LoginStore {
         } catch (error) {}
     });
 
-    //请求资源列表
+    // 请求资源列表
     queryResourceList = flow(function* () {
         try {
             const params = {
@@ -156,6 +157,21 @@ class LoginStore {
                 orgId: UserInfoStore.userInfo?.sgId,
             };
             return yield authSphereRequest('apiQueryResourceList', params);
+        } catch (error) {}
+    });
+
+    // 请求营销通发布环境
+    querySaasMarketEnv = flow(function* () {
+        try {
+            return yield saasRequest(
+                'apiQuerySaasMarketEnv',
+                {},
+                {
+                    cid: UserInfoStore.userInfo?.mmsCode,
+                    'tenant-id': UserInfoStore.userInfo?.mmsCode,
+                    'tenant-type': 'SAAS_50',
+                },
+            );
         } catch (error) {}
     });
 }

@@ -47,7 +47,54 @@
     }
 
     .tableContainer {
+        display: flex;
+        gap: 16px;
         padding: 0 16px 0 16px;
+        margin-top: 10px;
+
+        .leftTree {
+            min-width: 300px;
+            max-width: 300px;
+
+            .titleWrapper {
+                background-color: #f3f2f7;
+                border: 1px solid #d8dae2;
+                text-align: center;
+                height: 30px;
+                line-height: 30px;
+
+                h3 {
+                    color: #1a1c2a;
+                    font-size: 12px;
+                    font-weight: 400;
+                }
+            }
+
+            .treeWrapper {
+                border: 1px solid #d8dae2;
+                border-top: none;
+
+                :global(.ant-tree .ant-tree-node-content-wrapper) {
+                    color: #1a1c2a;
+                    font-size: 12px;
+                    border-radius: 2px;
+                }
+
+                :global(.ant-tree-list-holder) {
+                    min-height: 390px !important;
+                    max-height: 390px !important;
+                    overflow-y: scroll !important;
+                }
+            }
+        }
+
+        .leftContent {
+            margin-right: 6px;
+        }
+
+        .rightTable {
+            width: calc(100vw - 548px);
+        }
 
         .distributeCount {
             color: #1876ff;
@@ -65,7 +112,6 @@
 
 .distributeModalContent {
     width: 96%;
-    height: 300px;
     padding-left: 15px;
     padding-right: 15px;
 

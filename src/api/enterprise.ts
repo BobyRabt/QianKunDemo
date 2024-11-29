@@ -64,4 +64,14 @@ export default {
         url: '/api/subCompany/import-by-excel',
         method: 'post',
     },
+    // 下游企业-渠道列表
+    apiDownstreamEnterpriseChannelList: {
+        url: '/api/subCompany/list-channel',
+        method: 'get',
+    },
+    // 下游企业-层级列表
+    apiDownstreamEnterpriseLevelList: {
+        url: '/api/subCompany/list-level',
+        method: 'get',
+    },
 };

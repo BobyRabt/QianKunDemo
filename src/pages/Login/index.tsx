@@ -101,8 +101,6 @@ const Login = observer(() => {
                                 message.error('无可用账号');
                             }
                         });
-                    } else {
-                        message.error('登录失败，请稍后再试！');
                     }
                 });
             })

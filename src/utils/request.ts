@@ -76,20 +76,18 @@ const refreshTokenRequest = (error: any) => {
                 //@ts-ignore
                 .then(async ({ code, data }) => {
                     if (code === 0 && data) {
-                        // if (!refreshTokenTime) {
-                        //     refreshTokenTime = Date.now();
-                        // } else {
-                        //     if (Date.now() - refreshTokenTime < 5000) {
-                        //         refreshTokenTime = 0;
-                        //         message.error('登录已过期，请重新登录');
-                        //         emit('tokenTimeout');
-                        //         return Promise.reject(error);
-                        //     } else {
-                        //         refreshTokenTime = Date.now();
-                        //     }
-                        // }
-
-                        refreshTokenTime = Date.now();
+                        if (refreshTokenTime === 0) {
+                            refreshTokenTime = Date.now();
+                        } else {
+                            if (Date.now() - refreshTokenTime < 5000) {
+                                refreshTokenTime = 0;
+                                message.error('登录已过期，请重新登录');
+                                emit('tokenTimeout');
+                                return Promise.reject(error);
+                            } else {
+                                refreshTokenTime = Date.now();
+                            }
+                        }
 
                         const { accessToken, refreshToken } = data;
                         Storage.save('authorization', accessToken);
@@ -146,11 +144,10 @@ export const createBaseAxios = (
     });
 
     instance.interceptors.response.use((response) => {
-        // 处理导出下载文件
-        // if (response?.config?.url?.includes('export')) {
-        //     fileDownload(response.data, extractFilenameFromResponseHeader(response));
-        //     return true;
-        // }
+        // 处理返回header的env环境变量
+        if (response?.headers?.env && response.config.url === '/saas/pro/common/get-system-time') {
+            return { code: 0, data: response?.headers.env };
+        }
         const data = (response && response.data) || {};
         const { [authKey]: authorization } = (response && response.headers) || {};
         // 把authorization挂在到data上
@@ -209,7 +206,9 @@ export const createAxios = (config: AxiosRequestConfig = {}, authKey = 'authoriz
                                     resolve(
                                         getRequest(requestBaseUrl)(
                                             requestUrl,
-                                            requestMethod === 'post' ? JSON.parse(requestData) : requestParams,
+                                            requestMethod === 'post'
+                                                ? JSON.parse(requestData)
+                                                : requestParams,
                                             requestHeader,
                                             requestMethod,
                                         ),
@@ -369,6 +368,7 @@ export const requestFactory = (baseURL: string) => {
 
 export const request = requestFactory(BASE_URL);
 export const authSphereRequest = requestFactory(AUTH_SPHERE);
+export const saasRequest = requestFactory(SAAS_URL);
 
 // 根据域名，使用不同的请求对象
 const getRequest = (url: string) => {
@@ -379,6 +379,8 @@ const getRequest = (url: string) => {
         return request;
     } else if (url.includes(AUTH_SPHERE)) {
         return authSphereRequest;
+    } else if (url.includes(SAAS_URL)) {
+        return saasRequest;
     }
     return request;
 };

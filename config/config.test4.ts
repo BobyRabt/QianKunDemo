@@ -1,12 +1,16 @@
 import { defineConfig } from 'umi';
 
+// 管家后端请求地址
+const serverUrl = 'https://test4-portal.sobeter.com/';
+
 export default defineConfig({
     define: {
         env: 'test',
         BASE_URL: 'https://test4-singer-plus.sobeter.com',
         APP_CENTER_URL: 'https://test-app-center.sobeter.com',
         AUTH_SPHERE: 'https://test4-auth-sphere.sobeter.com',
-        SINGER_URL: 'https://test7-singer-plus.sobeter.com/singer-pc/',
+        SAAS_URL: 'https://test4-portal.sobeter.com',
+        MARKET_URL: 'https://test4-market-center.sobeter.com/market-center/',
     },
     routes: [
         {
@@ -51,11 +55,10 @@ export default defineConfig({
         },
         {
             name: '营销通',
-            path: '/market',
-            component: './Market',
-            wrappers: ['@/layouts/auth'],
+            path: '/market-center/*',
+            microApp: 'market-center',
             icon: 'icon-yingxiaotong',
-            key: 'market',
+            key: 'market-center',
         },
         {
             name: '舟谱易商',
@@ -65,4 +68,52 @@ export default defineConfig({
             key: 'singer-pc/home',
         },
     ],
+    proxy: {
+        '/saas': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/saas/erpweb/': {
+            target: 'http://localhost:8000',
+            changeOrigin: true,
+            secure: false,
+            pathRewrite: { '^/saas/erpweb/': '' },
+        },
+        '/quantum': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/messiah': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/toliman': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/deepspace': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/redcoast': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/mantis': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/trisolaris': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+    },
 });

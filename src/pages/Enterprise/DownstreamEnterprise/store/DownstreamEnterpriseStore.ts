@@ -114,7 +114,11 @@ export default class DownstreamEnterpriseStore {
                 { subCompanyId: this.selectCompId, size: this.customerQueryParams.pageSize },
                 param,
             );
-            const { code, data } = yield request('apiQueryDownstreamConsumerList', params);
+            const {
+                code,
+                data,
+                message: msg,
+            } = yield request('apiQueryDownstreamConsumerList', params);
             if (code === 0) {
                 const { current, records, size, total } = data;
                 //选择客户弹窗的数据不拼接
@@ -130,8 +134,13 @@ export default class DownstreamEnterpriseStore {
                     total,
                     loading: false,
                 };
+            } else {
+                message.error(msg);
             }
-        } catch {}
+        } catch {
+        } finally {
+            this.customerQueryParams.loading = false;
+        }
     });
 
     // 查询配置详情

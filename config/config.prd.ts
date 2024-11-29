@@ -1,12 +1,16 @@
 import { defineConfig } from 'umi';
 
+// 管家后端请求地址
+const serverUrl = 'https://portal.zhoupudata.com';
+
 export default defineConfig({
     define: {
         env: 'prd',
         BASE_URL: 'https://singer-plus.zhoupudata.com',
         APP_CENTER_URL: 'https://app-center.zhoupu123.com',
         AUTH_SPHERE: 'https://auth-sphere.zhoupudata.com',
-        SINGER_URL: 'https://singer-plus.zhoupudata.com/singer-pc/',
+        SAAS_URL: 'https://portal.zhoupudata.com',
+        MARKET_URL: 'https://starship.zhoupu.com/market-center/',
     },
     routes: [
         {
@@ -51,11 +55,10 @@ export default defineConfig({
         },
         {
             name: '营销通',
-            path: '/market',
-            component: './Market',
-            wrappers: ['@/layouts/auth'],
+            path: '/market-center/*',
+            microApp: 'market-center',
             icon: 'icon-yingxiaotong',
-            key: 'market',
+            key: 'market-center',
         },
         {
             name: '舟谱易商',
@@ -65,4 +68,58 @@ export default defineConfig({
             key: 'singer-pc/home',
         },
     ],
+    proxy: {
+        '/market-center/': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+            pathRewrite: { '^/market-center/': '/market-center/' },
+        },
+        '/saas': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/saas/erpweb/': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+            pathRewrite: { '^/saas/erpweb/': '' },
+        },
+        '/quantum': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/messiah': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/toliman': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/deepspace': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/redcoast': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/mantis': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+        '/trisolaris': {
+            target: serverUrl,
+            changeOrigin: true,
+            secure: false,
+        },
+    },
 });
