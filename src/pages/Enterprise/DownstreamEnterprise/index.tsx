@@ -132,7 +132,7 @@ const DownstreamEnterprise = observer(() => {
             },
         },
         {
-            title: '舟谱帐套编号',
+            title: '舟谱账套编号',
             dataIndex: 'cid',
             key: 'cid',
             width: 120,
@@ -141,7 +141,7 @@ const DownstreamEnterprise = observer(() => {
             },
         },
         {
-            title: '舟谱帐套名称',
+            title: '舟谱账套名称',
             dataIndex: '',
             key: '',
             width: 120,
@@ -150,7 +150,7 @@ const DownstreamEnterprise = observer(() => {
             // },
         },
         {
-            title: '帐套管理员',
+            title: '账套管理员',
             dataIndex: '',
             key: '',
             width: 120,

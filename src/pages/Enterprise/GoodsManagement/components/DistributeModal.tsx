@@ -129,7 +129,7 @@ export default observer(
                 },
             },
             {
-                title: '舟谱帐套编号',
+                title: '舟谱账套编号',
                 dataIndex: 'cid',
                 key: 'cid',
                 width: 90,
