@@ -26,7 +26,7 @@ import UserInfoStore from './store/UserInfoStore';
 // 前后端资源映射
 enum ResourceType {
     hq_operations_platform_connect = 'enterprise',
-    hq_operations_platform_erp = 'saas',
+    hq_operations_platform_erp = 'headquarterSaas',
     hq_operations_platform_mms = 'market-center',
     hq_operations_platform_report = 'singer-pc',
     hq_operations_platform_singer = 'singer-pc',
@@ -49,8 +49,8 @@ export const qiankun = {
         },
         {
             name: 'market-center',
-            entry: MARKET_URL,
-            // entry: 'http://10.10.40.179:8001/market-center/',
+            // entry: MARKET_URL,
+            entry: 'http://10.10.42.71:8003/market-center/',
             credentials: true,
         },
     ],
@@ -88,7 +88,10 @@ const queryMarketEnv = async () => {
 
 // 获取总部运营中心的资源列表
 const queryResourceList = async (defaultMenuData: any[]) => {
+    //默认展示首页、企业互联
     let defaultMenu = cloneDeep(defaultMenuData).slice(0, 2);
+
+    //拼接后端返回用户已开通的应用资源
     const { code, data } = await LoginStore.queryResourceList();
     if (code === 0 && data) {
         data.forEach((item: { resourceName: string }) => {
@@ -110,6 +113,9 @@ const queryResourceList = async (defaultMenuData: any[]) => {
         });
         Storage.save('sourceList', JSON.stringify(data));
     }
+
+    //拼接系统设置的菜单
+    defaultMenu.push(defaultMenuData[defaultMenuData.length - 1]);
     return defaultMenu;
 };
 

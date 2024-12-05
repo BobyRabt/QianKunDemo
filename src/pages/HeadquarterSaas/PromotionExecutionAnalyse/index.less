@@ -1,0 +1,51 @@
+.container {
+    margin: 16px;
+
+    .body {
+        background-color: #fff;
+
+        .optBtnWrapper {
+            display: flex;
+            justify-content: flex-end;
+            background-color: #f9f9f9;
+            border-left: 1px solid #d8dae2;
+            border-top: 1px solid #d8dae2;
+            border-right: 1px solid #d8dae2;
+            padding: 7px 10px 7px 20px;
+
+            .create_btn {
+                margin-left: 10px;
+            }
+
+            :global(.ant-btn-primary) {
+                font-size: 12px;
+                background: #ffffff;
+                border-color: #1876ff;
+                color: #1876ff;
+                border-radius: 0;
+                height: 27px;
+
+                &:hover {
+                    background-color: #1876ff;
+                    border-color: #1876ff;
+                    color: #fff;
+                }
+            }
+        }
+
+        .statusOn {
+            color: #4bca80;
+        }
+
+        .statusOff {
+            color: #fa4b40;
+        }
+    }
+}
+
+.even {
+    background-color: #f9f9fa !important;
+    & > td {
+        background-color: #f9f9fa !important;
+    }
+}

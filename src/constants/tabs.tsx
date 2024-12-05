@@ -1,6 +1,12 @@
 import ChannelManagement from '@/pages/Enterprise/ChannelManagement';
 import DownstreamEnterprise from '@/pages/Enterprise/DownstreamEnterprise';
 import GoodsManagement from '@/pages/Enterprise/GoodsManagement';
+import AuditPerformanAnalyse from '@/pages/HeadquarterSaas/AuditPerformanAnalyse';
+import PromotionExecutionAnalyse from '@/pages/HeadquarterSaas/PromotionExecutionAnalyse';
+import RebateImplementAnalyse from '@/pages/HeadquarterSaas/RebateImplementAnalyse';
+import EmployeeList from '@/pages/SystemSetting/EmployeeList';
+import PrivilegeSetting from '@/pages/SystemSetting/PrivilegeSetting';
+import { MicroAppWithMemoHistory } from '@umijs/max';
 
 export const allTabs: Tab[] = [
     {

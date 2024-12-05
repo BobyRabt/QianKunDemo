@@ -52,17 +52,25 @@ export default defineConfig({
             component: './SubAppHome',
             wrappers: ['@/layouts/auth'],
             icon: 'icon-yunguanjia',
-            key: 'saas',
+            key: 'headquarterSaas',
         },
+        // {
+        //     name: '云管家',
+        //     path: 'https://test4-portal.sobeter.com/saas/auto-login',
+        //     target: '_blank', // 新页面打开
+        //     icon: 'icon-yunguanjia',
+        //     key: 'saas',
+        // },
         {
             name: '营销通',
             path: '/market-center/*',
             microApp: 'market-center',
             icon: 'icon-yingxiaotong',
             key: 'market-center',
+            layout: false,
         },
         {
-            name: '舟谱易商',
+            name: '总部舟易',
             path: '/singer-pc/*',
             microApp: 'singer-pc',
             icon: 'icon-zhouyi',
@@ -78,13 +86,19 @@ export default defineConfig({
         },
     ],
     proxy: {
+        '/market-center/': {
+            target: 'http://10.10.42.71:8000',
+            changeOrigin: true,
+            secure: false,
+            pathRewrite: { '^/market-center/': '/market-center/' },
+        },
         '/saas': {
             target: serverUrl,
             changeOrigin: true,
             secure: false,
         },
         '/saas/erpweb/': {
-            target: 'http://localhost:8000',
+            target: 'http://10.10.42.71:8000',
             changeOrigin: true,
             secure: false,
             pathRewrite: { '^/saas/erpweb/': '' },

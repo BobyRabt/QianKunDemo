@@ -22,7 +22,9 @@ type Tab = {
     destroyInactiveTabPane?: boolean;
     closable?: boolean;
     icon?: ReactNode;
-    component: (props?: any) => JSX.Element;
+    component?: (props?: any) => JSX.Element;
+    url?: string;
+    resourcekey?: Resourcekey;
 };
 
 type UserInfo = {
