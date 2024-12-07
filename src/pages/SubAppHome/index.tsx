@@ -59,52 +59,43 @@ const SubAppHome = () => {
         }
     };
 
-    const addTab = useCallback(
-        (key: string, params: any) => {
-            const newTabKey = GlobalStore.addTab(key, params);
+    const addTab = (key: string, params: any) => {
+        const newTabKey = GlobalStore.addTab(key, params);
+        if (newTabKey) {
+            setActiveTabKey(newTabKey);
+        }
+    };
+
+    const messageOpenTab = (event: any) => {
+        const { key, params } = event;
+        // setSearchParams({ tab: key });
+        const find = tabs.find((i) => i?.key === key);
+        if (find) {
+            GlobalStore.removeTab(key);
+        }
+        const newTabKey = GlobalStore.addTab(key, params);
+        if (newTabKey) {
+            setActiveTabKey(newTabKey);
+        }
+        if (GlobalStore.isTabWithMenu(key)) {
+            setActiveMenuKey(key);
+        }
+    };
+
+    const messageOpenFreeTab = (event: any) => {
+        const { key, title, params } = event;
+        // setSearchParams({ tab: key });
+
+        const find = tabs.find((i) => i?.key === key);
+        if (find) {
+            setActiveTabKey(key);
+        } else {
+            const newTabKey = GlobalStore.addFreeTab(key, title, params || {});
             if (newTabKey) {
-                setActiveTabKey(newTabKey);
-            }
-        },
-        [tabs, setActiveTabKey],
-    );
-
-    const messageOpenTab = useCallback(
-        (event: any) => {
-            const { key, params } = event;
-            // setSearchParams({ tab: key });
-            const find = tabs.find((i) => i?.key === key);
-            if (find) {
-                GlobalStore.removeTab(key);
-            }
-            const newTabKey = GlobalStore.addTab(key, params);
-            if (newTabKey) {
-                setActiveTabKey(newTabKey);
-            }
-            if (GlobalStore.isTabWithMenu(key)) {
-                setActiveMenuKey(key);
-            }
-        },
-        [tabs, setActiveTabKey, addTab, setActiveMenuKey],
-    );
-
-    const messageOpenFreeTab = useCallback(
-        (event: any) => {
-            const { key, title, params } = event;
-            // setSearchParams({ tab: key });
-
-            const find = tabs.find((i) => i?.key === key);
-            if (find) {
                 setActiveTabKey(key);
-            } else {
-                const newTabKey = GlobalStore.addFreeTab(key, title, params || {});
-                if (newTabKey) {
-                    setActiveTabKey(key);
-                }
             }
-        },
-        [tabs, setActiveTabKey, addTab, setActiveMenuKey],
-    );
+        }
+    };
 
     const messageCloseTab = useCallback(
         (event: any) => {
@@ -146,7 +137,7 @@ const SubAppHome = () => {
 
     const remove = (targetKey: TargetKey) => {
         const targetIndex = tabs.findIndex((i) => i?.key === targetKey);
-        const newPanes = tabs.filter((i) => i.key !== targetKey);
+        const newPanes = tabs.filter((i) => i?.key !== targetKey);
         if (newPanes.length && targetKey === activeTabKey) {
             const { key } =
                 newPanes[targetIndex === newPanes.length ? targetIndex - 1 : targetIndex];
@@ -205,7 +196,6 @@ const SubAppHome = () => {
                     className={styles.menus}
                     defaultSelectedKeys={[activeMenuKey]}
                     selectedKeys={[activeMenuKey]}
-                    defaultOpenKeys={['archive', 'analyse', 'target', 'market']}
                     mode='inline'
                     inlineCollapsed={collapsed}
                 >

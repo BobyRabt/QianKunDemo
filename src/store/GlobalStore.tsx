@@ -7,6 +7,15 @@ import UserInfoStore from './UserInfoStore';
 
 type MenuItem = Required<MenuProps>['items'][number];
 
+enum defaultMenuKey {
+    'home' = '',
+    'enterprise' = 'DownstreamEnterprise',
+    'headquarterSaas' = 'promotion',
+    'market-center' = '',
+    'singer-pc' = '',
+    'systemSetting' = 'EmployeeList',
+}
+
 const getItem = (
     label: React.ReactNode,
     key: React.Key,
@@ -54,7 +63,10 @@ class GlobalStore {
         if (!UserInfoStore.userInfo) {
             return '';
         }
-        return '';
+        console.log('curResourceKey', this.curResourceKey);
+        //根据资源类型区分默认菜单项
+        const curMenuKey = defaultMenuKey[this.curResourceKey] || '';
+        return curMenuKey;
     };
     @action
     getMenuByResource = () => {
@@ -63,24 +75,25 @@ class GlobalStore {
                 key: 'DownstreamEnterprise',
                 label: '下游企业',
                 resourceKey: 'enterprise',
-                icon: <IconFont type='icon-qiye1' />,
+                icon: 'icon-qiye1',
             },
             {
                 key: 'GoodsManagement',
                 label: '商品管理',
                 resourceKey: 'enterprise',
-                icon: <IconFont type='icon-shangpin' />,
+                icon: 'icon-shangpin',
             },
             {
                 key: 'ChannelManagement',
                 label: '渠道管理',
                 resourceKey: 'enterprise',
-                icon: <IconFont type='icon-qudao' />,
+                icon: 'icon-qudao',
             },
             {
                 key: 'markertCenter',
                 label: '营销通',
                 resourceKey: 'headquarterSaas',
+                icon: 'icon-yingxiaotong',
                 children: [
                     {
                         key: '102',
@@ -110,11 +123,13 @@ class GlobalStore {
                 key: 'saas',
                 label: '进销存',
                 resourceKey: 'headquarterSaas',
+                icon: 'icon-jinxiaocun',
             },
             {
                 key: 'headquarterReport',
                 label: '总部报表',
                 resourceKey: 'headquarterSaas',
+                icon: 'icon-zongbubaobiao',
                 children: [
                     {
                         key: 'PromotionExecutionAnalyse',
@@ -134,6 +149,7 @@ class GlobalStore {
                 key: 'userManagement',
                 label: '用户管理',
                 resourceKey: 'systemSetting',
+                icon: 'icon-yonghuguanli',
                 children: [
                     {
                         key: 'EmployeeList',

@@ -125,6 +125,10 @@ export const layout: RunTimeLayoutConfig = () => {
 
     const getSelectedKeyByPath = (pathName: string) => {
         const key = pathName.replace(/^\/|\/$/g, '');
+        //舟易内部修改了路由，因此单独处理
+        if (key === 'singer-pc/home') {
+            return 'singer-pc';
+        }
         return key;
     };
 
