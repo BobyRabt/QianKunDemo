@@ -20,6 +20,7 @@ import { legacyLogicalPropertiesTransformer, StyleProvider } from '@ant-design/c
 import { cloneDeep } from 'lodash';
 import React from 'react';
 import LoginStore from './pages/Login/store/LoginStore';
+import GlobalStore from './store/GlobalStore';
 import UserInfoStore from './store/UserInfoStore';
 
 // 前后端资源映射
@@ -27,8 +28,8 @@ enum ResourceType {
     hq_operations_platform_connect = 'enterprise',
     hq_operations_platform_erp = 'saas',
     hq_operations_platform_mms = 'market-center',
-    hq_operations_platform_report = 'singer-pc/home',
-    hq_operations_platform_singer = 'singer-pc/home',
+    hq_operations_platform_report = 'singer-pc',
+    hq_operations_platform_singer = 'singer-pc',
 }
 
 enum SingerType {
@@ -91,15 +92,20 @@ const queryResourceList = async (defaultMenuData: any[]) => {
     const { code, data } = await LoginStore.queryResourceList();
     if (code === 0 && data) {
         data.forEach((item: { resourceName: string }) => {
-            let key = ResourceType[item.resourceName];
-            const menuObj = defaultMenuData.find((menu) => menu?.key === key);
-            defaultMenu.push(menuObj);
-            if (SingerArr.includes(item.resourceName)) {
-                emit('updateResource', SingerType[item.resourceName]);
-            }
-            if (item.resourceName === 'hq_operations_platform_mms') {
-                // 有营销通资源时获取营销通环境
-                queryMarketEnv();
+            if (item.resourceName in ResourceType) {
+                let key = ResourceType[item.resourceName as keyof typeof ResourceType];
+                const menuObj = defaultMenuData.find((menu) => menu?.key === key);
+                defaultMenu.push(menuObj);
+                if (SingerArr.includes(item.resourceName)) {
+                    emit(
+                        'updateResource',
+                        SingerType[item.resourceName as keyof typeof SingerType],
+                    );
+                }
+                if (item.resourceName === 'hq_operations_platform_mms') {
+                    // 有营销通资源时获取营销通环境
+                    queryMarketEnv();
+                }
             }
         });
         Storage.save('sourceList', JSON.stringify(data));
@@ -113,10 +119,6 @@ export const layout: RunTimeLayoutConfig = () => {
 
     const getSelectedKeyByPath = (pathName: string) => {
         const key = pathName.replace(/^\/|\/$/g, '');
-        //舟易内部修改了路由，因此单独处理
-        if (key === 'singer-pc/home') {
-            return 'singer-pc';
-        }
         return key;
     };
 
@@ -160,6 +162,12 @@ export const layout: RunTimeLayoutConfig = () => {
             return <img style={{ width: 140, height: 25 }} src={titleImg}></img>;
         },
         onPageChange: (location) => {
+            if (location?.pathname) {
+                const resourceKey = getSelectedKeyByPath(location?.pathname);
+                if (resourceKey) {
+                    GlobalStore.setCurResourceKey(resourceKey);
+                }
+            }
             setPathName(location?.pathname || '');
         },
         contentStyle: {
@@ -167,7 +175,7 @@ export const layout: RunTimeLayoutConfig = () => {
             padding: 0,
             backgroundColor: '#ffffff',
         },
-        selectedKeys: getSelectedKeyByPath(pathName),
+        selectedKeys: [getSelectedKeyByPath(pathName)],
         footerRender: false,
         iconfontUrl: '//at.alicdn.com/t/c/font_4623872_hny225brcta.js',
         rightRender: () => {

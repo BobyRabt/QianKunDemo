@@ -6,16 +6,13 @@ import type { MenuProps } from 'antd';
 import { Menu, Tabs } from 'antd';
 import SubMenu from 'antd/es/menu/SubMenu';
 import { observer } from 'mobx-react-lite';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-// import { useSearchParams } from 'react-router-dom';
+import { useCallback, useEffect, useState } from 'react';
 import styles from './index.less';
 
 type TargetKey = React.MouseEvent | React.KeyboardEvent | string;
 
-const Enterprise = () => {
+const SubAppHome = () => {
     const [collapsed, setCollapsed] = useState<boolean>(false);
-
-    // const [_, setSearchParams] = useSearchParams();
 
     const { userInfo } = UserInfoStore;
 
@@ -25,13 +22,21 @@ const Enterprise = () => {
     const { activeTabKey, setActiveTabKey, tabs, activeMenuKey, setActiveMenuKey } = GlobalStore;
 
     // 所有的Menu项
-    const menuItems = useMemo(() => {
-        return GlobalStore.getMenuItems();
-    }, []);
+    const menuItems = GlobalStore.getMenuByResource();
+
+    const openTab = (key: string, params?: object) => {
+        emit('openTab', { key, params });
+    };
+
+    const openFreeTab = (key: string, title: string, params?: object) => {
+        emit('openFreeTab', { key, title, params });
+    };
+
+    const closeTab = (key: string) => {
+        emit('closeTab', { key });
+    };
 
     useEffect(() => {
-        // setSearchParams({ tab });
-
         // @ts-ignore
         window.openTab = openTab;
         // @ts-ignore
@@ -64,10 +69,6 @@ const Enterprise = () => {
         [tabs, setActiveTabKey],
     );
 
-    const openTab = (key: string, params?: object) => {
-        emit('openTab', { key, params });
-    };
-
     const messageOpenTab = useCallback(
         (event: any) => {
             const { key, params } = event;
@@ -87,10 +88,6 @@ const Enterprise = () => {
         [tabs, setActiveTabKey, addTab, setActiveMenuKey],
     );
 
-    const openFreeTab = (key: string, title: string, params?: object) => {
-        emit('openFreeTab', { key, title, params });
-    };
-
     const messageOpenFreeTab = useCallback(
         (event: any) => {
             const { key, title, params } = event;
@@ -108,10 +105,6 @@ const Enterprise = () => {
         },
         [tabs, setActiveTabKey, addTab, setActiveMenuKey],
     );
-
-    const closeTab = (key: string) => {
-        emit('closeTab', { key });
-    };
 
     const messageCloseTab = useCallback(
         (event: any) => {
@@ -233,4 +226,4 @@ const Enterprise = () => {
     );
 };
 
-export default observer(Enterprise);
+export default observer(SubAppHome);

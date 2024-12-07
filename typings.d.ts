@@ -47,7 +47,16 @@ type Tenant = {
 };
 
 //舟易集团版子公司模式和二批商模式
-type SingerPlusVersion = 'SubComp' | 'SecWholesaler'
+type SingerPlusVersion = 'SubComp' | 'SecWholesaler';
+
+//资源的类型（区分tab）
+type Resourcekey =
+    | 'home'
+    | 'enterprise'
+    | 'headquarterSaas'
+    | 'market-center'
+    | 'singer-pc'
+    | 'systemSetting';
 
 declare const BASE_URL: string;
 declare const AUTH_SPHERE: string;

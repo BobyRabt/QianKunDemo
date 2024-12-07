@@ -34,7 +34,7 @@ export default defineConfig({
         {
             name: '企业互联',
             path: '/enterprise',
-            component: './Enterprise',
+            component: './SubAppHome',
             wrappers: ['@/layouts/auth'],
             icon: 'icon-qiye',
             key: 'enterprise',
@@ -47,9 +47,10 @@ export default defineConfig({
             layout: false,
         },
         {
-            name: '云管家',
-            path: 'https://test4-portal.sobeter.com/saas/auto-login',
-            target: '_blank', // 新页面打开
+            name: '总部云管家',
+            path: '/headquarterSaas',
+            component: './SubAppHome',
+            wrappers: ['@/layouts/auth'],
             icon: 'icon-yunguanjia',
             key: 'saas',
         },

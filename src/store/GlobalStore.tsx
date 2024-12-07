@@ -22,6 +22,8 @@ const getItem = (
 };
 
 class GlobalStore {
+    curResourceKey: Resourcekey = 'enterprise'; //根据资源类型切换对应的menu
+    openTabs: Tab[] = []; //已打开的页签
     menuItems: MenuProps['items'] = [
         getItem('下游企业', 'DownstreamEnterprise', <IconFont type='icon-qiye1' />),
         getItem('商品管理', 'GoodsManagement', <IconFont type='icon-shangpin' />),
@@ -32,6 +34,12 @@ class GlobalStore {
         getItem('下游企业', 'DownstreamEnterprise', <IconFont type='icon-qiye1' />),
         getItem('渠道管理', 'ChannelManagement', <IconFont type='icon-qudao' />),
     ];
+
+    // 设置当前访问的资源
+    @action
+    setCurResourceKey = (key: Resourcekey) => {
+        this.curResourceKey = key;
+    };
 
     // 根据登录应用类型，返回左右Menu菜单
     getMenuItems = () => {
@@ -55,25 +63,24 @@ class GlobalStore {
                 key: 'DownstreamEnterprise',
                 label: '下游企业',
                 resourceKey: 'enterprise',
-                icon: 'icon-qiye1',
+                icon: <IconFont type='icon-qiye1' />,
             },
             {
                 key: 'GoodsManagement',
                 label: '商品管理',
                 resourceKey: 'enterprise',
-                icon: 'icon-shangpin',
+                icon: <IconFont type='icon-shangpin' />,
             },
             {
                 key: 'ChannelManagement',
                 label: '渠道管理',
                 resourceKey: 'enterprise',
-                icon: 'icon-qudao',
+                icon: <IconFont type='icon-qudao' />,
             },
             {
                 key: 'markertCenter',
                 label: '营销通',
                 resourceKey: 'headquarterSaas',
-                icon: 'icon-yingxiaotong',
                 children: [
                     {
                         key: '102',
@@ -103,13 +110,11 @@ class GlobalStore {
                 key: 'saas',
                 label: '进销存',
                 resourceKey: 'headquarterSaas',
-                icon: 'icon-jinxiaocun',
             },
             {
                 key: 'headquarterReport',
                 label: '总部报表',
                 resourceKey: 'headquarterSaas',
-                icon: 'icon-zongbubaobiao',
                 children: [
                     {
                         key: 'PromotionExecutionAnalyse',
@@ -129,7 +134,6 @@ class GlobalStore {
                 key: 'userManagement',
                 label: '用户管理',
                 resourceKey: 'systemSetting',
-                icon: 'icon-yonghuguanli',
                 children: [
                     {
                         key: 'EmployeeList',
