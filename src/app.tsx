@@ -113,7 +113,11 @@ export const layout: RunTimeLayoutConfig = () => {
 
     const getSelectedKeyByPath = (pathName: string) => {
         const key = pathName.replace(/^\/|\/$/g, '');
-        return [key];
+        //舟易内部修改了路由，因此单独处理
+        if (key === 'singer-pc/home') {
+            return 'singer-pc';
+        }
+        return key;
     };
 
     return {
@@ -231,6 +235,12 @@ export function rootContainer(container: React.ReactElement) {
 export const useQiankunStateForSlave = () => {
     const { refresh } = useModel('@@initialState');
 
+    // 处理子应用页面跳转
+    const openSubTab = (data: { url: string; params: string }) => {
+        const { url: key, params } = data;
+        emit('openTab', { key, params });
+    };
+
     // 处理长token过期
     const handleTokenExpire = useCallback(() => {
         emit('tokenTimeout');
@@ -265,6 +275,7 @@ export const useQiankunStateForSlave = () => {
         userInfo: null,
         onTokenExpire: handleTokenExpire,
         onShortTokenExpire: handleShortTokenExpire,
+        openSubTab: openSubTab,
         singerPlusVersion: null,
         host: SAAS_URL,
     });
@@ -288,6 +299,7 @@ export const useQiankunStateForSlave = () => {
                         onTokenExpire: handleTokenExpire,
                         onShortTokenExpire: handleShortTokenExpire,
                         singerPlusVersion: singerPlusVersion,
+                        openSubTab: openSubTab,
                         host: SAAS_URL,
                     },
                 ),

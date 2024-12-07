@@ -46,7 +46,104 @@ class GlobalStore {
         if (!UserInfoStore.userInfo) {
             return '';
         }
-        return 'DownstreamEnterprise';
+        return '';
+    };
+    @action
+    getMenuByResource = () => {
+        const menu = [
+            {
+                key: 'DownstreamEnterprise',
+                label: '下游企业',
+                resourceKey: 'enterprise',
+                icon: 'icon-qiye1',
+            },
+            {
+                key: 'GoodsManagement',
+                label: '商品管理',
+                resourceKey: 'enterprise',
+                icon: 'icon-shangpin',
+            },
+            {
+                key: 'ChannelManagement',
+                label: '渠道管理',
+                resourceKey: 'enterprise',
+                icon: 'icon-qudao',
+            },
+            {
+                key: 'markertCenter',
+                label: '营销通',
+                resourceKey: 'headquarterSaas',
+                icon: 'icon-yingxiaotong',
+                children: [
+                    {
+                        key: '102',
+                        label: '促销活动',
+                        children: [
+                            {
+                                key: 'promotion',
+                                label: '组合搭赠',
+                            },
+                            {
+                                key: 'salePromotion',
+                                label: '限时特价',
+                            },
+                            {
+                                key: 'fullGift',
+                                label: '满赠',
+                            },
+                            {
+                                key: 'fullReduction',
+                                label: '满减',
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                key: 'saas',
+                label: '进销存',
+                resourceKey: 'headquarterSaas',
+                icon: 'icon-jinxiaocun',
+            },
+            {
+                key: 'headquarterReport',
+                label: '总部报表',
+                resourceKey: 'headquarterSaas',
+                icon: 'icon-zongbubaobiao',
+                children: [
+                    {
+                        key: 'PromotionExecutionAnalyse',
+                        label: '促销执行分析',
+                    },
+                    {
+                        key: 'RebateImplementAnalyse',
+                        label: '返利执行分析',
+                    },
+                    {
+                        key: 'AuditPerformanAnalyse',
+                        label: '稽核执行分析',
+                    },
+                ],
+            },
+            {
+                key: 'userManagement',
+                label: '用户管理',
+                resourceKey: 'systemSetting',
+                icon: 'icon-yonghuguanli',
+                children: [
+                    {
+                        key: 'EmployeeList',
+                        label: '员工列表',
+                    },
+                ],
+            },
+        ];
+        const curMenu = menu.filter((i: any) => i?.resourceKey === this.curResourceKey);
+        return curMenu;
+    };
+
+    getOpenTabsByResource = () => {
+        return allTabs.filter((i: any) => i?.resourceKey === 'headquarterSaas');
     };
 
     // Tab是否在Menu菜单中

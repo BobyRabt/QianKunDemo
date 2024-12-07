@@ -1,8 +1,10 @@
+import { IconFont } from '@/components';
 import GlobalStore from '@/store/GlobalStore';
 import UserInfoStore from '@/store/UserInfoStore';
 import { emit, listen, unlisten } from '@/utils/event';
 import type { MenuProps } from 'antd';
 import { Menu, Tabs } from 'antd';
+import SubMenu from 'antd/es/menu/SubMenu';
 import { observer } from 'mobx-react-lite';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 // import { useSearchParams } from 'react-router-dom';
@@ -169,6 +171,38 @@ const Enterprise = () => {
         }
     };
 
+    const getMenuNodes = (menuList: any[]) => {
+        return menuList.map((item) => {
+            if (!item.children) {
+                return (
+                    <Menu.Item
+                        key={item.key}
+                        icon={<IconFont type={item.icon} />}
+                        title={item.label}
+                    >
+                        {item.key === 'saas' ? (
+                            <a
+                                target='_blank'
+                                rel='noreferrer'
+                                href={`${SAAS_URL}/saas/auto-login`}
+                            >
+                                {item.label}
+                            </a>
+                        ) : (
+                            item.label
+                        )}
+                    </Menu.Item>
+                );
+            } else {
+                return (
+                    <SubMenu key={item.key} icon={<IconFont type={item.icon} />} title={item.label}>
+                        {getMenuNodes(item.children)}
+                    </SubMenu>
+                );
+            }
+        });
+    };
+
     return (
         <div className={styles.container}>
             <div className={styles.content}>
@@ -181,8 +215,9 @@ const Enterprise = () => {
                     defaultOpenKeys={['archive', 'analyse', 'target', 'market']}
                     mode='inline'
                     inlineCollapsed={collapsed}
-                    items={menuItems}
-                />
+                >
+                    {getMenuNodes(menuItems)}
+                </Menu>
 
                 <Tabs
                     className={styles.tabs}
@@ -192,18 +227,6 @@ const Enterprise = () => {
                     type='editable-card'
                     onEdit={onEdit}
                     items={tabs}
-                    // tabBarExtraContent={{
-                    //     left: (
-                    //         <div
-                    //             className={styles.collapsedButton}
-                    //             onClick={() => {
-                    //                 setCollapsed(!collapsed);
-                    //             }}
-                    //         >
-                    //             {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-                    //         </div>
-                    //     ),
-                    // }}
                 />
             </div>
         </div>

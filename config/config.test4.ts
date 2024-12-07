@@ -65,7 +65,15 @@ export default defineConfig({
             path: '/singer-pc/*',
             microApp: 'singer-pc',
             icon: 'icon-zhouyi',
-            key: 'singer-pc/home',
+            key: 'singer-pc',
+        },
+        {
+            name: '系统设置',
+            path: '/systemSetting',
+            component: './SubAppHome',
+            wrappers: ['@/layouts/auth'],
+            icon: 'icon-xitongguanli',
+            key: 'systemSetting',
         },
     ],
     proxy: {
