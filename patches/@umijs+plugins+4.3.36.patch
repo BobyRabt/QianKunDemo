@@ -1,0 +1,13 @@
+diff --git a/node_modules/@umijs/plugins/libs/qiankun/master/masterRuntimePlugin.tsx b/node_modules/@umijs/plugins/libs/qiankun/master/masterRuntimePlugin.tsx
+index d8a7044..79c9b35 100644
+--- a/node_modules/@umijs/plugins/libs/qiankun/master/masterRuntimePlugin.tsx
++++ b/node_modules/@umijs/plugins/libs/qiankun/master/masterRuntimePlugin.tsx
+@@ -93,7 +93,7 @@ export async function render(oldRender: typeof noop) {
+     const defaultFetch = masterOptions.fetch || window.fetch;
+     const fetchWithCredentials = (url: string, init?: RequestInit) => {
+       // 如果当前 url 为 credentials 应用的 entry，则为其加上 cors 相关配置
+-      if (credentialsApps.some((app) => app.entry === url)) {
++      if (credentialsApps.some((app) => url.includes(app.entry))) {
+         return defaultFetch(url, {
+           ...init,
+           mode: 'cors',
