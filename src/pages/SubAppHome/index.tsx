@@ -1,12 +1,11 @@
 import { IconFont } from '@/components';
 import GlobalStore from '@/store/GlobalStore';
 import UserInfoStore from '@/store/UserInfoStore';
-import { emit, listen, unlisten } from '@/utils/event';
 import type { MenuProps } from 'antd';
 import { Menu, Tabs } from 'antd';
 import SubMenu from 'antd/es/menu/SubMenu';
 import { observer } from 'mobx-react-lite';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import styles from './index.less';
 
 type TargetKey = React.MouseEvent | React.KeyboardEvent | string;
@@ -17,23 +16,52 @@ const SubAppHome = () => {
     const { userInfo } = UserInfoStore;
 
     // 打开首页时会默认打开一个tab，默认是标签tab（label）
-    const tab = GlobalStore.getDefaultMenuKey();
+    // const tab = GlobalStore.getDefaultMenuKey();
 
     const { activeTabKey, setActiveTabKey, tabs, activeMenuKey, setActiveMenuKey } = GlobalStore;
 
     // 所有的Menu项
     const menuItems = GlobalStore.getMenuByResource();
 
-    const openTab = (key: string, params?: object) => {
-        emit('openTab', { key, params });
+    const openTab = (key: string, title: string, params: any) => {
+        const find = tabs.find((i) => i?.key === key);
+        if (find) {
+            GlobalStore.removeTab(key);
+        }
+        const newTabKey = GlobalStore.addTab(key, params);
+        if (newTabKey) {
+            setActiveTabKey(newTabKey);
+        }
+        if (GlobalStore.isTabWithMenu(key)) {
+            setActiveMenuKey(key);
+        }
     };
 
-    const openFreeTab = (key: string, title: string, params?: object) => {
-        emit('openFreeTab', { key, title, params });
+    const openFreeTab = (event: any) => {
+        const { key, title, params } = event;
+        // setSearchParams({ tab: key });
+        const find = tabs.find((i) => i?.key === key);
+        if (find) {
+            setActiveTabKey(key);
+        } else {
+            const newTabKey = GlobalStore.addFreeTab(key, title, params || {});
+            if (newTabKey) {
+                setActiveTabKey(key);
+            }
+        }
     };
 
-    const closeTab = (key: string) => {
-        emit('closeTab', { key });
+    const closeTab = (event: any) => {
+        const { key } = event;
+        const find = tabs.find((i) => i?.key === key);
+        if (!find) {
+            return;
+        }
+        const newTabKey = GlobalStore.removeTab(key);
+        if (newTabKey) {
+            setActiveTabKey(newTabKey);
+            setActiveMenuKey(newTabKey);
+        }
     };
 
     useEffect(() => {
@@ -65,64 +93,6 @@ const SubAppHome = () => {
             setActiveTabKey(newTabKey);
         }
     };
-
-    const messageOpenTab = (event: any) => {
-        const { key, params } = event;
-        // setSearchParams({ tab: key });
-        const find = tabs.find((i) => i?.key === key);
-        if (find) {
-            GlobalStore.removeTab(key);
-        }
-        const newTabKey = GlobalStore.addTab(key, params);
-        if (newTabKey) {
-            setActiveTabKey(newTabKey);
-        }
-        if (GlobalStore.isTabWithMenu(key)) {
-            setActiveMenuKey(key);
-        }
-    };
-
-    const messageOpenFreeTab = (event: any) => {
-        const { key, title, params } = event;
-        // setSearchParams({ tab: key });
-
-        const find = tabs.find((i) => i?.key === key);
-        if (find) {
-            setActiveTabKey(key);
-        } else {
-            const newTabKey = GlobalStore.addFreeTab(key, title, params || {});
-            if (newTabKey) {
-                setActiveTabKey(key);
-            }
-        }
-    };
-
-    const messageCloseTab = useCallback(
-        (event: any) => {
-            const { key } = event;
-            const find = tabs.find((i) => i?.key === key);
-            if (!find) {
-                return;
-            }
-            const newTabKey = GlobalStore.removeTab(key);
-            if (newTabKey) {
-                setActiveTabKey(newTabKey);
-                setActiveMenuKey(newTabKey);
-            }
-        },
-        [tabs, setActiveTabKey, setActiveMenuKey],
-    );
-
-    useEffect(() => {
-        listen('openTab', messageOpenTab);
-        listen('openFreeTab', messageOpenFreeTab);
-        listen('closeTab', messageCloseTab);
-        return () => {
-            unlisten('openTab', messageOpenTab);
-            unlisten('openFreeTab', messageOpenFreeTab);
-            unlisten('closeTab', messageCloseTab);
-        };
-    }, [messageOpenTab, messageCloseTab]);
 
     const onMenuClick: MenuProps['onClick'] = (e) => {
         // setSearchParams({ tab: e.key });

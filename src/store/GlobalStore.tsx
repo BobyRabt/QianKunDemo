@@ -199,7 +199,7 @@ class GlobalStore {
     // 构建一个固定的Tab项
     buildTab = (key: string, params: any) => {
         const find = allTabs.find((i) => i?.key === key);
-        if (find) {
+        if (find && find.component) {
             const clone = cloneDeep(find);
             clone.children = <find.component {...params} />;
             return clone;
@@ -223,7 +223,11 @@ class GlobalStore {
             const clone = cloneDeep(find);
             clone.key = key;
             clone.label = title;
-            clone.children = <clone.component {...params} />;
+            if (typeof clone.component === 'function') {
+                clone.children = <clone.component {...params} />;
+            } else {
+                console.error(`Component for key ${originKey} is not a valid function`);
+            }
             return clone;
         }
         return undefined;
