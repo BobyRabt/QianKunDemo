@@ -10,7 +10,7 @@ type MenuItem = Required<MenuProps>['items'][number];
 enum defaultMenuKey {
     'home' = '',
     'enterprise' = 'DownstreamEnterprise',
-    'headquarterSaas' = 'promotion',
+    'headquarterSaas' = '/marketCenter/promotion/list',
     'market-center' = '',
     'singer-pc' = '',
     'systemSetting' = 'EmployeeList',
@@ -63,7 +63,6 @@ class GlobalStore {
         if (!UserInfoStore.userInfo) {
             return '';
         }
-        console.log('curResourceKey', this.curResourceKey);
         //根据资源类型区分默认菜单项
         const curMenuKey = defaultMenuKey[this.curResourceKey] || '';
         return curMenuKey;
@@ -96,23 +95,23 @@ class GlobalStore {
                 icon: 'icon-yingxiaotong',
                 children: [
                     {
-                        key: '102',
+                        key: 'promotions',
                         label: '促销活动',
                         children: [
                             {
-                                key: 'promotion',
+                                key: '/marketCenter/promotion/list',
                                 label: '组合搭赠',
                             },
                             {
-                                key: 'salePromotion',
+                                key: '/marketCenter/salePromotion/list',
                                 label: '限时特价',
                             },
                             {
-                                key: 'fullGift',
+                                key: '/marketCenter/fullGift/list',
                                 label: '满赠',
                             },
                             {
-                                key: 'fullReduction',
+                                key: '/marketCenter/fullReduction/list',
                                 label: '满减',
                             },
                         ],
