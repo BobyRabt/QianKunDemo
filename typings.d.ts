@@ -23,8 +23,8 @@ type Tab = {
     closable?: boolean;
     icon?: ReactNode;
     component?: (props?: any) => JSX.Element;
-    resourcekey?: Resourcekey; // 资源名称
-    mircoAppName?: Resourcekey; // 微应用名称
+    resourceKey?: ResourceKey; // 资源名称
+    mircoAppName?: ResourceKey; // 微应用名称
     isMircoApp?: boolean; // 是否是微应用tab
 };
 
@@ -53,7 +53,7 @@ type Tenant = {
 type SingerPlusVersion = 'SubComp' | 'SecWholesaler';
 
 //资源的类型（区分tab）
-type Resourcekey =
+type ResourceKey =
     | 'home'
     | 'enterprise'
     | 'headquarterSaas'

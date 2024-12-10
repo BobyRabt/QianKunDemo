@@ -15,10 +15,9 @@ const SubAppHome = () => {
 
     const { userInfo } = UserInfoStore;
 
-    // 打开首页时会默认打开一个tab，默认是标签tab（label）
-    // const tab = GlobalStore.getDefaultMenuKey();
-
-    const { activeTabKey, setActiveTabKey, tabs, activeMenuKey, setActiveMenuKey } = GlobalStore;
+    const { activeTabKey, setActiveTabKey, tabs, activeMenuKey, setActiveMenuKey, curResourceKey } =
+        GlobalStore;
+    const [openTabs, setOpenTabs] = useState<Tab[]>([]);
 
     // 所有的Menu项
     const menuItems = GlobalStore.getMenuByResource();
@@ -39,7 +38,6 @@ const SubAppHome = () => {
 
     const openFreeTab = (event: any) => {
         const { key, title, params } = event;
-        // setSearchParams({ tab: key });
         const find = tabs.find((i) => i?.key === key);
         if (find) {
             setActiveTabKey(key);
@@ -65,12 +63,9 @@ const SubAppHome = () => {
     };
 
     useEffect(() => {
-        // @ts-ignore
-        window.openTab = openTab;
-        // @ts-ignore
-        window.openFreeTab = openFreeTab;
-        // @ts-ignore
-        window.closeTab = closeTab;
+        (window as any).openTab = openTab;
+        (window as any).openFreeTab = openFreeTab;
+        (window as any).closeTab = closeTab;
     }, []);
 
     useEffect(() => {
@@ -79,49 +74,52 @@ const SubAppHome = () => {
         }
     }, [userInfo]);
 
+    useEffect(() => {
+        const curTabs = GlobalStore.getOpenTabsByResource();
+        if (curTabs && curTabs.length > 0) {
+            const firstTabKey = curTabs[0].key;
+            setActiveTabKey(firstTabKey);
+            setActiveMenuKey(firstTabKey);
+        }
+    }, [curResourceKey]);
+
+    useEffect(() => {
+        const curTabs = GlobalStore.getOpenTabsByResource();
+        setOpenTabs(curTabs);
+    }, [tabs, curResourceKey]);
+
+    const onMenuClick: MenuProps['onClick'] = (e) => {
+        const find = tabs.find((i) => i?.key === e?.key);
+        if (find) {
+            setActiveTabKey(find.key);
+        } else {
+            const newTabKey = GlobalStore.addTab(e.key, {});
+            if (newTabKey) {
+                setActiveTabKey(newTabKey);
+            }
+        }
+        setActiveMenuKey(e?.key);
+    };
+
     const onTabChange = (key: string) => {
-        // setSearchParams({ tab: key });
         setActiveTabKey(key);
         if (GlobalStore.isTabWithMenu(key)) {
             setActiveMenuKey(key);
         }
     };
 
-    const addTab = (key: string, params: any) => {
-        const newTabKey = GlobalStore.addTab(key, params);
-        if (newTabKey) {
-            setActiveTabKey(newTabKey);
-        }
-    };
-
-    const onMenuClick: MenuProps['onClick'] = (e) => {
-        // setSearchParams({ tab: e.key });
-        const find = tabs.find((i) => i?.key === e?.key);
-        if (find) {
-            setActiveTabKey(find.key);
-        } else {
-            addTab(e.key, {});
-        }
-        setActiveMenuKey(e?.key);
-    };
-
-    const remove = (targetKey: TargetKey) => {
-        const targetIndex = tabs.findIndex((i) => i?.key === targetKey);
-        const newPanes = tabs.filter((i) => i?.key !== targetKey);
-        if (newPanes.length && targetKey === activeTabKey) {
-            const { key } =
-                newPanes[targetIndex === newPanes.length ? targetIndex - 1 : targetIndex];
-            setActiveTabKey(key);
-        }
-        // setTabItems(newPanes);
-        GlobalStore.removeTab(targetKey as string);
-    };
-
     const onEdit = (targetKey: TargetKey, action: 'add' | 'remove') => {
         if (action === 'add') {
             // 暂时edit只会有remove，add是通过menu菜单触发的
         } else {
-            remove(targetKey);
+            const targetIndex = tabs.findIndex((i) => i?.key === targetKey);
+            const newPanes = tabs.filter((i) => i?.key !== targetKey);
+            if (newPanes.length && targetKey === activeTabKey) {
+                const { key } =
+                    newPanes[targetIndex === newPanes.length ? targetIndex - 1 : targetIndex];
+                setActiveTabKey(key);
+            }
+            GlobalStore.removeTab(targetKey as string);
         }
     };
 
@@ -162,12 +160,12 @@ const SubAppHome = () => {
             <div className={styles.content}>
                 <Menu
                     onClick={onMenuClick}
-                    style={{ width: collapsed ? 50 : 200 }}
+                    // style={{ width: collapsed ? 50 : 200 }}
+                    // inlineCollapsed={collapsed}
                     className={styles.menus}
                     defaultSelectedKeys={[activeMenuKey]}
                     selectedKeys={[activeMenuKey]}
                     mode='inline'
-                    inlineCollapsed={collapsed}
                 >
                     {getMenuNodes(menuItems)}
                 </Menu>
@@ -179,7 +177,7 @@ const SubAppHome = () => {
                     activeKey={activeTabKey}
                     type='editable-card'
                     onEdit={onEdit}
-                    items={tabs}
+                    items={openTabs}
                 />
             </div>
         </div>

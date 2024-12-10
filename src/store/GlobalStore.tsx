@@ -32,8 +32,8 @@ const getItem = (
 };
 
 class GlobalStore {
-    curResourceKey: Resourcekey = 'enterprise'; //根据资源类型切换对应的menu
-    openTabs: Tab[] = []; //已打开的页签
+    curResourceKey: ResourceKey = 'enterprise'; //根据资源类型切换对应的menu
+    tabs: Tab[] = []; // 当前已打开的Tab列表
     menuItems: MenuProps['items'] = [
         getItem('下游企业', 'DownstreamEnterprise', <IconFont type='icon-qiye1' />),
         getItem('商品管理', 'GoodsManagement', <IconFont type='icon-shangpin' />),
@@ -47,7 +47,7 @@ class GlobalStore {
 
     // 设置当前访问的资源
     @action
-    setCurResourceKey = (key: Resourcekey) => {
+    setCurResourceKey = (key: ResourceKey) => {
         this.curResourceKey = key;
     };
 
@@ -163,7 +163,9 @@ class GlobalStore {
     };
 
     getOpenTabsByResource = () => {
-        return allTabs.filter((i: any) => i?.resourceKey === 'headquarterSaas');
+        //根据资源类型区分打开的tab项
+        const filterTabs = this.tabs.filter((i: any) => i?.resourceKey === this.curResourceKey);
+        return filterTabs;
     };
 
     // Tab是否在Menu菜单中
@@ -259,8 +261,6 @@ class GlobalStore {
         this.activeTabKey = _key;
     };
 
-    // 当前已打开的Tab列表
-    tabs: Tab[] = [];
     @action
     addTab = (_key: string, params: any): string => {
         const newTab = this.buildTab(_key, params);
@@ -297,7 +297,8 @@ class GlobalStore {
     init = () => {
         this.activeTabKey = this.getDefaultMenuKey();
         this.activeMenuKey = this.getDefaultMenuKey();
-        this.tabs = [this.buildTab(this.getDefaultMenuKey(), {})!!];
+        // this.tabs = [this.buildTab(this.getDefaultMenuKey(), {})!!];
+        // this.tabs = this.getOpenTabsByResource();
     };
 }
 
