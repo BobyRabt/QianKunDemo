@@ -254,10 +254,9 @@ export const useQiankunStateForSlave = () => {
     const { refresh } = useModel('@@initialState');
 
     // 处理子应用页面跳转
-    const openSubTab = (data: { url: string; params: any }) => {
-        // const { url: key, params } = data;
-        // const curParams = { pageData: params };
-        // window?.openTab({ key, curParams });
+    const openSubTab = (key: string, title?: string, params?: any) => {
+        const curKey = key.replace(/^\/|\/$/g, '');
+        (window as any)?.openTab(curKey, params);
     };
 
     // 处理长token过期

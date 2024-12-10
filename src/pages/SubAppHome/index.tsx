@@ -23,7 +23,7 @@ const SubAppHome = () => {
     // 所有的Menu项
     const menuItems = GlobalStore.getMenuByResource();
 
-    const openTab = (key: string, title: string, params: any) => {
+    const openTab = (key: string, params?: any) => {
         const find = tabs.find((i) => i?.key === key);
         if (find) {
             GlobalStore.removeTab(key);

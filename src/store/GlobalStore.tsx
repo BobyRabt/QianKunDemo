@@ -1,5 +1,6 @@
 import { IconFont } from '@/components';
 import { allTabs } from '@/constants/tabs';
+import { MicroAppWithMemoHistory } from '@umijs/max';
 import type { MenuProps } from 'antd';
 import { cloneDeep } from 'lodash';
 import { action, makeAutoObservable } from 'mobx';
@@ -10,7 +11,7 @@ type MenuItem = Required<MenuProps>['items'][number];
 enum defaultMenuKey {
     'home' = '',
     'enterprise' = 'DownstreamEnterprise',
-    'headquarterSaas' = '/marketCenter/promotion/list',
+    'headquarterSaas' = 'marketCenter/promotion/list',
     'market-center' = '',
     'singer-pc' = '',
     'systemSetting' = 'EmployeeList',
@@ -99,19 +100,19 @@ class GlobalStore {
                         label: '促销活动',
                         children: [
                             {
-                                key: '/marketCenter/promotion/list',
+                                key: 'marketCenter/promotion/list',
                                 label: '组合搭赠',
                             },
                             {
-                                key: '/marketCenter/salePromotion/list',
+                                key: 'marketCenter/salePromotion/list',
                                 label: '限时特价',
                             },
                             {
-                                key: '/marketCenter/fullGift/list',
+                                key: 'marketCenter/fullGift/list',
                                 label: '满赠',
                             },
                             {
-                                key: '/marketCenter/fullReduction/list',
+                                key: 'marketCenter/fullReduction/list',
                                 label: '满减',
                             },
                         ],
@@ -199,9 +200,20 @@ class GlobalStore {
     // 构建一个固定的Tab项
     buildTab = (key: string, params: any) => {
         const find = allTabs.find((i) => i?.key === key);
-        if (find && find.component) {
+        if (find) {
             const clone = cloneDeep(find);
-            clone.children = <find.component {...params} />;
+            if (find.isMircoApp && find.mircoAppName) {
+                clone.children = (
+                    <MicroAppWithMemoHistory
+                        name={find.mircoAppName}
+                        url={'/micro'}
+                        page={find.key}
+                        pageData={params}
+                    />
+                );
+            } else {
+                clone.children = <find.component {...params} />;
+            }
             return clone;
         }
         return undefined;

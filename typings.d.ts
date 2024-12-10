@@ -23,8 +23,9 @@ type Tab = {
     closable?: boolean;
     icon?: ReactNode;
     component?: (props?: any) => JSX.Element;
-    url?: string;
-    resourcekey?: Resourcekey;
+    resourcekey?: Resourcekey; // 资源名称
+    mircoAppName?: Resourcekey; // 微应用名称
+    isMircoApp?: boolean; // 是否是微应用tab
 };
 
 type UserInfo = {

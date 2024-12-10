@@ -6,7 +6,6 @@ import PromotionExecutionAnalyse from '@/pages/HeadquarterSaas/PromotionExecutio
 import RebateImplementAnalyse from '@/pages/HeadquarterSaas/RebateImplementAnalyse';
 import EmployeeList from '@/pages/SystemSetting/EmployeeList';
 import PrivilegeSetting from '@/pages/SystemSetting/PrivilegeSetting';
-import { MicroAppWithMemoHistory } from '@umijs/max';
 
 export const allTabs: Tab[] = [
     {
@@ -56,139 +55,114 @@ export const allTabs: Tab[] = [
     },
     {
         label: '组合搭赠',
-        key: '/marketCenter/promotion/list',
-        component: () => (
-            <MicroAppWithMemoHistory name='market-center' url='/marketCenter/promotion/list' />
-        ),
+        key: 'marketCenter/promotion/list',
         resourcekey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
     },
     {
         label: '创建组合搭赠',
-        key: '/marketCenter/promotion/add',
-        component: () => (
-            <MicroAppWithMemoHistory name='market-center' url='/marketCenter/promotion/add' />
-        ),
+        key: 'marketCenter/promotion/add',
         resourcekey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
     },
     {
         label: '编辑组合搭赠',
-        key: '/marketCenter/promotion/edit',
-        component: () => (
-            <MicroAppWithMemoHistory name='market-center' url='/marketCenter/promotion/edit' />
-        ),
+        key: 'marketCenter/promotion/edit',
         resourcekey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
     },
     {
         label: '组合搭赠-编辑商品',
-        key: '/marketCenter/promotion/combinedGoods',
-        component: () => (
-            <MicroAppWithMemoHistory
-                name='market-center'
-                url='/marketCenter/promotion/combinedGoods'
-            />
-        ),
+        key: 'marketCenter/promotion/combinedGoods',
         resourcekey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
     },
     {
         label: '限时特价',
-        key: '/marketCenter/salePromotion/list',
-        component: () => (
-            <MicroAppWithMemoHistory name='market-center' url='/marketCenter/salePromotion/list' />
-        ),
+        key: 'marketCenter/salePromotion/list',
         resourcekey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
     },
     {
         label: '创建特价方案',
-        key: '/marketCenter/salePromotion/add',
-        component: () => (
-            <MicroAppWithMemoHistory name='market-center' url='/marketCenter/salePromotion/add' />
-        ),
+        key: 'marketCenter/salePromotion/add',
         resourcekey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
     },
     {
         label: '编辑特价方案',
-        key: '/marketCenter/salePromotion/edit',
-        component: () => (
-            <MicroAppWithMemoHistory name='market-center' url='/marketCenter/salePromotion/edit' />
-        ),
+        key: 'marketCenter/salePromotion/edit',
         resourcekey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
     },
     {
         label: '查看特价方案',
-        key: '/marketCenter/salePromotion/promotionGoods',
-        component: () => (
-            <MicroAppWithMemoHistory
-                name='market-center'
-                url='/marketCenter/salePromotion/promotionGoods'
-            />
-        ),
+        key: 'marketCenter/salePromotion/promotionGoods',
         resourcekey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
     },
     {
         label: '满赠',
-        key: '/marketCenter/fullGift/list',
-        component: () => (
-            <MicroAppWithMemoHistory name='market-center' url='/marketCenter/fullGift/list' />
-        ),
+        key: 'marketCenter/fullGift/list',
         resourcekey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
     },
     {
         label: '创建满赠方案',
-        key: '/marketCenter/fullGift/add',
-        component: () => (
-            <MicroAppWithMemoHistory name='market-center' url='/marketCenter/fullGift/add' />
-        ),
+        key: 'marketCenter/fullGift/add',
         resourcekey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
     },
     {
         label: '编辑满赠方案',
-        key: '/marketCenter/fullGift/edit',
-        component: () => (
-            <MicroAppWithMemoHistory name='market-center' url='/marketCenter/fullGift/edit' />
-        ),
+        key: 'marketCenter/fullGift/edit',
         resourcekey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
     },
     {
         label: '查看满赠方案',
-        key: '/marketCenter/fullGift/giftGoods',
-        component: () => (
-            <MicroAppWithMemoHistory name='market-center' url='/marketCenter/fullGift/giftGoods' />
-        ),
+        key: 'marketCenter/fullGift/giftGoods',
         resourcekey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
     },
     {
         label: '满减',
-        key: '/marketCenter/fullReduction/list',
-        component: () => (
-            <MicroAppWithMemoHistory name='market-center' url='/marketCenter/fullReduction/list' />
-        ),
+        key: 'marketCenter/fullReduction/list',
         resourcekey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
     },
     {
         label: '创建满减方案',
-        key: '/marketCenter/fullReduction/add',
-        component: () => (
-            <MicroAppWithMemoHistory name='market-center' url='/marketCenter/fullReduction/add' />
-        ),
+        key: 'marketCenter/fullReduction/add',
         resourcekey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
     },
     {
         label: '编辑满减方案',
-        key: '/marketCenter/fullReduction/edit',
-        component: () => (
-            <MicroAppWithMemoHistory name='market-center' url='/marketCenter/fullReduction/edit' />
-        ),
+        key: 'marketCenter/fullReduction/edit',
         resourcekey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
     },
     {
         label: '查看满减方案',
-        key: '/marketCenter/fullReduction/reductionGoods',
-        component: () => (
-            <MicroAppWithMemoHistory
-                name='market-center'
-                url='/marketCenter/fullReduction/reductionGoods'
-            />
-        ),
+        key: 'marketCenter/fullReduction/reductionGoods',
         resourcekey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
     },
 ];
