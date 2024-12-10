@@ -49,8 +49,8 @@ export const qiankun = {
         },
         {
             name: 'market-center',
-            // entry: MARKET_URL,
-            entry: 'http://10.10.42.71:8003/market-center/',
+            entry: MARKET_URL,
+            // entry: 'http://10.10.42.71:8001/market-center/',
             credentials: true,
         },
     ],

@@ -25,7 +25,7 @@ p {
 }
 
 #root {
-    height: 100vh;
+    height: calc(100vh - 93px);
 }
 
 span {
