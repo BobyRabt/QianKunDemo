@@ -241,7 +241,7 @@ class GlobalStore {
                         activeKey={this.activeKeyforSaas}
                     />
                 );
-                this.activeKeyforSaas = this.activeKeyforSaas++;
+                this.activeKeyforSaas = ++this.activeKeyforSaas;
             } else {
                 clone.children = <find.component {...params} />;
             }
