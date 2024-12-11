@@ -15,9 +15,15 @@ const SubAppHome = () => {
 
     const { userInfo } = UserInfoStore;
 
-    const { activeTabKey, setActiveTabKey, tabs, activeMenuKey, setActiveMenuKey, curResourceKey } =
-        GlobalStore;
-    const [openTabs, setOpenTabs] = useState<Tab[]>([]);
+    const {
+        activeTabKey,
+        setActiveTabKey,
+        tabs,
+        activeMenuKey,
+        setActiveMenuKey,
+        curResourceKey,
+        curTabs,
+    } = GlobalStore;
 
     // 所有的Menu项
     const menuItems = GlobalStore.getMenuByResource();
@@ -72,21 +78,13 @@ const SubAppHome = () => {
         if (userInfo) {
             GlobalStore.init();
         }
-    }, [userInfo]);
+    }, [userInfo, curResourceKey]);
 
     useEffect(() => {
-        const curTabs = GlobalStore.getOpenTabsByResource();
-        if (curTabs && curTabs.length > 0) {
-            const firstTabKey = curTabs[0].key;
-            setActiveTabKey(firstTabKey);
-            setActiveMenuKey(firstTabKey);
+        if (tabs) {
+            GlobalStore.getCurTabs();
         }
-    }, [curResourceKey]);
-
-    useEffect(() => {
-        const curTabs = GlobalStore.getOpenTabsByResource();
-        setOpenTabs(curTabs);
-    }, [tabs, curResourceKey]);
+    }, [tabs]);
 
     const onMenuClick: MenuProps['onClick'] = (e) => {
         const find = tabs.find((i) => i?.key === e?.key);
@@ -177,7 +175,7 @@ const SubAppHome = () => {
                     activeKey={activeTabKey}
                     type='editable-card'
                     onEdit={onEdit}
-                    items={openTabs}
+                    items={curTabs}
                 />
             </div>
         </div>
