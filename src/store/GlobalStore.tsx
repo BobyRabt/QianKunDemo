@@ -45,6 +45,7 @@ class GlobalStore {
         getItem('下游企业', 'DownstreamEnterprise', <IconFont type='icon-qiye1' />),
         getItem('渠道管理', 'ChannelManagement', <IconFont type='icon-qudao' />),
     ];
+    activeKeyforSaas: number = 1;
 
     // 设置当前访问的资源
     @action
@@ -134,6 +135,18 @@ class GlobalStore {
                                 key: 'marketCenter/fullReduction/list',
                                 label: '满减',
                             },
+                            {
+                                key: 'marketCenter/rebateRule/List',
+                                label: '返利方案',
+                            },
+                            {
+                                key: 'marketCenter/verifyTask/list',
+                                label: '市场核验',
+                            },
+                            {
+                                key: 'marketCenter/commissionPlan/List',
+                                label: '规则模版',
+                            },
                         ],
                     },
                 ],
@@ -213,6 +226,7 @@ class GlobalStore {
     };
 
     // 构建一个固定的Tab项
+    @action
     buildTab = (key: string, params: any) => {
         const find = allTabs.find((i) => i?.key === key);
         if (find) {
@@ -224,8 +238,10 @@ class GlobalStore {
                         url={'/micro'}
                         page={find.key}
                         pageData={params}
+                        activeKey={this.activeKeyforSaas}
                     />
                 );
+                this.activeKeyforSaas = this.activeKeyforSaas++;
             } else {
                 clone.children = <find.component {...params} />;
             }
