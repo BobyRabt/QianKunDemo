@@ -325,21 +325,20 @@ class GlobalStore {
     };
 
     initFirstMircoApp = () => {
-        const find = allTabs.find((i) => i?.key === 'marketCenter/promotion/list');
-        if (find) {
-            const clone = cloneDeep(find);
-            clone.children = (
+        const first = {
+            label: '',
+            key: '',
+            component: () => (
                 <MicroAppWithMemoHistory
                     name={'market-center'}
                     url={'/micro'}
-                    page={find.key}
+                    page={''}
                     pageData={{}}
                     activeKey={this.activeKeyforSaas}
                 />
-            );
-            clone.closable = false;
-            this.tabs = [...this.tabs, clone];
-        }
+            ),
+        };
+        this.tabs = [...this.tabs, first];
     };
 
     constructor() {
@@ -351,7 +350,7 @@ class GlobalStore {
         this.activeTabKey = this.getDefaultMenuKey();
         this.activeMenuKey = this.getDefaultMenuKey();
         this.curTabs = this.getDefaultTabs();
-        if (this.curResourceKey === 'market-center') {
+        if (this.curResourceKey === 'headquarterSaas') {
             this.initFirstMircoApp();
         }
     };
