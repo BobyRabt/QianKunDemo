@@ -1,4 +1,5 @@
 import ChannelManagement from '@/pages/Enterprise/ChannelManagement';
+import CustomizedTag from '@/pages/Enterprise/CustomizedTag';
 import DownstreamEnterprise from '@/pages/Enterprise/DownstreamEnterprise';
 import GoodsManagement from '@/pages/Enterprise/GoodsManagement';
 import AuditPerformanAnalyse from '@/pages/HeadquarterSaas/AuditPerformanAnalyse';
@@ -24,6 +25,12 @@ export const allTabs: Tab[] = [
         label: '渠道管理',
         key: 'ChannelManagement',
         component: ChannelManagement,
+        resourceKey: 'enterprise',
+    },
+    {
+        label: '自定义标签',
+        key: 'CustomizedTag',
+        component: CustomizedTag,
         resourceKey: 'enterprise',
     },
     {

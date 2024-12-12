@@ -1,6 +1,6 @@
 import { IconFont } from '@/components';
 import { allTabs } from '@/constants/tabs';
-import { MicroAppWithMemoHistory } from '@umijs/max';
+import { MicroApp } from '@umijs/max';
 import type { MenuProps } from 'antd';
 import { cloneDeep } from 'lodash';
 import { action, makeAutoObservable } from 'mobx';
@@ -106,6 +106,12 @@ class GlobalStore {
             {
                 key: 'ChannelManagement',
                 label: '渠道管理',
+                resourceKey: 'enterprise',
+                icon: 'icon-qudao',
+            },
+            {
+                key: 'CustomizedTag',
+                label: '自定义标签',
                 resourceKey: 'enterprise',
                 icon: 'icon-qudao',
             },
@@ -233,12 +239,13 @@ class GlobalStore {
             const clone = cloneDeep(find);
             if (find.isMircoApp && find.mircoAppName) {
                 clone.children = (
-                    <MicroAppWithMemoHistory
+                    <MicroApp
                         name={find.mircoAppName}
                         url={'/micro'}
                         page={find.key}
                         pageData={params}
                         activeKey={this.activeKeyforSaas}
+                        autoCaptureError
                     />
                 );
                 this.activeKeyforSaas = ++this.activeKeyforSaas;

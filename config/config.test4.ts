@@ -58,6 +58,9 @@ export default defineConfig({
             name: '营销通',
             path: '/market-center/*',
             microApp: 'market-center',
+            microAppProps: {
+                autoCaptureError: true,
+            },
             icon: 'icon-yingxiaotong',
             key: 'market-center',
             layout: false,
