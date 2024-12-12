@@ -11,7 +11,7 @@ type MenuItem = Required<MenuProps>['items'][number];
 enum defaultMenuKey {
     'home' = '',
     'enterprise' = 'DownstreamEnterprise',
-    'headquarterSaas' = 'marketCenter/salePromotion/list',
+    'headquarterSaas' = 'marketCenter/promotion/list',
     'market-center' = '',
     'singer-pc' = '',
     'systemSetting' = 'EmployeeList',
@@ -325,6 +325,17 @@ class GlobalStore {
         }
     };
 
+    initFirstMircoApp = () => {
+        <MicroAppWithMemoHistory
+            name={'market-center'}
+            url={'/micro'}
+            page={''}
+            pageData={{}}
+            activeKey={0}
+            autoCaptureError
+        />;
+    };
+
     constructor() {
         makeAutoObservable(this, {}, { autoBind: true });
     }
@@ -334,6 +345,7 @@ class GlobalStore {
         this.activeTabKey = this.getDefaultMenuKey();
         this.activeMenuKey = this.getDefaultMenuKey();
         this.curTabs = this.getDefaultTabs();
+        this.initFirstMircoApp();
     };
 }
 
