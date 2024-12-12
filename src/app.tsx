@@ -54,6 +54,15 @@ export const qiankun = {
             credentials: true,
         },
     ],
+    excludeAssetFilter: (assetUrl) => {
+        const wihiteWords = ['css'];
+        if (wihiteWords.includes(assetUrl)) {
+            return true;
+        }
+        return wihiteWords.some((w) => {
+            return assetUrl.includes(w);
+        });
+    },
 };
 
 // 全局初始化数据配置，用于 Layout 用户信息和权限初始化

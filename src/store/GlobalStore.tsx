@@ -324,23 +324,6 @@ class GlobalStore {
         }
     };
 
-    initFirstMircoApp = () => {
-        const first = {
-            label: '',
-            key: '',
-            component: () => (
-                <MicroAppWithMemoHistory
-                    name={'market-center'}
-                    url={'/micro'}
-                    page={''}
-                    pageData={{}}
-                    activeKey={this.activeKeyforSaas}
-                />
-            ),
-        };
-        this.tabs = [...this.tabs, first];
-    };
-
     constructor() {
         makeAutoObservable(this, {}, { autoBind: true });
     }
@@ -350,9 +333,6 @@ class GlobalStore {
         this.activeTabKey = this.getDefaultMenuKey();
         this.activeMenuKey = this.getDefaultMenuKey();
         this.curTabs = this.getDefaultTabs();
-        if (this.curResourceKey === 'headquarterSaas') {
-            this.initFirstMircoApp();
-        }
     };
 }
 
