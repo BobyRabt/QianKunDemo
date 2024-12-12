@@ -178,7 +178,6 @@ const SubAppHome = () => {
                     items={curTabs}
                 />
             </div>
-            <div id='.shadow-host'></div>
         </div>
     );
 };
