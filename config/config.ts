@@ -10,7 +10,9 @@ export default defineConfig({
         locale: false, // 默认开启，如无需菜单国际化可关闭
     },
     qiankun: {
-        master: {},
+        master: {
+            sandbox: false,
+        },
     },
     fastRefresh: true,
     history: { type: 'hash' },
