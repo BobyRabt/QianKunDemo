@@ -4,6 +4,7 @@ import { MicroAppWithMemoHistory } from '@umijs/max';
 import type { MenuProps } from 'antd';
 import { cloneDeep } from 'lodash';
 import { action, makeAutoObservable } from 'mobx';
+import { createPortal } from 'react-dom';
 import UserInfoStore from './UserInfoStore';
 
 type MenuItem = Required<MenuProps>['items'][number];
@@ -326,14 +327,33 @@ class GlobalStore {
     };
 
     initFirstMircoApp = () => {
-        <MicroAppWithMemoHistory
-            name={'market-center'}
-            url={'/micro'}
-            page={''}
-            pageData={{}}
-            activeKey={0}
-            autoCaptureError
-        />;
+        const shadowHost = document.querySelector('.shadow-host');
+        if (shadowHost) {
+            const shadowRoot = shadowHost?.attachShadow({ mode: 'closed' });
+            const shadowDiv = document.createElement('div');
+            // 创建一个 React Portal，将 MicroAppWithMemoHistory 渲染到 shadowDiv 中
+            const microAppElement = (
+                <MicroAppWithMemoHistory
+                    name={'market-center'}
+                    url={'/micro'}
+                    page={''}
+                    pageData={{}}
+                    activeKey={0}
+                    autoCaptureError
+                />
+            );
+
+            // 使用 createPortal 将 React 元素渲染到 shadowDiv 中
+            const portal = createPortal(microAppElement, shadowDiv);
+            // 将 shadowDiv 添加到 shadowRoot 中
+            shadowRoot.appendChild(shadowDiv);
+
+            // 强制 React 渲染 Portal
+            setTimeout(() => {
+                // 明确地将 portal 渲染到 DOM 中
+                shadowRoot.appendChild(portal);
+            }, 0);
+        }
     };
 
     constructor() {
@@ -345,7 +365,9 @@ class GlobalStore {
         this.activeTabKey = this.getDefaultMenuKey();
         this.activeMenuKey = this.getDefaultMenuKey();
         this.curTabs = this.getDefaultTabs();
-        this.initFirstMircoApp();
+        if (this.curResourceKey === 'market-center') {
+            this.initFirstMircoApp();
+        }
     };
 }
 
