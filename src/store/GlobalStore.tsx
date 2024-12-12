@@ -11,7 +11,7 @@ type MenuItem = Required<MenuProps>['items'][number];
 enum defaultMenuKey {
     'home' = '',
     'enterprise' = 'DownstreamEnterprise',
-    'headquarterSaas' = 'marketCenter/promotion/list',
+    'headquarterSaas' = 'marketCenter/salePromotion/list',
     'market-center' = '',
     'singer-pc' = '',
     'systemSetting' = 'EmployeeList',
