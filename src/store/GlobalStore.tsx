@@ -1,6 +1,6 @@
 import { IconFont } from '@/components';
 import { allTabs } from '@/constants/tabs';
-import { MicroApp } from '@umijs/max';
+import { MicroAppWithMemoHistory } from '@umijs/max';
 import type { MenuProps } from 'antd';
 import { cloneDeep } from 'lodash';
 import { action, makeAutoObservable } from 'mobx';
@@ -239,7 +239,7 @@ class GlobalStore {
             const clone = cloneDeep(find);
             if (find.isMircoApp && find.mircoAppName) {
                 clone.children = (
-                    <MicroApp
+                    <MicroAppWithMemoHistory
                         name={find.mircoAppName}
                         url={'/micro'}
                         page={find.key}
