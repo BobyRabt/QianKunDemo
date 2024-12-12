@@ -327,7 +327,7 @@ class GlobalStore {
     };
 
     initFirstMircoApp = () => {
-        const shadowHost = document.querySelector('.shadow-host');
+        const shadowHost = document.querySelector('.qiankun-micro-app-container');
         if (shadowHost) {
             const shadowRoot = shadowHost?.attachShadow({ mode: 'closed' });
             const shadowDiv = document.createElement('div');
@@ -362,12 +362,12 @@ class GlobalStore {
 
     @action
     init = () => {
-        // this.activeTabKey = this.getDefaultMenuKey();
-        // this.activeMenuKey = this.getDefaultMenuKey();
-        // this.curTabs = this.getDefaultTabs();
-        // if (this.curResourceKey === 'market-center') {
-        //     this.initFirstMircoApp();
-        // }
+        this.activeTabKey = this.getDefaultMenuKey();
+        this.activeMenuKey = this.getDefaultMenuKey();
+        this.curTabs = this.getDefaultTabs();
+        if (this.curResourceKey === 'market-center') {
+            this.initFirstMircoApp();
+        }
     };
 }
 
