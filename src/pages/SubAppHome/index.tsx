@@ -106,14 +106,6 @@ const SubAppHome = () => {
         }
     };
 
-    // 微应用多实例——销毁实例时恢复样式
-    const recoverStyle = () => {
-        let headHTML = document.getElementsByTagName('head')[0].innerHTML;
-        headHTML += `<link rel="stylesheet" type="text/css" href="${MARKET_URL}marketCenter-async.css">
-            <link rel="stylesheet" type="text/css" href="${MARKET_URL}layouts__index-async.css"></link>`;
-        document.getElementsByTagName('head')[0].innerHTML = headHTML;
-    };
-
     const onEdit = (targetKey: TargetKey, action: 'add' | 'remove') => {
         if (action === 'add') {
             // 暂时edit只会有remove，add是通过menu菜单触发的
@@ -127,9 +119,6 @@ const SubAppHome = () => {
                 if (GlobalStore.isTabWithMenu(key)) {
                     setActiveMenuKey(key);
                 }
-            }
-            if (curResourceKey === 'headquarterSaas') {
-                recoverStyle();
             }
             GlobalStore.removeTab(targetKey as string);
         }
