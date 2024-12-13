@@ -44,13 +44,13 @@ export const qiankun = {
     apps: [
         {
             name: 'singer-pc',
-            // entry: `${BASE_URL}/singer-pc/`,
-            entry: 'http://10.10.42.71:8002/singer-pc/',
+            entry: `${BASE_URL}/singer-pc/`,
+            // entry: 'http://10.10.42.71:8002/singer-pc/',
         },
         {
             name: 'market-center',
-            // entry: MARKET_URL,
-            entry: 'http://10.10.42.71:9000/market-center/',
+            entry: MARKET_URL,
+            // entry: 'http://10.10.42.71:9000/market-center/',
             credentials: true,
         },
     ],
