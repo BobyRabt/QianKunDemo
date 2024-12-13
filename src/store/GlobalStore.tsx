@@ -316,7 +316,7 @@ class GlobalStore {
     };
     @action
     removeTab = (_key: string): string => {
-        this.tabs = this.tabs.filter((i) => i.key !== _key);
+        this.tabs = this.tabs.filter((i) => i !== undefined).filter((i) => i.key !== _key);
         if (this.tabs?.length === 0) {
             return '';
         } else {
