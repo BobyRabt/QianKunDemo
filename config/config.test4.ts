@@ -72,14 +72,14 @@ export default defineConfig({
             icon: 'icon-zhouyi',
             key: 'singer-pc',
         },
-        {
-            name: '系统设置',
-            path: '/systemSetting',
-            component: './SubAppHome',
-            wrappers: ['@/layouts/auth'],
-            icon: 'icon-xitongguanli',
-            key: 'systemSetting',
-        },
+        // {
+        //     name: '系统设置',
+        //     path: '/systemSetting',
+        //     component: './SubAppHome',
+        //     wrappers: ['@/layouts/auth'],
+        //     icon: 'icon-xitongguanli',
+        //     key: 'systemSetting',
+        // },
     ],
     proxy: {
         '/market-center/': {
@@ -94,7 +94,7 @@ export default defineConfig({
             secure: false,
         },
         '/saas/erpweb/': {
-            target: 'http://10.10.42.71:8000',
+            target: serverUrl,
             changeOrigin: true,
             secure: false,
             pathRewrite: { '^/saas/erpweb/': '' },

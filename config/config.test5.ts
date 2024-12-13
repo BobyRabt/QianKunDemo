@@ -61,7 +61,6 @@ export default defineConfig({
             wrappers: ['@/layouts/auth'],
             icon: 'icon-yunguanjia',
             key: 'market-center',
-            // layout: false,
         },
         // {
         //     name: '营销通',
@@ -78,14 +77,14 @@ export default defineConfig({
             icon: 'icon-zhouyi',
             key: 'singer-pc',
         },
-        {
-            name: '系统设置',
-            path: '/systemSetting',
-            component: './SubAppHome',
-            wrappers: ['@/layouts/auth'],
-            icon: 'icon-xitongguanli',
-            key: 'systemSetting',
-        },
+        // {
+        //     name: '系统设置',
+        //     path: '/systemSetting',
+        //     component: './SubAppHome',
+        //     wrappers: ['@/layouts/auth'],
+        //     icon: 'icon-xitongguanli',
+        //     key: 'systemSetting',
+        // },
     ],
     proxy: {
         '/market-center/': {

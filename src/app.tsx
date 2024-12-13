@@ -45,12 +45,12 @@ export const qiankun = {
         {
             name: 'singer-pc',
             entry: `${BASE_URL}/singer-pc/`,
-            // entry: 'http://localhost:8002/singer-pc/',
+            // entry: 'http://10.10.42.71:8002/singer-pc/',
         },
         {
             name: 'market-center',
             entry: MARKET_URL,
-            // entry: 'http://10.10.42.71:8001/market-center/',
+            // entry: 'http://10.10.42.71:9000/market-center/',
             credentials: true,
         },
     ],
@@ -124,7 +124,7 @@ const queryResourceList = async (defaultMenuData: any[]) => {
     }
 
     //拼接系统设置的菜单
-    defaultMenu.push(defaultMenuData[defaultMenuData.length - 1]);
+    // defaultMenu.push(defaultMenuData[defaultMenuData.length - 1]);
     return defaultMenu;
 };
 

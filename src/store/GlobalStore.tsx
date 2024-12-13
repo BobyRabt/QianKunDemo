@@ -109,12 +109,12 @@ class GlobalStore {
                 resourceKey: 'enterprise',
                 icon: 'icon-qudao',
             },
-            {
-                key: 'CustomizedTag',
-                label: '自定义标签',
-                resourceKey: 'enterprise',
-                icon: 'icon-qudao',
-            },
+            // {
+            //     key: 'CustomizedTag',
+            //     label: '自定义标签',
+            //     resourceKey: 'enterprise',
+            //     icon: 'icon-qudao',
+            // },
             {
                 key: 'markertCenter',
                 label: '营销通',
@@ -141,18 +141,18 @@ class GlobalStore {
                                 key: 'marketCenter/fullReduction/list',
                                 label: '满减',
                             },
-                            {
-                                key: 'marketCenter/rebateRule/List',
-                                label: '返利方案',
-                            },
-                            {
-                                key: 'marketCenter/verifyTask/list',
-                                label: '市场核验',
-                            },
-                            {
-                                key: 'marketCenter/commissionPlan/List',
-                                label: '规则模版',
-                            },
+                            // {
+                            //     key: 'marketCenter/rebateRule/list',
+                            //     label: '返利方案',
+                            // },
+                            // {
+                            //     key: 'marketCenter/verifyTask/list',
+                            //     label: '市场核验',
+                            // },
+                            // {
+                            //     key: 'marketCenter/commissionPlan/list',
+                            //     label: '规则模版',
+                            // },
                         ],
                     },
                 ],
@@ -163,38 +163,38 @@ class GlobalStore {
                 resourceKey: 'headquarterSaas',
                 icon: 'icon-jinxiaocun',
             },
-            {
-                key: 'headquarterReport',
-                label: '总部报表',
-                resourceKey: 'headquarterSaas',
-                icon: 'icon-zongbubaobiao',
-                children: [
-                    {
-                        key: 'PromotionExecutionAnalyse',
-                        label: '促销执行分析',
-                    },
-                    {
-                        key: 'RebateImplementAnalyse',
-                        label: '返利执行分析',
-                    },
-                    {
-                        key: 'AuditPerformanAnalyse',
-                        label: '稽核执行分析',
-                    },
-                ],
-            },
-            {
-                key: 'userManagement',
-                label: '用户管理',
-                resourceKey: 'systemSetting',
-                icon: 'icon-yonghuguanli',
-                children: [
-                    {
-                        key: 'EmployeeList',
-                        label: '员工列表',
-                    },
-                ],
-            },
+            // {
+            //     key: 'headquarterReport',
+            //     label: '总部报表',
+            //     resourceKey: 'headquarterSaas',
+            //     icon: 'icon-zongbubaobiao',
+            //     children: [
+            //         {
+            //             key: 'PromotionExecutionAnalyse',
+            //             label: '促销执行分析',
+            //         },
+            //         {
+            //             key: 'RebateImplementAnalyse',
+            //             label: '返利执行分析',
+            //         },
+            //         {
+            //             key: 'AuditPerformanAnalyse',
+            //             label: '稽核执行分析',
+            //         },
+            //     ],
+            // },
+            // {
+            //     key: 'userManagement',
+            //     label: '用户管理',
+            //     resourceKey: 'systemSetting',
+            //     icon: 'icon-yonghuguanli',
+            //     children: [
+            //         {
+            //             key: 'EmployeeList',
+            //             label: '员工列表',
+            //         },
+            //     ],
+            // },
         ];
         const curMenu = menu.filter((i: any) => i?.resourceKey === this.curResourceKey);
         return curMenu;
