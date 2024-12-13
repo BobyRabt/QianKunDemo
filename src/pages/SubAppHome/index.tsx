@@ -111,7 +111,9 @@ const SubAppHome = () => {
             // 暂时edit只会有remove，add是通过menu菜单触发的
         } else {
             const targetIndex = tabs.findIndex((i) => i?.key === targetKey);
-            const newPanes = tabs.filter((i) => i?.key !== targetKey);
+            const newPanes = tabs
+                .filter((i) => i !== undefined)
+                .filter((i) => i?.key !== targetKey);
             if (newPanes.length && targetKey === activeTabKey) {
                 const { key } =
                     newPanes[targetIndex === newPanes.length ? targetIndex - 1 : targetIndex];
