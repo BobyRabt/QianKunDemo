@@ -116,6 +116,9 @@ const SubAppHome = () => {
                 const { key } =
                     newPanes[targetIndex === newPanes.length ? targetIndex - 1 : targetIndex];
                 setActiveTabKey(key);
+                if (GlobalStore.isTabWithMenu(key)) {
+                    setActiveMenuKey(key);
+                }
             }
             GlobalStore.removeTab(targetKey as string);
         }
