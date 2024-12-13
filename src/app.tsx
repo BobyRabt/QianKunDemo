@@ -44,25 +44,25 @@ export const qiankun = {
     apps: [
         {
             name: 'singer-pc',
-            entry: `${BASE_URL}/singer-pc/`,
-            // entry: 'http://10.10.42.71:8002/singer-pc/',
+            // entry: `${BASE_URL}/singer-pc/`,
+            entry: 'http://10.10.42.71:8002/singer-pc/',
         },
         {
             name: 'market-center',
-            entry: MARKET_URL,
-            // entry: 'http://10.10.42.71:9000/market-center/',
+            // entry: MARKET_URL,
+            entry: 'http://10.10.42.71:9000/market-center/',
             credentials: true,
         },
     ],
-    excludeAssetFilter: (assetUrl) => {
-        const wihiteWords = ['css'];
-        if (wihiteWords.includes(assetUrl)) {
-            return true;
-        }
-        return wihiteWords.some((w) => {
-            return assetUrl.includes(w);
-        });
-    },
+    // excludeAssetFilter: (assetUrl) => {
+    //     const wihiteWords = ['css'];
+    //     if (wihiteWords.includes(assetUrl)) {
+    //         return true;
+    //     }
+    //     return wihiteWords.some((w) => {
+    //         return assetUrl.includes(w);
+    //     });
+    // },
 };
 
 // 全局初始化数据配置，用于 Layout 用户信息和权限初始化
