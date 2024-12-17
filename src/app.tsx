@@ -53,20 +53,20 @@ export async function getInitialState(): Promise<{ name: string; avatar: string 
 // 获取营销通环境
 const queryMarketEnv = async () => {
     const { code, data } = await LoginStore.querySaasMarketEnv();
-    // if (code === 0 && data) {
-    //     // pre及生产环境才拼接环境参数
-    //     if (data === 'stable' || data === 'canary') {
-    //         // 获取营销通的index
-    //         const marketIndex = qiankun.apps.findIndex((item) => item.name === 'market-center');
-    //         if (marketIndex) {
-    //             //修改营销通entry
-    //             qiankun.apps[
-    //                 marketIndex
-    //             ].entry = `${qiankun.apps[marketIndex].entry}index.html?env=${data}`;
-    //         }
-    //     }
-    // }
-    Cookies.setItem('env', data ?? 'stable');
+    if (code === 0 && data) {
+        // pre及生产环境才拼接环境参数
+        if (data === 'stable' || data === 'canary') {
+            // 获取营销通的index
+            const marketIndex = qiankun.apps.findIndex((item) => item.name === 'market-center');
+            if (marketIndex) {
+                //修改营销通entry
+                qiankun.apps[
+                    marketIndex
+                ].entry = `${qiankun.apps[marketIndex].entry}index.html?env=${data}`;
+            }
+        }
+    }
+    // Cookies.setItem('env', data ?? 'stable');
 };
 
 // 获取总部运营中心的资源列表
