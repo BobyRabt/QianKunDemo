@@ -127,31 +127,60 @@ const SubAppHome = () => {
     };
 
     const getMenuNodes = (menuList: any[]) => {
+        // return menuList.map((item) => {
+        //     const data = JSON.parse(item.extData);
+        //     if (!item.children) {
+        //         return (
+        //             <Menu.Item
+        //                 key={data.key}
+        //                 icon={<IconFont type={data.icon} />}
+        //                 title={data.label}
+        //             >
+        //                 {data.key === 'saas' ? (
+        //                     <a
+        //                         target='_blank'
+        //                         rel='noreferrer'
+        //                         href={`${SAAS_URL}/saas/auto-login`}
+        //                     >
+        //                         {data.label}
+        //                     </a>
+        //                 ) : (
+        //                     data.label
+        //                 )}
+        //             </Menu.Item>
+        //         );
+        //     } else {
+        //         return (
+        //             <SubMenu key={data.key} icon={<IconFont type={data.icon} />} title={data.label}>
+        //                 {getMenuNodes(item.children)}
+        //             </SubMenu>
+        //         );
+        //     }
+        // });
         return menuList.map((item) => {
-            const data = JSON.parse(item.extData);
             if (!item.children) {
                 return (
                     <Menu.Item
-                        key={data.key}
-                        icon={<IconFont type={data.icon} />}
-                        title={data.label}
+                        key={item.key}
+                        icon={<IconFont type={item.icon} />}
+                        title={item.label}
                     >
-                        {data.key === 'saas' ? (
+                        {item.key === 'saas' ? (
                             <a
                                 target='_blank'
                                 rel='noreferrer'
                                 href={`${SAAS_URL}/saas/auto-login`}
                             >
-                                {data.label}
+                                {item.label}
                             </a>
                         ) : (
-                            data.label
+                            item.label
                         )}
                     </Menu.Item>
                 );
             } else {
                 return (
-                    <SubMenu key={data.key} icon={<IconFont type={data.icon} />} title={data.label}>
+                    <SubMenu key={item.key} icon={<IconFont type={item.icon} />} title={item.label}>
                         {getMenuNodes(item.children)}
                     </SubMenu>
                 );
