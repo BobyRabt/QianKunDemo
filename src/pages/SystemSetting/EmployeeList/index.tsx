@@ -73,7 +73,7 @@ const EmployeeList = observer(() => {
         },
         {
             title: '角色',
-            dataIndex: '',
+            dataIndex: 'resourceTemplateList',
             ellipsis: true,
             width: 200,
             render: (text: any, record: any, index: number) => {

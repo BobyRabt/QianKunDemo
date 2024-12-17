@@ -19,15 +19,21 @@ export default class RoleAuthorityStore {
 
     fetchListData = flow(function* (this: RoleAuthorityStore, param) {
         try {
-            const { id, tenantType } = UserInfoStore.tenant;
-            const { code, data } = yield authSphereRequest('apiSystemRoleAuthorityList', {
-                tenantId: id,
-                tenantType: tenantType,
-            });
-            if (code === 0 && data) {
-                this.pageData = data;
+            const tenant = UserInfoStore.tenant;
+            if (tenant) {
+                const { id, tenantType } = tenant;
+                const { code, data } = yield authSphereRequest('apiSystemRoleAuthorityList', {
+                    tenantId: id,
+                    tenantType: tenantType,
+                });
+                if (code === 0 && data) {
+                    this.pageData = data;
+                }
+            } else {
+                console.error('Tenant information is not available');
             }
         } catch (error) {
+            console.error('Error fetching list data:', error);
         } finally {
             this.listLoading = false;
         }

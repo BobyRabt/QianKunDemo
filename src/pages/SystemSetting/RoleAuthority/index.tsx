@@ -1,4 +1,4 @@
-import { Button, Table } from 'antd';
+import { Button, Modal, Table } from 'antd';
 import { observer, useLocalObservable } from 'mobx-react-lite';
 import { useEffect } from 'react';
 import styles from './index.less';
@@ -7,6 +7,7 @@ import RoleAuthorityStore from './store/RoleAuthorityStore';
 const RoleAuthority = observer(() => {
     const store = useLocalObservable(() => new RoleAuthorityStore());
     const { listLoading, pageData } = store;
+    const [modal, contextHolder] = Modal.useModal();
 
     useEffect(() => {
         store.fetchListData({});
@@ -25,18 +26,8 @@ const RoleAuthority = observer(() => {
         },
         {
             title: '角色名称',
-            dataIndex: '',
+            dataIndex: 'templateName',
             ellipsis: true,
-            width: 200,
-            render: (text: any, record: any, index: number) => {
-                return text || '-';
-            },
-        },
-        {
-            title: '用户数',
-            dataIndex: '',
-            ellipsis: true,
-            width: 200,
             render: (text: any, record: any, index: number) => {
                 return text || '-';
             },
@@ -45,14 +36,40 @@ const RoleAuthority = observer(() => {
             title: '操作',
             dataIndex: 'action',
             key: 'action',
-            width: 90,
-            render: (text: number, record: any, index: number) => {
+            width: 150,
+            render: (text, record, index) => {
                 return (
                     <>
-                        <span className={styles.distribute} onClick={() => {}}>
+                        <span
+                            className={styles.distribute}
+                            onClick={() => {
+                                (window as any).openTab('RoleDetail', {});
+                            }}
+                        >
                             编辑
                         </span>
-                        <span className={styles.distribute} onClick={() => {}}>
+                        <span
+                            className={styles.distribute}
+                            onClick={() => {
+                                modal.confirm({
+                                    title: '是否确认删除该角色',
+                                    content: '',
+                                    centered: true,
+                                    okText: '确认',
+                                    cancelText: '取消',
+                                    async onOk() {
+                                        // const { code } = await LoginStore.loginOut();
+                                        // if (code === 0) {
+                                        //     emit('tokenTimeout');
+                                        //     message.success('退出登陆成功！');
+                                        // } else {
+                                        //     message.error('退出登陆失败，请重试！');
+                                        // }
+                                    },
+                                    onCancel() {},
+                                });
+                            }}
+                        >
                             删除
                         </span>
                     </>
@@ -85,9 +102,11 @@ const RoleAuthority = observer(() => {
                         scroll={{ x: window.innerWidth - 500, y: window.innerHeight - 350 }}
                         columns={columns}
                         dataSource={pageData}
+                        pagination={false}
                     />
                 </div>
             </div>
+            {contextHolder}
         </div>
     );
 });

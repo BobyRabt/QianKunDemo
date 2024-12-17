@@ -7,7 +7,7 @@ import PromotionExecutionAnalyse from '@/pages/HeadquarterSaas/PromotionExecutio
 import RebateImplementAnalyse from '@/pages/HeadquarterSaas/RebateImplementAnalyse';
 import EmployeeList from '@/pages/SystemSetting/EmployeeList';
 import RoleAuthority from '@/pages/SystemSetting/RoleAuthority';
-import RoleDetail from '@/pages/SystemSetting/RoleAuthority/components/RoleDetail';
+import RoleDetail from '@/pages/SystemSetting/RoleDetail';
 
 export const allTabs: Tab[] = [
     {
