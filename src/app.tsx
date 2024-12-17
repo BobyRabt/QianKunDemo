@@ -88,7 +88,11 @@ const queryMenuList = async (defaultMenuData: any[]) => {
                 //         SingerType[item.resourceName as keyof typeof SingerType],
                 //     );
                 // }
-                if (item.code === '1003') {
+                // if (item.code === '1003') {
+                //     // 有总部云管家资源时获取营销通环境
+                //     queryMarketEnv();
+                // }
+                if (item.key === 'headquarterSaas') {
                     // 有总部云管家资源时获取营销通环境
                     queryMarketEnv();
                 }
