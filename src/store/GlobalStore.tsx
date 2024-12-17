@@ -105,13 +105,125 @@ class GlobalStore {
     };
     @action
     getMenuByResource = () => {
-        const curMenuCode = MenuCode[this.curMenuKey];
-        const curMenu = this.menuItems?.filter((i: any) => i?.code === curMenuCode);
-        if (curMenu && curMenu.length > 0) {
-            const menuItems = curMenu[0]?.children || [];
-            return menuItems;
-        }
-        return [];
+        const menu = [
+            {
+                key: 'DownstreamEnterprise',
+                label: '下游企业',
+                resourceKey: 'enterprise',
+                icon: 'icon-qiye1',
+            },
+            {
+                key: 'GoodsManagement',
+                label: '商品管理',
+                resourceKey: 'enterprise',
+                icon: 'icon-shangpin',
+            },
+            {
+                key: 'ChannelManagement',
+                label: '渠道管理',
+                resourceKey: 'enterprise',
+                icon: 'icon-qudao',
+            },
+            {
+                key: 'CustomizedTag',
+                label: '自定义标签',
+                resourceKey: 'enterprise',
+                icon: 'icon-qudao',
+            },
+            {
+                key: 'markertCenter',
+                label: '营销通',
+                resourceKey: 'headquarterSaas',
+                icon: 'icon-yingxiaotong',
+                children: [
+                    {
+                        key: 'promotions',
+                        label: '促销活动',
+                        children: [
+                            {
+                                key: 'marketCenter/promotion/list',
+                                label: '组合搭赠',
+                            },
+                            {
+                                key: 'marketCenter/salePromotion/list',
+                                label: '限时特价',
+                            },
+                            {
+                                key: 'marketCenter/fullGift/list',
+                                label: '满赠',
+                            },
+                            {
+                                key: 'marketCenter/fullReduction/list',
+                                label: '满减',
+                            },
+                            {
+                                key: 'marketCenter/rebateRule/list',
+                                label: '返利方案',
+                            },
+                            {
+                                key: 'marketCenter/verifyTask/list',
+                                label: '市场核验',
+                            },
+                            {
+                                key: 'marketCenter/commissionPlan/list',
+                                label: '规则模版',
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                key: 'saas',
+                label: '进销存',
+                resourceKey: 'headquarterSaas',
+                icon: 'icon-jinxiaocun',
+            },
+            {
+                key: 'headquarterReport',
+                label: '总部报表',
+                resourceKey: 'headquarterSaas',
+                icon: 'icon-zongbubaobiao',
+                children: [
+                    {
+                        key: 'PromotionExecutionAnalyse',
+                        label: '促销执行分析',
+                    },
+                    {
+                        key: 'RebateImplementAnalyse',
+                        label: '返利执行分析',
+                    },
+                    {
+                        key: 'AuditPerformanAnalyse',
+                        label: '稽核执行分析',
+                    },
+                ],
+            },
+            {
+                key: 'userManagement',
+                label: '用户权限管理',
+                resourceKey: 'systemSetting',
+                icon: 'icon-yonghuguanli',
+                children: [
+                    {
+                        key: '',
+                        label: '角色权限',
+                    },
+                    {
+                        key: 'EmployeeList',
+                        label: '用户管理',
+                    },
+                ],
+            },
+        ];
+        const curMenu = menu.filter((i: any) => i?.resourceKey === this.curMenuKey);
+        return curMenu;
+        // const curMenuCode = MenuCode[this.curMenuKey];
+        // const curMenu = this.menuItems?.filter((i: any) => i?.code === curMenuCode);
+        // if (curMenu && curMenu.length > 0) {
+        //     const menuItems = curMenu[0]?.children || [];
+        //     return menuItems;
+        // }
+        // return [];
     };
 
     // Tab是否在Menu菜单中
