@@ -1,4 +1,3 @@
-import { IconFont } from '@/components';
 import { allTabs } from '@/constants/tabs';
 import { authSphereRequest } from '@/utils/request';
 import { MicroAppWithMemoHistory } from '@umijs/max';
@@ -46,17 +45,7 @@ class GlobalStore {
     curTabs: Tab[] = []; // 当前已打开的Tab列表(根据资源列表区分)
     tabs: Tab[] = []; // 当前已打开的Tab列表
     menuItems: MenuProps['items'] = [];
-    // menuItems: MenuProps['items'] = [
-    //     getItem('下游企业', 'DownstreamEnterprise', <IconFont type='icon-qiye1' />),
-    //     getItem('商品管理', 'GoodsManagement', <IconFont type='icon-shangpin' />),
-    //     getItem('渠道管理', 'ChannelManagement', <IconFont type='icon-qudao' />),
-    // ];
-
-    menuItemsSinger: MenuProps['items'] = [
-        getItem('下游企业', 'DownstreamEnterprise', <IconFont type='icon-qiye1' />),
-        getItem('渠道管理', 'ChannelManagement', <IconFont type='icon-qudao' />),
-    ];
-    activeKeyforSaas: number = 1;
+    activeKeyforSaas: number = 1; // 营销通tab自增参数
 
     setMenuItems = (menuItems: ItemType[]) => {
         this.menuItems = menuItems;
@@ -86,14 +75,6 @@ class GlobalStore {
         this.curTabs = this.tabs.filter((i: any) => i?.menuKey === this.curMenuKey);
     };
 
-    // 根据登录应用类型，返回左右Menu菜单
-    getMenuItems = () => {
-        if (UserInfoStore?.singerPlusVersion === 'SubComp') {
-            return this.menuItemsSinger;
-        }
-        return this.menuItems;
-    };
-
     // 获取默认菜单项
     getDefaultMenuKey = () => {
         if (!UserInfoStore.userInfo) {
@@ -114,34 +95,32 @@ class GlobalStore {
         return [];
     };
 
-    // Tab是否在Menu菜单中
     // 目前有一部分Tab是下钻页面，不在左侧的Menu菜单中
     isTabWithMenu = (tabKey: string): boolean => {
-        const find = this.findMenuByKey(this.getMenuItems(), tabKey);
+        const find = this.findMenuByKey(this.getMenuByResource(), tabKey);
         return !!find;
     };
 
-    // 仅仅用于判断Tab是否在Menu菜单中
-    findMenuByKey = (menus: MenuProps['items'], key: string): any => {
-        let find: any = null;
-        const filters = menus?.filter((i: any) => i?.type !== 'divider');
-        if (!filters?.length) {
-            return undefined;
-        }
-        for (let i = 0; i < filters?.length; i++) {
-            const item: any = filters[i];
-            if (item?.key === key) {
-                find = item;
-                break;
-            }
-            if (item?.children?.length) {
-                const findChild = this.findMenuByKey(item?.children, key);
-                if (!!findChild && findChild.key === key) {
-                    find = item;
-                    break;
+    // 判断Tab是否在Menu菜单中
+    findMenuByKey = (menus: MenuProps['items'], curKey: string) => {
+        let find = null;
+        let fn = function (menus: any[] | undefined) {
+            if (Array.isArray(menus)) {
+                // 判断是否是数组
+                for (let i = 0; i < menus.length; i++) {
+                    const item = menus[i];
+                    const extData = JSON.parse(item.extData);
+                    const { key: menuKey } = extData;
+                    if (menuKey === curKey) {
+                        find = item;
+                        break;
+                    } else if (item.children) {
+                        fn(item.children);
+                    }
                 }
             }
-        }
+        };
+        fn(menus);
         return find;
     };
 
