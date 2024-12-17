@@ -14,6 +14,7 @@ const EmployeeList = observer(() => {
     const filterItems = cloneDeep(FILTER_ARR.auditPerformanAnalyse);
     const { listLoading, queryParams, pageData, addEmployeeModalVisible } = store;
     const { current, pageSize, total } = queryParams;
+    const [modal, contextHolder] = Modal.useModal();
 
     useEffect(() => {
         store.fetchListData({});
@@ -89,6 +90,50 @@ const EmployeeList = observer(() => {
                 return text || '-';
             },
         },
+        {
+            title: '操作',
+            dataIndex: 'action',
+            key: 'action',
+            width: 150,
+            render: (text, record, index) => {
+                return (
+                    <>
+                        <span
+                            className={styles.distribute}
+                            onClick={() => {
+                                (window as any).openTab('RoleDetail', {});
+                            }}
+                        >
+                            编辑
+                        </span>
+                        <span
+                            className={styles.distribute}
+                            onClick={() => {
+                                modal.confirm({
+                                    title: '是否停用该角色',
+                                    content: '',
+                                    centered: true,
+                                    okText: '确认',
+                                    cancelText: '取消',
+                                    async onOk() {
+                                        // const { code } = await LoginStore.loginOut();
+                                        // if (code === 0) {
+                                        //     emit('tokenTimeout');
+                                        //     message.success('退出登陆成功！');
+                                        // } else {
+                                        //     message.error('退出登陆失败，请重试！');
+                                        // }
+                                    },
+                                    onCancel() {},
+                                });
+                            }}
+                        >
+                            停用
+                        </span>
+                    </>
+                );
+            },
+        },
     ];
 
     const onPaginationChange = (current: number, pageSize?: number) => {
@@ -162,6 +207,7 @@ const EmployeeList = observer(() => {
             >
                 <AddEmployee></AddEmployee>
             </Modal>
+            {contextHolder}
         </div>
     );
 });
