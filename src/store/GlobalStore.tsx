@@ -59,7 +59,6 @@ class GlobalStore {
     activeKeyforSaas: number = 1;
 
     setMenuItems = (menuItems: ItemType[]) => {
-        console.log('menuItems111', menuItems);
         this.menuItems = menuItems;
     };
 
