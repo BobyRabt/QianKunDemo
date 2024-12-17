@@ -1,11 +1,13 @@
 import common from './common';
 import enterprise from './enterprise';
-import goods from './goods';
 import enterpriseAuth from './enterpriseAuth';
+import goods from './goods';
+import system from './system';
 
 export default {
     ...common,
     ...enterprise,
     ...goods,
     ...enterpriseAuth,
+    ...system,
 };

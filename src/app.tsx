@@ -17,27 +17,10 @@ import './overrides-antd.less';
 
 import user_avatar from '@/assets/img/user_avatar.png';
 import { legacyLogicalPropertiesTransformer, StyleProvider } from '@ant-design/cssinjs';
-import { cloneDeep } from 'lodash';
 import React from 'react';
 import LoginStore from './pages/Login/store/LoginStore';
 import GlobalStore from './store/GlobalStore';
 import UserInfoStore from './store/UserInfoStore';
-
-// 前后端资源映射
-enum ResourceType {
-    hq_operations_platform_connect = 'enterprise',
-    hq_operations_platform_erp = 'headquarterSaas',
-    hq_operations_platform_mms = 'market-center',
-    hq_operations_platform_report = 'singer-pc',
-    hq_operations_platform_singer = 'singer-pc',
-}
-
-enum SingerType {
-    hq_operations_platform_report = 'SecWholesaler',
-    hq_operations_platform_singer = 'SubComp',
-}
-
-const SingerArr = ['hq_operations_platform_report', 'hq_operations_platform_singer'];
 
 // 导出qiankun对象（只包含子应用配置）
 export const qiankun = {
@@ -87,26 +70,26 @@ const queryMarketEnv = async () => {
 };
 
 // 获取总部运营中心的资源列表
-const queryResourceList = async (defaultMenuData: any[]) => {
-    //默认展示首页、企业互联
-    let defaultMenu = cloneDeep(defaultMenuData).slice(0, 2);
+const queryMenuList = async (defaultMenuData: any[]) => {
+    let defaultMenu: any[] = [];
 
-    //拼接后端返回用户已开通的应用资源
-    const { code, data } = await LoginStore.queryResourceList();
+    //匹配后端返回用户已开通的应用资源
+    const { code, data } = await GlobalStore.querySystemMenuList();
     if (code === 0 && data) {
-        data.forEach((item: { resourceName: string }) => {
-            if (item.resourceName in ResourceType) {
-                let key = ResourceType[item.resourceName as keyof typeof ResourceType];
-                const menuObj = defaultMenuData.find((menu) => menu?.key === key);
-                defaultMenu.push(menuObj);
-                if (SingerArr.includes(item.resourceName)) {
-                    emit(
-                        'updateResource',
-                        SingerType[item.resourceName as keyof typeof SingerType],
-                    );
-                }
-                if (item.resourceName === 'hq_operations_platform_mms') {
-                    // 有营销通资源时获取营销通环境
+        GlobalStore.setMenuItems(data);
+        const topMenuKey = data.map((item: { code: string }) => item.code);
+        defaultMenuData.forEach((item) => {
+            if (topMenuKey.includes(item.code)) {
+                defaultMenu.push(item);
+                //todo 舟易集团版的菜单不由前端区分 由后端返回
+                // if (SingerArr.includes(item.resourceName)) {
+                //     emit(
+                //         'updateResource',
+                //         SingerType[item.resourceName as keyof typeof SingerType],
+                //     );
+                // }
+                if (item.code === '1003') {
+                    // 有总部云管家资源时获取营销通环境
                     queryMarketEnv();
                 }
             }
@@ -114,8 +97,6 @@ const queryResourceList = async (defaultMenuData: any[]) => {
         Storage.save('sourceList', JSON.stringify(data));
     }
 
-    //拼接系统设置的菜单
-    // defaultMenu.push(defaultMenuData[defaultMenuData.length - 1]);
     return defaultMenu;
 };
 
@@ -139,8 +120,7 @@ export const layout: RunTimeLayoutConfig = () => {
                 userInfo: UserInfoStore.userInfo,
             },
             request: async (params, defaultMenuData) => {
-                // 默认路由为首页
-                const defaultMenu = queryResourceList(defaultMenuData);
+                const defaultMenu = queryMenuList(defaultMenuData);
                 return defaultMenu;
             },
         },
@@ -151,7 +131,6 @@ export const layout: RunTimeLayoutConfig = () => {
                 return (
                     <a
                         onClick={async () => {
-                            // @ts-ignore
                             const { code, data } = await LoginStore.saasAutoLogin();
                             if (code === 0 && data) {
                                 const { ticket, tenantType, tenantId } = data;
@@ -173,9 +152,9 @@ export const layout: RunTimeLayoutConfig = () => {
         },
         onPageChange: (location) => {
             if (location?.pathname) {
-                const resourceKey = getSelectedKeyByPath(location?.pathname);
-                if (resourceKey) {
-                    GlobalStore.setCurResourceKey(resourceKey);
+                const menuKey = getSelectedKeyByPath(location?.pathname) as MenuKey;
+                if (menuKey) {
+                    GlobalStore.setCurMenuKey(menuKey);
                 }
             }
             setPathName(location?.pathname || '');

@@ -1,26 +1,22 @@
 import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
-import { Button, Table } from 'antd';
+import { Button, Modal, Table } from 'antd';
 import { SorterResult } from 'antd/es/table/interface';
-import dayjs from 'dayjs';
 import { cloneDeep } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
 import { useEffect } from 'react';
+import AddEmployee from './components/AddEmployee';
 import styles from './index.less';
-import employeeListStore from './store/employeeListStore';
+import EmployeeListStore from './store/EmployeeListStore';
 
 const EmployeeList = observer(() => {
-    const store = useLocalObservable(() => new employeeListStore());
+    const store = useLocalObservable(() => new EmployeeListStore());
     const filterItems = cloneDeep(FILTER_ARR.auditPerformanAnalyse);
-    const { listLoading, queryParams, pageData, pollFlag } = store;
+    const { listLoading, queryParams, pageData, addEmployeeModalVisible } = store;
     const { current, pageSize, total } = queryParams;
 
     useEffect(() => {
-        const params = {
-            beginDate: dayjs().startOf('month').format('YYYY-MM-DD'),
-            endDate: dayjs().format('YYYY-MM-DD'),
-        };
-        // store.setQueryParams(Object.assign({}, queryParams, params));
+        store.fetchListData({});
     }, []);
 
     const btnGroupConfig = {
@@ -50,7 +46,7 @@ const EmployeeList = observer(() => {
         },
         {
             title: '员工',
-            dataIndex: '',
+            dataIndex: 'realName',
             ellipsis: true,
             width: 200,
             render: (text: any, record: any, index: number) => {
@@ -59,7 +55,7 @@ const EmployeeList = observer(() => {
         },
         {
             title: '编号',
-            dataIndex: '',
+            dataIndex: 'jobNumber',
             ellipsis: true,
             width: 200,
             render: (text: any, record: any, index: number) => {
@@ -68,6 +64,15 @@ const EmployeeList = observer(() => {
         },
         {
             title: '账号',
+            dataIndex: 'phone',
+            ellipsis: true,
+            width: 200,
+            render: (text: any, record: any, index: number) => {
+                return text || '-';
+            },
+        },
+        {
+            title: '角色',
             dataIndex: '',
             ellipsis: true,
             width: 200,
@@ -77,7 +82,7 @@ const EmployeeList = observer(() => {
         },
         {
             title: '状态',
-            dataIndex: '',
+            dataIndex: 'status',
             ellipsis: true,
             width: 200,
             render: (text: any, record: any, index: number) => {
@@ -92,6 +97,8 @@ const EmployeeList = observer(() => {
         }
     };
 
+    const handleAddEmployee = () => {};
+
     return (
         <div className={styles.container}>
             <ListFilter
@@ -103,9 +110,9 @@ const EmployeeList = observer(() => {
                 <div className={styles.optBtnWrapper}>
                     <Button
                         type='primary'
-                        className={styles.create_btn}
+                        className={styles.createBtn}
                         onClick={() => {
-                            // store.updatePromotionList();
+                            store.setParams({ addEmployeeModalVisible: true });
                         }}
                     >
                         新增
@@ -141,6 +148,20 @@ const EmployeeList = observer(() => {
                     />
                 </div>
             </div>
+            <Modal
+                className='base-modal'
+                centered
+                destroyOnClose
+                style={{ height: 600 }}
+                title='新建员工'
+                open={addEmployeeModalVisible}
+                onOk={handleAddEmployee}
+                onCancel={() => {
+                    store.setParams({ addEmployeeModalVisible: false });
+                }}
+            >
+                <AddEmployee></AddEmployee>
+            </Modal>
         </div>
     );
 });

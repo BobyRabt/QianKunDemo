@@ -23,8 +23,8 @@ type Tab = {
     closable?: boolean;
     icon?: ReactNode;
     component?: (props?: any) => JSX.Element;
-    resourceKey?: ResourceKey; // 资源名称
-    mircoAppName?: ResourceKey; // 微应用名称
+    menuKey?: MenuKey; // 资源名称
+    mircoAppName?: MircoAppKey; // 微应用名称
     isMircoApp?: boolean; // 是否是微应用tab
 };
 
@@ -52,14 +52,11 @@ type Tenant = {
 //舟易集团版子公司模式和二批商模式
 type SingerPlusVersion = 'SubComp' | 'SecWholesaler';
 
-//资源的类型（区分tab）
-type ResourceKey =
-    | 'home'
-    | 'enterprise'
-    | 'headquarterSaas'
-    | 'market-center'
-    | 'singer-pc'
-    | 'systemSetting';
+//菜单的类型（区分tab）
+type MenuKey = 'home' | 'enterprise' | 'headquarterSaas' | 'singer-pc' | 'systemSetting';
+
+//微应用的类型
+type MircoAppKey = 'singer-pc' | 'market-center';
 
 declare const BASE_URL: string;
 declare const AUTH_SPHERE: string;

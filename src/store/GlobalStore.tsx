@@ -1,9 +1,11 @@
 import { IconFont } from '@/components';
 import { allTabs } from '@/constants/tabs';
+import { authSphereRequest } from '@/utils/request';
 import { MicroAppWithMemoHistory } from '@umijs/max';
 import type { MenuProps } from 'antd';
+import { ItemType } from 'antd/es/menu/interface';
 import { cloneDeep } from 'lodash';
-import { action, makeAutoObservable } from 'mobx';
+import { action, flow, makeAutoObservable } from 'mobx';
 import UserInfoStore from './UserInfoStore';
 
 type MenuItem = Required<MenuProps>['items'][number];
@@ -14,7 +16,15 @@ enum defaultMenuKey {
     'headquarterSaas' = 'marketCenter/promotion/list',
     'market-center' = '',
     'singer-pc' = '',
-    'systemSetting' = 'EmployeeList',
+    'systemSetting' = 'RoleAuthority',
+}
+
+enum MenuCode {
+    'home' = '1001',
+    'enterprise' = '1002',
+    'headquarterSaas' = '1003',
+    'singer-pc' = '1004',
+    'systemSetting' = '1005',
 }
 
 const getItem = (
@@ -32,14 +42,15 @@ const getItem = (
 };
 
 class GlobalStore {
-    curResourceKey: ResourceKey = 'enterprise'; //根据资源类型切换对应的menu
+    curMenuKey: MenuKey = 'enterprise'; //根据资源类型切换对应的menu
     curTabs: Tab[] = []; // 当前已打开的Tab列表(根据资源列表区分)
     tabs: Tab[] = []; // 当前已打开的Tab列表
-    menuItems: MenuProps['items'] = [
-        getItem('下游企业', 'DownstreamEnterprise', <IconFont type='icon-qiye1' />),
-        getItem('商品管理', 'GoodsManagement', <IconFont type='icon-shangpin' />),
-        getItem('渠道管理', 'ChannelManagement', <IconFont type='icon-qudao' />),
-    ];
+    menuItems: MenuProps['items'] = [];
+    // menuItems: MenuProps['items'] = [
+    //     getItem('下游企业', 'DownstreamEnterprise', <IconFont type='icon-qiye1' />),
+    //     getItem('商品管理', 'GoodsManagement', <IconFont type='icon-shangpin' />),
+    //     getItem('渠道管理', 'ChannelManagement', <IconFont type='icon-qudao' />),
+    // ];
 
     menuItemsSinger: MenuProps['items'] = [
         getItem('下游企业', 'DownstreamEnterprise', <IconFont type='icon-qiye1' />),
@@ -47,15 +58,20 @@ class GlobalStore {
     ];
     activeKeyforSaas: number = 1;
 
+    setMenuItems = (menuItems: ItemType[]) => {
+        console.log('menuItems111', menuItems);
+        this.menuItems = menuItems;
+    };
+
     // 设置当前访问的资源
     @action
-    setCurResourceKey = (key: ResourceKey) => {
-        this.curResourceKey = key;
+    setCurMenuKey = (key: MenuKey) => {
+        this.curMenuKey = key;
     };
 
     // 根据资源类型区分首次打开tab项
     getDefaultTabs = () => {
-        let filterTabs = this.tabs.filter((i: any) => i?.resourceKey === this.curResourceKey);
+        let filterTabs = this.tabs.filter((i: any) => i?.menuKey === this.curMenuKey);
         if (filterTabs && filterTabs.length === 0) {
             filterTabs = [this.buildTab(this.getDefaultMenuKey(), {})!!];
             this.tabs = [...this.tabs, ...filterTabs];
@@ -68,7 +84,7 @@ class GlobalStore {
 
     // tabs更新时过滤当前资源对应的tab
     getCurTabs = () => {
-        this.curTabs = this.tabs.filter((i: any) => i?.resourceKey === this.curResourceKey);
+        this.curTabs = this.tabs.filter((i: any) => i?.menuKey === this.curMenuKey);
     };
 
     // 根据登录应用类型，返回左右Menu菜单
@@ -85,119 +101,18 @@ class GlobalStore {
             return '';
         }
         //根据资源类型区分默认菜单项
-        const curMenuKey = defaultMenuKey[this.curResourceKey] || '';
+        const curMenuKey = defaultMenuKey[this.curMenuKey] || '';
         return curMenuKey;
     };
     @action
     getMenuByResource = () => {
-        const menu = [
-            {
-                key: 'DownstreamEnterprise',
-                label: '下游企业',
-                resourceKey: 'enterprise',
-                icon: 'icon-qiye1',
-            },
-            {
-                key: 'GoodsManagement',
-                label: '商品管理',
-                resourceKey: 'enterprise',
-                icon: 'icon-shangpin',
-            },
-            {
-                key: 'ChannelManagement',
-                label: '渠道管理',
-                resourceKey: 'enterprise',
-                icon: 'icon-qudao',
-            },
-            // {
-            //     key: 'CustomizedTag',
-            //     label: '自定义标签',
-            //     resourceKey: 'enterprise',
-            //     icon: 'icon-qudao',
-            // },
-            {
-                key: 'markertCenter',
-                label: '营销通',
-                resourceKey: 'headquarterSaas',
-                icon: 'icon-yingxiaotong',
-                children: [
-                    {
-                        key: 'promotions',
-                        label: '促销活动',
-                        children: [
-                            {
-                                key: 'marketCenter/promotion/list',
-                                label: '组合搭赠',
-                            },
-                            {
-                                key: 'marketCenter/salePromotion/list',
-                                label: '限时特价',
-                            },
-                            {
-                                key: 'marketCenter/fullGift/list',
-                                label: '满赠',
-                            },
-                            {
-                                key: 'marketCenter/fullReduction/list',
-                                label: '满减',
-                            },
-                            // {
-                            //     key: 'marketCenter/rebateRule/list',
-                            //     label: '返利方案',
-                            // },
-                            // {
-                            //     key: 'marketCenter/verifyTask/list',
-                            //     label: '市场核验',
-                            // },
-                            // {
-                            //     key: 'marketCenter/commissionPlan/list',
-                            //     label: '规则模版',
-                            // },
-                        ],
-                    },
-                ],
-            },
-            {
-                key: 'saas',
-                label: '进销存',
-                resourceKey: 'headquarterSaas',
-                icon: 'icon-jinxiaocun',
-            },
-            // {
-            //     key: 'headquarterReport',
-            //     label: '总部报表',
-            //     resourceKey: 'headquarterSaas',
-            //     icon: 'icon-zongbubaobiao',
-            //     children: [
-            //         {
-            //             key: 'PromotionExecutionAnalyse',
-            //             label: '促销执行分析',
-            //         },
-            //         {
-            //             key: 'RebateImplementAnalyse',
-            //             label: '返利执行分析',
-            //         },
-            //         {
-            //             key: 'AuditPerformanAnalyse',
-            //             label: '稽核执行分析',
-            //         },
-            //     ],
-            // },
-            // {
-            //     key: 'userManagement',
-            //     label: '用户管理',
-            //     resourceKey: 'systemSetting',
-            //     icon: 'icon-yonghuguanli',
-            //     children: [
-            //         {
-            //             key: 'EmployeeList',
-            //             label: '员工列表',
-            //         },
-            //     ],
-            // },
-        ];
-        const curMenu = menu.filter((i: any) => i?.resourceKey === this.curResourceKey);
-        return curMenu;
+        const curMenuCode = MenuCode[this.curMenuKey];
+        const curMenu = this.menuItems?.filter((i: any) => i?.code === curMenuCode);
+        if (curMenu && curMenu.length > 0) {
+            const menuItems = curMenu[0]?.children || [];
+            return menuItems;
+        }
+        return [];
     };
 
     // Tab是否在Menu菜单中
@@ -323,6 +238,16 @@ class GlobalStore {
             return this.tabs[this.tabs.length - 1].key;
         }
     };
+
+    // 请求菜单列表
+    @action
+    querySystemMenuList = flow(function* (this: GlobalStore) {
+        try {
+            return yield authSphereRequest('apiSystemMenuList', {
+                clientType: 'SINGER_PLUS_WEB',
+            });
+        } catch (error) {}
+    });
 
     constructor() {
         makeAutoObservable(this, {}, { autoBind: true });

@@ -30,6 +30,7 @@ export default defineConfig({
             wrappers: ['@/layouts/auth'],
             icon: 'icon-shouye',
             key: 'home',
+            code: '1001',
         },
         {
             name: '企业互联',
@@ -38,6 +39,7 @@ export default defineConfig({
             wrappers: ['@/layouts/auth'],
             icon: 'icon-qiye',
             key: 'enterprise',
+            code: '1002',
         },
         {
             name: '企业互联授权',
@@ -53,6 +55,7 @@ export default defineConfig({
             wrappers: ['@/layouts/auth'],
             icon: 'icon-yunguanjia',
             key: 'headquarterSaas',
+            code: '1003',
         },
         {
             name: '营销通',
@@ -71,15 +74,17 @@ export default defineConfig({
             microApp: 'singer-pc',
             icon: 'icon-zhouyi',
             key: 'singer-pc',
+            code: '1004',
         },
-        // {
-        //     name: '系统设置',
-        //     path: '/systemSetting',
-        //     component: './SubAppHome',
-        //     wrappers: ['@/layouts/auth'],
-        //     icon: 'icon-xitongguanli',
-        //     key: 'systemSetting',
-        // },
+        {
+            name: '系统设置',
+            path: '/systemSetting',
+            component: './SubAppHome',
+            wrappers: ['@/layouts/auth'],
+            icon: 'icon-xitongguanli',
+            key: 'systemSetting',
+            code: '1005',
+        },
     ],
     proxy: {
         '/market-center/': {
