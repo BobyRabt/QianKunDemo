@@ -1,4 +1,3 @@
-import UserInfoStore from '@/store/UserInfoStore';
 import { authSphereRequest } from '@/utils/request';
 import { action, flow, makeAutoObservable } from 'mobx';
 
@@ -17,25 +16,24 @@ export default class RoleAuthorityStore {
         }
     };
 
-    fetchListData = flow(function* (this: RoleAuthorityStore, param) {
+    fetchListData = flow(function* (this: RoleAuthorityStore) {
         try {
-            const tenant = UserInfoStore.tenant;
-            if (tenant) {
-                const { id, tenantType } = tenant;
-                const { code, data } = yield authSphereRequest('apiSystemRoleAuthorityList', {
-                    tenantId: id,
-                    tenantType: tenantType,
-                });
-                if (code === 0 && data) {
-                    this.pageData = data;
-                }
-            } else {
-                console.error('Tenant information is not available');
+            const { code, data } = yield authSphereRequest('apiSystemRoleAuthorityList');
+            if (code === 0 && data) {
+                this.pageData = data;
             }
         } catch (error) {
             console.error('Error fetching list data:', error);
         } finally {
             this.listLoading = false;
+        }
+    });
+
+    deleteRoleById = flow(function* (this: RoleAuthorityStore, param) {
+        try {
+            return yield authSphereRequest('apiDeleteRoleById', param);
+        } catch (error) {
+            console.error(error);
         }
     });
 }

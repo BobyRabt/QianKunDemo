@@ -1,9 +1,4 @@
 export default {
-    // 用户列表
-    apiSystemUserList: {
-        url: '/api/user/page',
-        method: 'post',
-    },
     // 菜单列表
     apiSystemMenuList: {
         url: '/api/resource/current-user-resource',
@@ -19,9 +14,29 @@ export default {
         url: '/api/resource/tenant-resource',
         method: 'post',
     },
+    // 查询角色详情
+    apiQueryTemplateDetail: {
+        url: '/api/resource/tenant-resource-template/detail',
+        method: 'post',
+    },
     // 保存当前角色的资源模版
     apiSaveRoleTemplate: {
         url: '/api/resource/tenant-resource-template/save',
+        method: 'post',
+    },
+    // 删除当前角色
+    apiDeleteRoleById: {
+        url: '/api/resource/tenant-resource-template/delete',
+        method: 'post',
+    },
+    // 用户列表
+    apiSystemUserList: {
+        url: '/api/user/page',
+        method: 'post',
+    },
+    // 保存用户
+    apiSaveUserData: {
+        url: '/api/user/add',
         method: 'post',
     },
 };

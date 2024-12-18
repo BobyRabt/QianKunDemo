@@ -1,3 +1,85 @@
 .container {
-    padding: 16px;
+    .content {
+        padding: 16px;
+
+        :global(.ant-form-item .ant-form-item-label > label) {
+            font-size: 12px;
+        }
+
+        :global(.ant-form-item .ant-form-item-explain) {
+            font-size: 12px;
+        }
+
+        :global(.ant-input) {
+            font-size: 12px;
+        }
+
+        .tabContainer {
+            :global(.ant-tabs-nav) {
+                width: 135px !important;
+                background-color: transparent !important;
+            }
+
+            :global(.ant-tabs-nav .ant-tabs-nav-list .ant-tabs-tab) {
+                border: 1px solid #f1f1f6 !important;
+                margin: 0;
+                height: 40px;
+            }
+
+            :global(.ant-tabs-nav .ant-tabs-nav-list .ant-tabs-tab .ant-tabs-tab-btn) {
+                font-family: PingFangSC, PingFang SC;
+                font-size: 13px;
+            }
+
+            :global(.ant-tabs-nav .ant-tabs-nav-list .ant-tabs-tab-active) {
+                background: #ebf6fe;
+            }
+
+            :global(.ant-tabs-left > .ant-tabs-content-holder) {
+                border-left: none;
+            }
+
+            :global(.ant-tree) {
+                font-size: 13px;
+            }
+        }
+
+        .title {
+            font-family: PingFangSC, PingFang SC;
+            font-weight: 500;
+            font-size: 14px;
+            color: #1b1d2a;
+            margin-bottom: 5px;
+        }
+
+        .subMenuItem {
+            margin-bottom: 15px;
+        }
+
+        .checkGroup {
+            display: grid;
+        }
+    }
+
+    .footer {
+        position: fixed;
+        width: calc(100vw - 200px);
+        height: 56px;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        border-top: 1px solid #d8dae2;
+
+        :global {
+            button {
+                height: 36px;
+                width: 98px;
+                background: #1876ff;
+                border-radius: 2px;
+                font-size: 12px;
+            }
+        }
+    }
 }

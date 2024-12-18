@@ -1,7 +1,20 @@
 import { Form, Input, Select } from 'antd';
+import { observer } from 'mobx-react-lite';
+import { useImperativeHandle } from 'react';
 
-const AddEmployee = () => {
+const AddEmployee = (props: { roleList: any }, ref: any) => {
+    const { roleList } = props;
     const [form] = Form.useForm();
+
+    useImperativeHandle(
+        ref,
+        () => {
+            return {
+                form,
+            };
+        },
+        [],
+    );
 
     return (
         <Form
@@ -9,11 +22,12 @@ const AddEmployee = () => {
             clearOnDestroy={true}
             layout='horizontal'
             labelCol={{ span: 6 }}
-            wrapperCol={{ span: 18 }}
+            wrapperCol={{ span: 20 }}
+            style={{ width: '90%' }}
         >
             <Form.Item
                 label='员工名称'
-                name=''
+                name='realName'
                 rules={[{ required: true, message: '请填写员工名称' }]}
             >
                 <Input
@@ -22,7 +36,7 @@ const AddEmployee = () => {
                     placeholder='请输入'
                 ></Input>
             </Form.Item>
-            <Form.Item label='编号' name=''>
+            <Form.Item label='编号' name='jobNumber'>
                 <Input
                     autoComplete='off'
                     style={{ width: 270, height: 26 }}
@@ -31,7 +45,7 @@ const AddEmployee = () => {
             </Form.Item>
             <Form.Item
                 label='手机号（登陆号）'
-                name=''
+                name='phone'
                 rules={[{ required: true, message: '请填写手机号' }]}
             >
                 <Input
@@ -40,23 +54,24 @@ const AddEmployee = () => {
                     placeholder='请输入'
                 ></Input>
             </Form.Item>
-            <Form.Item label='角色' name='' rules={[{ required: true, message: '请选择角色' }]}>
+            <Form.Item
+                label='角色'
+                name='resourceTemplateIdList'
+                rules={[{ required: true, message: '请选择角色' }]}
+            >
                 <Select
                     allowClear
-                    showSearch
+                    style={{ width: 270, height: 28 }}
                     mode='multiple'
-                    optionFilterProp='label'
-                    optionLabelProp='label'
+                    // optionFilterProp='label'
+                    // optionLabelProp='label'
                     notFoundContent={null}
-                    options={[]}
-                    autoClearSearchValue={false}
-                    filterOption={(input, option) =>
-                        (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
-                    }
+                    options={roleList}
+                    fieldNames={{ label: 'templateName', value: 'id' }}
                 />
             </Form.Item>
         </Form>
     );
 };
 
-export default AddEmployee;
+export default observer(AddEmployee, { forwardRef: true });

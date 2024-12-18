@@ -1,4 +1,4 @@
-import { Button, Modal, Table } from 'antd';
+import { Button, message, Modal, Table } from 'antd';
 import { observer, useLocalObservable } from 'mobx-react-lite';
 import { useEffect } from 'react';
 import styles from './index.less';
@@ -10,7 +10,7 @@ const RoleAuthority = observer(() => {
     const [modal, contextHolder] = Modal.useModal();
 
     useEffect(() => {
-        store.fetchListData({});
+        store.fetchListData();
     }, []);
 
     const columns = [
@@ -43,7 +43,9 @@ const RoleAuthority = observer(() => {
                         <span
                             className={styles.distribute}
                             onClick={() => {
-                                (window as any).openTab('RoleDetail', {});
+                                (window as any).openTab('RoleDetail', {
+                                    id: record.id,
+                                });
                             }}
                         >
                             编辑
@@ -58,13 +60,15 @@ const RoleAuthority = observer(() => {
                                     okText: '确认',
                                     cancelText: '取消',
                                     async onOk() {
-                                        // const { code } = await LoginStore.loginOut();
-                                        // if (code === 0) {
-                                        //     emit('tokenTimeout');
-                                        //     message.success('退出登陆成功！');
-                                        // } else {
-                                        //     message.error('退出登陆失败，请重试！');
-                                        // }
+                                        const { code } = await store.deleteRoleById({
+                                            id: record.id,
+                                        });
+                                        if (code === 0) {
+                                            store.fetchListData();
+                                            message.success('删除成功！');
+                                        } else {
+                                            message.error('删除失败！');
+                                        }
                                     },
                                     onCancel() {},
                                 });

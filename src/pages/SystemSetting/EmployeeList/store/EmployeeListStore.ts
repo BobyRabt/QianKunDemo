@@ -13,6 +13,7 @@ export default class EmployeeListStore {
         orderType: '',
     };
     addEmployeeModalVisible: boolean = false; //创建用户弹窗
+    roleList: any[] = []; //角色列表
 
     constructor() {
         makeAutoObservable(this, {}, { autoBind: true });
@@ -67,6 +68,25 @@ export default class EmployeeListStore {
         } catch (error) {
         } finally {
             this.listLoading = false;
+        }
+    });
+
+    fetchRoleListData = flow(function* (this: EmployeeListStore) {
+        try {
+            const { code, data } = yield authSphereRequest('apiSystemRoleAuthorityList', {});
+            if (code === 0 && data) {
+                this.roleList = data;
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    });
+
+    saveUserData = flow(function* (this: EmployeeListStore, params) {
+        try {
+            return yield authSphereRequest('apiSaveUserData', params);
+        } catch (error) {
+            console.error(error);
         }
     });
 }

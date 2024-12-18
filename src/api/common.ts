@@ -49,4 +49,10 @@ export default {
         url: '/saas/pro/common/get-system-time',
         method: 'get',
     },
+    //子公司列表
+    apiSubCompanyList: {
+        url: '/api/dict/sub-company-list',
+        method: 'post',
+        mock: false,
+    },
 };

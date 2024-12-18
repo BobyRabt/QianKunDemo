@@ -1,10 +1,10 @@
 import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
-import { Button, Modal, Table } from 'antd';
+import { Button, message, Modal, Table } from 'antd';
 import { SorterResult } from 'antd/es/table/interface';
 import { cloneDeep } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import AddEmployee from './components/AddEmployee';
 import styles from './index.less';
 import EmployeeListStore from './store/EmployeeListStore';
@@ -12,12 +12,14 @@ import EmployeeListStore from './store/EmployeeListStore';
 const EmployeeList = observer(() => {
     const store = useLocalObservable(() => new EmployeeListStore());
     const filterItems = cloneDeep(FILTER_ARR.auditPerformanAnalyse);
-    const { listLoading, queryParams, pageData, addEmployeeModalVisible } = store;
+    const { listLoading, queryParams, pageData, addEmployeeModalVisible, roleList } = store;
     const { current, pageSize, total } = queryParams;
     const [modal, contextHolder] = Modal.useModal();
+    const formRef = useRef(null); // 表格ref
 
     useEffect(() => {
         store.fetchListData({});
+        store.fetchRoleListData();
     }, []);
 
     const btnGroupConfig = {
@@ -58,7 +60,7 @@ const EmployeeList = observer(() => {
             title: '编号',
             dataIndex: 'jobNumber',
             ellipsis: true,
-            width: 200,
+            width: 100,
             render: (text: any, record: any, index: number) => {
                 return text || '-';
             },
@@ -67,7 +69,7 @@ const EmployeeList = observer(() => {
             title: '账号',
             dataIndex: 'phone',
             ellipsis: true,
-            width: 200,
+            width: 100,
             render: (text: any, record: any, index: number) => {
                 return text || '-';
             },
@@ -101,7 +103,7 @@ const EmployeeList = observer(() => {
                         <span
                             className={styles.distribute}
                             onClick={() => {
-                                (window as any).openTab('RoleDetail', {});
+                                store.setParams({ addEmployeeModalVisible: true });
                             }}
                         >
                             编辑
@@ -142,7 +144,23 @@ const EmployeeList = observer(() => {
         }
     };
 
-    const handleAddEmployee = () => {};
+    const handleAddEmployee = () => {
+        formRef?.current?.form?.validateFields().then(async (res) => {
+            const params = {
+                realName: res.realName,
+                jobNumber: res.jobNumber,
+                phone: res.phone,
+                portType: '',
+                resourceTemplateIdList: res.resourceTemplateIdList,
+            };
+            const { code, data } = await store.saveUserData(params);
+            if (code === 0 && data) {
+                message.success('保存成功');
+                store.setParams({ addEmployeeModalVisible: false });
+                store.fetchListData({});
+            }
+        });
+    };
 
     return (
         <div className={styles.container}>
@@ -205,7 +223,7 @@ const EmployeeList = observer(() => {
                     store.setParams({ addEmployeeModalVisible: false });
                 }}
             >
-                <AddEmployee></AddEmployee>
+                <AddEmployee ref={formRef} roleList={roleList}></AddEmployee>
             </Modal>
             {contextHolder}
         </div>

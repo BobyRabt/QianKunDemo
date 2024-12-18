@@ -29,7 +29,7 @@ const SubAppHome = () => {
     const menuItems = GlobalStore.getMenuByResource();
 
     const openTab = (key: string, params?: any) => {
-        const find = tabs.find((i) => i?.key === key);
+        const find = GlobalStore.tabs.find((i) => i?.key === key);
         if (find) {
             GlobalStore.removeTab(key);
         }
@@ -44,7 +44,7 @@ const SubAppHome = () => {
 
     const openFreeTab = (event: any) => {
         const { key, title, params } = event;
-        const find = tabs.find((i) => i?.key === key);
+        const find = GlobalStore.tabs.find((i) => i?.key === key);
         if (find) {
             setActiveTabKey(key);
         } else {
@@ -57,7 +57,7 @@ const SubAppHome = () => {
 
     const closeTab = (event: any) => {
         const { key } = event;
-        const find = tabs.find((i) => i?.key === key);
+        const find = GlobalStore.tabs.find((i) => i?.key === key);
         if (!find) {
             return;
         }
