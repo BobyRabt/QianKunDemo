@@ -8,7 +8,6 @@ import { RunTimeLayoutConfig } from '@umijs/max';
 
 import { authSphereRequest } from '@/utils/request';
 import { Avatar, message, Modal, Popover } from 'antd';
-import Cookies from 'js-cookies';
 import { useCallback, useEffect, useState } from 'react';
 import { history, Link, useModel } from 'umi';
 import styles from './app.less';
@@ -35,6 +34,15 @@ export const qiankun = {
             entry: MARKET_URL,
             // entry: 'http://10.10.42.71:9000/market-center/',
             credentials: true,
+            props: {
+                fetch: (url, options = {}) => {
+                    return window.fetch(url, {
+                        ...options,
+                        mode: 'cors',
+                        credentials: 'include', // 设置为 include 或其他选项
+                    });
+                },
+            },
         },
     ],
 };
