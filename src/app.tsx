@@ -24,11 +24,15 @@ import UserInfoStore from './store/UserInfoStore';
 
 start({
     fetch: (url, options = {}) => {
-        return window.fetch(url, {
-            ...options,
-            mode: 'cors',
-            credentials: 'include', // 确保跨域请求时携带 Cookies
-        });
+        // 给指定的微应用 entry 开启跨域请求
+        if ((url as string).includes('market-center')) {
+            return window.fetch(url, {
+                ...options,
+                mode: 'cors',
+                credentials: 'include',
+            });
+        }
+        return window.fetch(url, { ...options });
     },
 });
 
