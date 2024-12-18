@@ -5,6 +5,7 @@ import * as Session from '@/utils/session';
 import * as Storage from '@/utils/storage';
 import { DownOutlined, ExclamationCircleFilled, UserOutlined } from '@ant-design/icons';
 import { RunTimeLayoutConfig } from '@umijs/max';
+import { start } from 'qiankun';
 
 import { authSphereRequest } from '@/utils/request';
 import { Avatar, message, Modal, Popover } from 'antd';
@@ -20,6 +21,16 @@ import React from 'react';
 import LoginStore from './pages/Login/store/LoginStore';
 import GlobalStore from './store/GlobalStore';
 import UserInfoStore from './store/UserInfoStore';
+
+start({
+    fetch: (url, options = {}) => {
+        return window.fetch(url, {
+            ...options,
+            mode: 'cors',
+            credentials: 'include', // 确保跨域请求时携带 Cookies
+        });
+    },
+});
 
 // 导出qiankun对象（只包含子应用配置）
 export const qiankun = {
