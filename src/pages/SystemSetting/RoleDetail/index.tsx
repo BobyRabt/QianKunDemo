@@ -1,77 +1,33 @@
-import { Button, Checkbox, Form, Input, Tabs, Tree, TreeProps } from 'antd';
+import { Button, Form, Input, message, Tabs, Tree, TreeProps } from 'antd';
 import { observer, useLocalObservable } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
 import styles from './index.less';
 import RoleDetailStore from './store/RoleDetailStore';
 
-interface FetchParam {
-    id?: string;
-}
-
-const RoleDetail: React.FC = observer((props) => {
+const RoleDetail = observer((props) => {
     const { id } = props;
     const store = useLocalObservable(() => new RoleDetailStore());
-    const { templatData } = store;
+    const { templatData, templateName, resourceIds } = store;
     const [form] = Form.useForm();
     const [checkedKeys, setCheckedKeys] = useState<React.Key[]>([]);
     const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
 
     useEffect(() => {
-        const param: FetchParam = {};
         if (id) {
-            param.id = id;
-            store.fetchRoleDetail(param);
+            store.fetchTemplateData({});
+            store.fetchRoleDetail({ id });
+        } else {
+            store.fetchTemplateData({});
         }
-        store.fetchTemplateData(param);
     }, []);
 
-    const renderCheckGroup = (items: any[]) => {
-        return (
-            <Checkbox.Group
-                // className={styles.checkGroup}
-                options={items?.map((child: { name: any; id: any }) => ({
-                    label: child.name,
-                    value: child.id,
-                }))}
-            />
-        );
-    };
+    useEffect(() => {
+        setCheckedKeys(resourceIds);
+    }, [resourceIds]);
 
-    const renderTitle = (item: { code: string; id: number; name: string }) => {
-        return (
-            <p>
-                <Checkbox
-                    key={item.id}
-                    indeterminate
-                    onChange={handleSelectAll}
-                    className={styles.title}
-                >
-                    {item.name}
-                </Checkbox>
-            </p>
-        );
-    };
-
-    const renderChildren = (seconds: any[]) => {
-        if (seconds[0]?.children) {
-            return (
-                <div>
-                    {seconds.map(
-                        (third: { code: string; id: number; children: any; name: string }) => {
-                            return (
-                                <div className={styles.subMenuItem} key={third.id}>
-                                    {renderTitle(third)}
-                                    {renderChildren(third.children)}
-                                </div>
-                            );
-                        },
-                    )}
-                </div>
-            );
-        } else {
-            return renderCheckGroup(seconds);
-        }
-    };
+    useEffect(() => {
+        form.setFieldValue('templateName', templateName);
+    }, [templateName]);
 
     const onCheck: TreeProps['onCheck'] = (checkedKeysValue) => {
         console.log('onCheck', checkedKeysValue);
@@ -104,8 +60,12 @@ const RoleDetail: React.FC = observer((props) => {
                 templateName: res.templateName,
                 resourceIds: checkedKeys,
             };
+            if (id) {
+                params.id = id;
+            }
             store.saveTemplateData(params);
-            // (window as any).closeTab('RoleDetail')
+            message.success('保存成功');
+            (window as any).closeTab('RoleDetail');
         });
     };
 

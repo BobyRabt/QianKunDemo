@@ -2,6 +2,8 @@ import { authSphereRequest } from '@/utils/request';
 import { flow, makeAutoObservable } from 'mobx';
 
 export default class RoleDetailStore {
+    templateName = '';
+    resourceIds = [];
     templatData = [];
     constructor() {
         makeAutoObservable(this, {}, { autoBind: true });
@@ -21,7 +23,9 @@ export default class RoleDetailStore {
         try {
             const { code, data } = yield authSphereRequest('apiQueryTemplateDetail', param);
             if (code === 0 && data) {
-                this.templatData = data[0].clients[0].resources;
+                const { resourceIds, templateName } = data;
+                this.resourceIds = resourceIds;
+                this.templateName = templateName;
             }
         } catch (error) {}
     });

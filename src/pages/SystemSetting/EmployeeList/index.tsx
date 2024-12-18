@@ -150,11 +150,11 @@ const EmployeeList = observer(() => {
                 realName: res.realName,
                 jobNumber: res.jobNumber,
                 phone: res.phone,
-                portType: '',
+                portType: 'singer_plus_operator',
                 resourceTemplateIdList: res.resourceTemplateIdList,
             };
-            const { code, data } = await store.saveUserData(params);
-            if (code === 0 && data) {
+            const { code } = await store.saveUserData(params);
+            if (code === 0) {
                 message.success('保存成功');
                 store.setParams({ addEmployeeModalVisible: false });
                 store.fetchListData({});

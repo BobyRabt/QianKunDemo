@@ -1,4 +1,3 @@
-import UserInfoStore from '@/store/UserInfoStore';
 import { authSphereRequest } from '@/utils/request';
 import { action, flow, makeAutoObservable } from 'mobx';
 
@@ -48,22 +47,16 @@ export default class EmployeeListStore {
 
     fetchListData = flow(function* (this: EmployeeListStore, param) {
         try {
-            const tenant = UserInfoStore.tenant;
-            if (tenant) {
-                const { id, tenantType } = tenant;
-                const { code, data } = yield authSphereRequest('apiSystemUserList', {
-                    tenantId: id,
-                    tenantType: tenantType,
+            this.listLoading = true;
+            const { code, data } = yield authSphereRequest('apiSystemUserList');
+            if (code === 0 && data) {
+                const { records, current, size, total } = data;
+                this.pageData = records;
+                this.queryParams = Object.assign({}, this.queryParams, {
+                    current,
+                    pageSize: size,
+                    total,
                 });
-                if (code === 0 && data) {
-                    const { records, current, size, total } = data;
-                    this.pageData = records;
-                    this.queryParams = Object.assign({}, this.queryParams, {
-                        current,
-                        pageSize: size,
-                        total,
-                    });
-                }
             }
         } catch (error) {
         } finally {
