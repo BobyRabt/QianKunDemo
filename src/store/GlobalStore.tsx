@@ -138,6 +138,19 @@ class GlobalStore {
                         page={find.key}
                         pageData={params}
                         activeKey={this.activeKeyforSaas}
+                        settings={{
+                            fetch(url, ...args) {
+                                // 给指定的微应用 entry 开启跨域请求
+                                if (url.includes('market-center')) {
+                                    return window.fetch(url, {
+                                        ...args,
+                                        mode: 'cors',
+                                        credentials: 'include',
+                                    });
+                                }
+                                return window.fetch(url, ...args);
+                            },
+                        }}
                     />
                 );
                 this.activeKeyforSaas = ++this.activeKeyforSaas;
