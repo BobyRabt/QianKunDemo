@@ -10,7 +10,7 @@ const RoleDetail = observer((props) => {
     const { templatData, templateName, resourceIds } = store;
     const [form] = Form.useForm();
     const [checkedKeys, setCheckedKeys] = useState<React.Key[]>([]);
-    const [selectedKeys, setSelectedKeys] = useState<React.Key[]>([]);
+    const [curTabKey, setCurTabKey] = useState('1');
 
     useEffect(() => {
         if (id) {
@@ -29,14 +29,35 @@ const RoleDetail = observer((props) => {
         form.setFieldValue('templateName', templateName);
     }, [templateName]);
 
-    const onCheck: TreeProps['onCheck'] = (checkedKeysValue) => {
-        console.log('onCheck', checkedKeysValue);
-        setCheckedKeys(checkedKeysValue as React.Key[]);
+    const flatMenuId = (menus: any[]) => {
+        let arr: any[] = [];
+        let fn = function (menus: any[]) {
+            if (Array.isArray(menus)) {
+                // 判断是否是数组
+                for (let i = 0; i < menus.length; i++) {
+                    const item = menus[i];
+                    arr.push(item.id);
+                    if (item.children) {
+                        fn(item.children);
+                    }
+                }
+            }
+        };
+        fn(menus);
+        return arr;
     };
 
-    const onSelect: TreeProps['onSelect'] = (selectedKeysValue, info) => {
-        console.log('onSelect', info);
-        setSelectedKeys(selectedKeysValue);
+    const onCheck: TreeProps['onCheck'] = (checkedKeysValue) => {
+        const curItem = templatData?.filter((i) => i?.id === curTabKey);
+        if (curItem) {
+            //平铺当前树中所有子节点的id
+            const idArr = flatMenuId(curItem[0]?.children);
+            //去掉所有选中id数组中包含当前树的子节点的id
+            const remain = checkedKeys.filter((item) => !idArr.includes(item));
+            //拼接新的选中数组
+            const newKeys = remain.concat(checkedKeysValue as React.Key[]);
+            setCheckedKeys(newKeys as React.Key[]);
+        }
     };
 
     const renderTree = (treeData) => {
@@ -46,8 +67,6 @@ const RoleDetail = observer((props) => {
                 defaultExpandAll
                 onCheck={onCheck}
                 checkedKeys={checkedKeys}
-                onSelect={onSelect}
-                selectedKeys={selectedKeys}
                 treeData={treeData}
                 fieldNames={{ title: 'name', key: 'id' }}
             />
@@ -65,7 +84,7 @@ const RoleDetail = observer((props) => {
             }
             store.saveTemplateData(params);
             message.success('保存成功');
-            (window as any).closeTab('RoleDetail');
+            (window as any).closeTab({ key: 'RoleDetail' });
         });
     };
 
@@ -87,6 +106,9 @@ const RoleDetail = observer((props) => {
                     <div className={styles.tabContainer}>
                         <Tabs
                             tabPosition='left'
+                            onChange={(key) => {
+                                setCurTabKey(key);
+                            }}
                             items={templatData?.map((item) => {
                                 return {
                                     label: item.name,

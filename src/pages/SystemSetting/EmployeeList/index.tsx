@@ -1,7 +1,6 @@
 import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
 import { Button, message, Modal, Table } from 'antd';
-import { SorterResult } from 'antd/es/table/interface';
 import { cloneDeep } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
 import { useEffect, useRef } from 'react';
@@ -104,6 +103,7 @@ const EmployeeList = observer(() => {
                             className={styles.distribute}
                             onClick={() => {
                                 store.setParams({ addEmployeeModalVisible: true });
+                                formRef.current?.form?.setFieldValues(record);
                             }}
                         >
                             编辑
@@ -112,25 +112,39 @@ const EmployeeList = observer(() => {
                             className={styles.distribute}
                             onClick={() => {
                                 modal.confirm({
-                                    title: '是否停用该角色',
+                                    title: `是否${record.status === 1 ? '停用' : '启用'}该角色`,
                                     content: '',
                                     centered: true,
                                     okText: '确认',
                                     cancelText: '取消',
                                     async onOk() {
-                                        // const { code } = await LoginStore.loginOut();
-                                        // if (code === 0) {
-                                        //     emit('tokenTimeout');
-                                        //     message.success('退出登陆成功！');
-                                        // } else {
-                                        //     message.error('退出登陆失败，请重试！');
-                                        // }
+                                        if (record.status === 1) {
+                                            const { code } = await store.disableUser({
+                                                id: record.id,
+                                            });
+                                            if (code === 0) {
+                                                message.success('停用该角色成功！');
+                                                store.fetchListData({});
+                                            } else {
+                                                message.error('停用该角色失败，请重试！');
+                                            }
+                                        } else {
+                                            const { code } = await store.enableUser({
+                                                id: record.id,
+                                            });
+                                            if (code === 0) {
+                                                message.success('启用该角色成功！');
+                                                store.fetchListData({});
+                                            } else {
+                                                message.error('启用该角色失败，请重试！');
+                                            }
+                                        }
                                     },
                                     onCancel() {},
                                 });
                             }}
                         >
-                            停用
+                            {record.status === 1 ? '停用' : '启用'}
                         </span>
                     </>
                 );
@@ -201,12 +215,6 @@ const EmployeeList = observer(() => {
                             showTotal: (total) => {
                                 return `共${total}条记录`;
                             },
-                        }}
-                        sortDirections={['ascend', 'descend']}
-                        onChange={(_1, _2, sorter: SorterResult<any> | SorterResult<any>[]) => {
-                            // @ts-ignore
-                            const { order, field } = sorter;
-                            store.switchOrder(field, order);
                         }}
                     />
                 </div>

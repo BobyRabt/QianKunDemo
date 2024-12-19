@@ -47,7 +47,7 @@ export const allTabs: Tab[] = [
         menuKey: 'systemSetting',
     },
     {
-        label: '新建角色',
+        label: '编辑角色',
         key: 'RoleDetail',
         component: RoleDetail,
         menuKey: 'systemSetting',

@@ -39,4 +39,19 @@ export default {
         url: '/api/user/add',
         method: 'post',
     },
+    // 编辑用户
+    apiUpdateUserData: {
+        url: '/api/user/update',
+        method: 'post',
+    },
+    //禁用用户
+    apiDisableUser: {
+        url: '/api/user/disable',
+        method: 'post',
+    },
+    //启用用户
+    apiEnableUser: {
+        url: '/api/user/enable',
+        method: 'post',
+    },
 };

@@ -1,6 +1,6 @@
 import FilterItem, { FilterType } from '@/components/FilterItem';
 import { ButtonType, FilterItems } from '@/constants/filterConstants';
-import request from '@/utils/request';
+import request, { authSphereRequest } from '@/utils/request';
 import { Button, DatePicker, Input, Select, Tag, TreeSelect } from 'antd';
 import dayjs from 'dayjs';
 import { cloneDeep, keys } from 'lodash';
@@ -424,7 +424,10 @@ const ListFilter = (props, ref) => {
         if (open && name === FilterItems.SELECT) {
             curList = list;
         } else if (open && name === FilterItems.SELECT_FILTER) {
-            const { code, data } = await request(apiName, params);
+            const { code, data } =
+                host === 'auth'
+                    ? await authSphereRequest(apiName, params)
+                    : await request(apiName, params);
             if (code === 0 && configId) {
                 curList = data
                     ?.filter((i) => !!i[configName])

@@ -259,16 +259,23 @@ export const FILTER_ARR = {
             defaultValue: '',
         },
         {
-            name: FilterItems.SELECT_FILTER,
+            name: FilterItems.SELECT,
             mode: FilterMode.DEFAULT,
-            paramName: '',
+            paramName: 'status',
             label: '状态',
             multiple: false,
             value: '',
             defaultValue: '',
-            apiName: '',
-            configId: '',
-            configName: '',
+            list: [
+                {
+                    value: '1',
+                    label: '有效',
+                },
+                {
+                    value: '0',
+                    label: '无效',
+                },
+            ],
         },
         {
             name: FilterItems.SELECT_FILTER,
@@ -278,9 +285,10 @@ export const FILTER_ARR = {
             multiple: false,
             value: '',
             defaultValue: '',
-            apiName: '',
-            configId: '',
-            configName: '',
+            apiName: 'apiSystemRoleAuthorityList',
+            configId: 'id',
+            configName: 'templateName',
+            host: 'auth',
         },
     ],
 };

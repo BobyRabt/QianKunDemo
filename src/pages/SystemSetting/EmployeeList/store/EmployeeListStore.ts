@@ -82,4 +82,24 @@ export default class EmployeeListStore {
             console.error(error);
         }
     });
+
+    updateUserData = flow(function* (this: EmployeeListStore, params) {
+        try {
+            return yield authSphereRequest('apiUpdateUserData', params);
+        } catch (error) {
+            console.error(error);
+        }
+    });
+
+    disableUser = flow(function* (this: EmployeeListStore, param) {
+        try {
+            return yield authSphereRequest('apiDisableUser', param);
+        } catch (error) {}
+    });
+
+    enableUser = flow(function* (this: EmployeeListStore, param) {
+        try {
+            return yield authSphereRequest('apiEnableUser', param);
+        } catch (error) {}
+    });
 }
