@@ -20,35 +20,25 @@ export default class EmployeeListStore {
 
     @action
     setParams = (payload: any) => {
+        // eslint-disable-next-line guard-for-in
         for (const i in payload) {
+            // @ts-ignore
             this[i] = payload[i];
         }
-    };
-
-    @action
-    setQueryParams = (params: any) => {
-        this.queryParams = Object.assign({}, this.queryParams, params);
-        this.fetchListData({});
-    };
-
-    @action
-    switchOrder = (_orderBy: string | undefined, _orderType: 'ascend' | 'descend' | undefined) => {
-        if (this.queryParams.orderBy === _orderBy && this.queryParams.orderType === _orderType) {
-            return;
-        }
-        this.queryParams = Object.assign({}, this.queryParams, {
-            orderBy: _orderBy,
-            orderType: _orderType,
-            current: 1,
-        });
-        this.pageData = [];
         this.fetchListData({});
     };
 
     fetchListData = flow(function* (this: EmployeeListStore, param) {
         try {
             this.listLoading = true;
-            const { code, data } = yield authSphereRequest('apiSystemUserList');
+            const params = Object.assign(
+                {},
+                this.queryParams,
+                { size: this.queryParams.pageSize },
+                param,
+            );
+            delete params.pageSize;
+            const { code, data } = yield authSphereRequest('apiSystemUserList', params);
             if (code === 0 && data) {
                 const { records, current, size, total } = data;
                 this.pageData = records;

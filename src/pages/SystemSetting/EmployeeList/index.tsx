@@ -3,7 +3,7 @@ import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
 import { Button, message, Modal, Table } from 'antd';
 import { cloneDeep } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import AddEmployee from './components/AddEmployee';
 import styles from './index.less';
 import EmployeeListStore from './store/EmployeeListStore';
@@ -15,6 +15,7 @@ const EmployeeList = observer(() => {
     const { current, pageSize, total } = queryParams;
     const [modal, contextHolder] = Modal.useModal();
     const formRef = useRef(null); // 表格ref
+    const [userInfo, setUserInfo] = useState({});
 
     useEffect(() => {
         store.fetchListData({});
@@ -25,7 +26,7 @@ const EmployeeList = observer(() => {
         [ButtonType.QUERY]: {
             callback: {
                 onClick: (params: any) => {
-                    store.setQueryParams({ ...params });
+                    store.setParams({ queryParams: Object.assign({}, queryParams, params) });
                 },
             },
             auth: true,
@@ -88,7 +89,11 @@ const EmployeeList = observer(() => {
             ellipsis: true,
             width: 200,
             render: (text: any, record: any, index: number) => {
-                return text || '-';
+                return (
+                    <span className={text === 'ON' ? styles.statusOn : styles.statusOff}>
+                        {text === 'ON' ? '正常' : '停用'}
+                    </span>
+                );
             },
         },
         {
@@ -102,8 +107,8 @@ const EmployeeList = observer(() => {
                         <span
                             className={styles.distribute}
                             onClick={() => {
+                                setUserInfo(record);
                                 store.setParams({ addEmployeeModalVisible: true });
-                                formRef.current?.form?.setFieldValues(record);
                             }}
                         >
                             编辑
@@ -112,13 +117,13 @@ const EmployeeList = observer(() => {
                             className={styles.distribute}
                             onClick={() => {
                                 modal.confirm({
-                                    title: `是否${record.status === 1 ? '停用' : '启用'}该角色`,
+                                    title: `是否${record.status === 'ON' ? '停用' : '启用'}该角色`,
                                     content: '',
                                     centered: true,
                                     okText: '确认',
                                     cancelText: '取消',
                                     async onOk() {
-                                        if (record.status === 1) {
+                                        if (record.status === 'ON') {
                                             const { code } = await store.disableUser({
                                                 id: record.id,
                                             });
@@ -144,7 +149,7 @@ const EmployeeList = observer(() => {
                                 });
                             }}
                         >
-                            {record.status === 1 ? '停用' : '启用'}
+                            {record.status === 'ON' ? '停用' : '启用'}
                         </span>
                     </>
                 );
@@ -154,7 +159,7 @@ const EmployeeList = observer(() => {
 
     const onPaginationChange = (current: number, pageSize?: number) => {
         if (pageSize) {
-            store.setQueryParams({ current, pageSize });
+            store.setParams({ queryParams: Object.assign({}, queryParams, { current, pageSize }) });
         }
     };
 
@@ -224,14 +229,14 @@ const EmployeeList = observer(() => {
                 centered
                 destroyOnClose
                 style={{ height: 600 }}
-                title='新建员工'
+                title='编辑员工'
                 open={addEmployeeModalVisible}
                 onOk={handleAddEmployee}
                 onCancel={() => {
                     store.setParams({ addEmployeeModalVisible: false });
                 }}
             >
-                <AddEmployee ref={formRef} roleList={roleList}></AddEmployee>
+                <AddEmployee ref={formRef} roleList={roleList} userInfo={userInfo}></AddEmployee>
             </Modal>
             {contextHolder}
         </div>

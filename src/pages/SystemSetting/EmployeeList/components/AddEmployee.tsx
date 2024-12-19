@@ -1,9 +1,9 @@
 import { Form, Input, Select } from 'antd';
 import { observer } from 'mobx-react-lite';
-import { useImperativeHandle } from 'react';
+import { useEffect, useImperativeHandle } from 'react';
 
-const AddEmployee = (props: { roleList: any }, ref: any) => {
-    const { roleList } = props;
+const AddEmployee = (props: { roleList: any; userInfo: any }, ref: any) => {
+    const { roleList, userInfo } = props;
     const [form] = Form.useForm();
 
     useImperativeHandle(
@@ -15,6 +15,15 @@ const AddEmployee = (props: { roleList: any }, ref: any) => {
         },
         [],
     );
+
+    useEffect(() => {
+        form.setFieldsValue({
+            realName: userInfo.realName,
+            jobNumber: userInfo.jobNumber,
+            phone: userInfo.phone,
+            resourceTemplateIdList: userInfo.resourceTemplateIdList,
+        });
+    }, [userInfo]);
 
     return (
         <Form

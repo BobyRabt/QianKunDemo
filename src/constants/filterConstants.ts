@@ -269,18 +269,18 @@ export const FILTER_ARR = {
             list: [
                 {
                     value: '1',
-                    label: '有效',
+                    label: '启动',
                 },
                 {
                     value: '0',
-                    label: '无效',
+                    label: '停用',
                 },
             ],
         },
         {
             name: FilterItems.SELECT_FILTER,
             mode: FilterMode.DEFAULT,
-            paramName: '',
+            paramName: 'tenantResourceTemplateId',
             label: '角色',
             multiple: false,
             value: '',
