@@ -41,7 +41,7 @@ export default class EmployeeListStore {
             const { code, data } = yield authSphereRequest('apiSystemUserList', params);
             if (code === 0 && data) {
                 const { records, current, size, total } = data;
-                this.pageData = records;
+                // this.pageData = records;
                 this.queryParams = Object.assign({}, this.queryParams, {
                     current,
                     pageSize: size,
