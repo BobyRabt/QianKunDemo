@@ -145,7 +145,7 @@ const SubAppHome = () => {
                                 {data.label}
                             </a>
                         ) : (
-                            data.label
+                            <span>{data.label}</span>
                         )}
                     </Menu.Item>
                 );

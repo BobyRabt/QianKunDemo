@@ -95,262 +95,6 @@ const queryMarketEnv = async () => {
 // 获取总部运营中心的资源列表
 const queryMenuList = async (defaultMenuData: any[]) => {
     let defaultMenu: any[] = [];
-    // const code = 0;
-    // const data = [
-    //     {
-    //         id: 1,
-    //         systemType: 'SINGER_PLUS',
-    //         clientType: 'SINGER_PLUS_WEB',
-    //         type: 'MENU',
-    //         code: '1001',
-    //         name: '首页',
-    //         shortName: '首页',
-    //         level: 1,
-    //         chose: true,
-    //         parentId: null,
-    //         extData: '{}',
-    //         children: null,
-    //     },
-    //     {
-    //         id: 7,
-    //         systemType: 'SINGER_PLUS',
-    //         clientType: 'SINGER_PLUS_WEB',
-    //         type: 'MENU',
-    //         code: '1003',
-    //         name: '总部云管家',
-    //         shortName: '总部云管家',
-    //         level: 1,
-    //         chose: true,
-    //         parentId: null,
-    //         extData: '{}',
-    //         children: [
-    //             {
-    //                 id: 17,
-    //                 systemType: 'SINGER_PLUS',
-    //                 clientType: 'SINGER_PLUS_WEB',
-    //                 type: 'MENU',
-    //                 code: '10030002',
-    //                 name: '进销存',
-    //                 shortName: '进销存',
-    //                 level: 2,
-    //                 chose: true,
-    //                 parentId: 7,
-    //                 extData:
-    //                     '{"key":"saas","label":"进销存","icon":"icon-jinxiaocun","resourceKey":"headquarterSaas"}',
-    //                 children: null,
-    //             },
-    //             {
-    //                 id: 18,
-    //                 systemType: 'SINGER_PLUS',
-    //                 clientType: 'SINGER_PLUS_WEB',
-    //                 type: 'MENU',
-    //                 code: '10030003',
-    //                 name: '总部报表',
-    //                 shortName: '总部报表',
-    //                 level: 2,
-    //                 chose: false,
-    //                 parentId: 7,
-    //                 extData:
-    //                     '{"key":"headquarterReport","label":"总部报表","icon":"icon-zongbubaobiao","resourceKey":"headquarterSaas"}',
-    //                 children: [
-    //                     {
-    //                         id: 19,
-    //                         systemType: 'SINGER_PLUS',
-    //                         clientType: 'SINGER_PLUS_WEB',
-    //                         type: 'MENU',
-    //                         code: '100300030001',
-    //                         name: '促销执行分析',
-    //                         shortName: '促销执行分析',
-    //                         level: 3,
-    //                         chose: true,
-    //                         parentId: 18,
-    //                         extData: '{"key":"PromotionExecutionAnalyse","label":"促销执行分析"}',
-    //                         children: null,
-    //                     },
-    //                 ],
-    //             },
-    //             {
-    //                 id: 8,
-    //                 systemType: 'SINGER_PLUS',
-    //                 clientType: 'SINGER_PLUS_WEB',
-    //                 type: 'MENU',
-    //                 code: '10030001',
-    //                 name: '营销通',
-    //                 shortName: '营销通',
-    //                 level: 2,
-    //                 chose: false,
-    //                 parentId: 7,
-    //                 extData:
-    //                     '{"key":"markertCenter","label":"营销通","icon":"icon-yingxiaotong","resourceKey":"headquarterSaas"}',
-    //                 children: [
-    //                     {
-    //                         id: 9,
-    //                         systemType: 'SINGER_PLUS',
-    //                         clientType: 'SINGER_PLUS_WEB',
-    //                         type: 'MENU',
-    //                         code: '100300010001',
-    //                         name: '促销活动',
-    //                         shortName: '促销活动',
-    //                         level: 3,
-    //                         chose: false,
-    //                         parentId: 8,
-    //                         extData: '{"key":"promotions","label":"促销活动"}',
-    //                         children: [
-    //                             {
-    //                                 id: 11,
-    //                                 systemType: 'SINGER_PLUS',
-    //                                 clientType: 'SINGER_PLUS_WEB',
-    //                                 type: 'MENU',
-    //                                 code: '1003000100010002',
-    //                                 name: '限时特价',
-    //                                 shortName: '限时特价',
-    //                                 level: 4,
-    //                                 chose: true,
-    //                                 parentId: 9,
-    //                                 extData:
-    //                                     '{"key":"marketCenter/salePromotion/list","label":"限时特价"}',
-    //                                 children: null,
-    //                             },
-    //                         ],
-    //                     },
-    //                 ],
-    //             },
-    //         ],
-    //     },
-    //     {
-    //         id: 2,
-    //         systemType: 'SINGER_PLUS',
-    //         clientType: 'SINGER_PLUS_WEB',
-    //         type: 'MENU',
-    //         code: '1002',
-    //         name: '企业互联',
-    //         shortName: '企业互联',
-    //         level: 1,
-    //         chose: false,
-    //         parentId: null,
-    //         extData: '{}',
-    //         children: [
-    //             {
-    //                 id: 3,
-    //                 systemType: 'SINGER_PLUS',
-    //                 clientType: 'SINGER_PLUS_WEB',
-    //                 type: 'MENU',
-    //                 code: '10010001',
-    //                 name: '下游企业',
-    //                 shortName: '下游企业',
-    //                 level: 2,
-    //                 chose: true,
-    //                 parentId: 2,
-    //                 extData:
-    //                     '{"key":"DownstreamEnterprise","label":"下游企业","icon":"icon-qiye1","resourceKey":"enterprise"}',
-    //                 children: null,
-    //             },
-    //             {
-    //                 id: 4,
-    //                 systemType: 'SINGER_PLUS',
-    //                 clientType: 'SINGER_PLUS_WEB',
-    //                 type: 'MENU',
-    //                 code: '10010002',
-    //                 name: '商品管理',
-    //                 shortName: '商品管理',
-    //                 level: 2,
-    //                 chose: true,
-    //                 parentId: 2,
-    //                 extData:
-    //                     '{"key":"GoodsManagement","label":"商品管理","icon":"icon-shangpin","resourceKey":"enterprise"}',
-    //                 children: null,
-    //             },
-    //             {
-    //                 id: 5,
-    //                 systemType: 'SINGER_PLUS',
-    //                 clientType: 'SINGER_PLUS_WEB',
-    //                 type: 'MENU',
-    //                 code: '10010003',
-    //                 name: '渠道管理',
-    //                 shortName: '渠道管理',
-    //                 level: 2,
-    //                 chose: true,
-    //                 parentId: 2,
-    //                 extData:
-    //                     '{"key":"ChannelManagement","label":"渠道管理","icon":"icon-qudao","resourceKey":"enterprise"}',
-    //                 children: null,
-    //             },
-    //         ],
-    //     },
-    //     {
-    //         id: 22,
-    //         systemType: 'SINGER_PLUS',
-    //         clientType: 'SINGER_PLUS_WEB',
-    //         type: 'MENU',
-    //         code: '1004',
-    //         name: '总部舟易',
-    //         shortName: '总部舟易',
-    //         level: 1,
-    //         chose: true,
-    //         parentId: null,
-    //         extData: '{}',
-    //         children: null,
-    //     },
-    //     {
-    //         id: 23,
-    //         systemType: 'SINGER_PLUS',
-    //         clientType: 'SINGER_PLUS_WEB',
-    //         type: 'MENU',
-    //         code: '1005',
-    //         name: '系统设置',
-    //         shortName: '系统设置',
-    //         level: 1,
-    //         chose: false,
-    //         parentId: null,
-    //         extData: '{}',
-    //         children: [
-    //             {
-    //                 id: 24,
-    //                 systemType: 'SINGER_PLUS',
-    //                 clientType: 'SINGER_PLUS_WEB',
-    //                 type: 'MENU',
-    //                 code: '10050001',
-    //                 name: '用户权限管理',
-    //                 shortName: '用户权限管理',
-    //                 level: 2,
-    //                 chose: false,
-    //                 parentId: 23,
-    //                 extData:
-    //                     '{"key":"userManagement","label":"用户权限管理","icon":"icon-yonghuquanxian","resourceKey":"systemSetting"}',
-    //                 children: [
-    //                     {
-    //                         id: 25,
-    //                         systemType: 'SINGER_PLUS',
-    //                         clientType: 'SINGER_PLUS_WEB',
-    //                         type: 'MENU',
-    //                         code: '100500010001',
-    //                         name: '角色权限',
-    //                         shortName: '角色权限',
-    //                         level: 3,
-    //                         chose: true,
-    //                         parentId: 24,
-    //                         extData: '{"key":"RoleAuthority","label":"角色权限"}',
-    //                         children: null,
-    //                     },
-    //                     {
-    //                         id: 26,
-    //                         systemType: 'SINGER_PLUS',
-    //                         clientType: 'SINGER_PLUS_WEB',
-    //                         type: 'MENU',
-    //                         code: '100500010002',
-    //                         name: '用户管理',
-    //                         shortName: '用户管理',
-    //                         level: 3,
-    //                         chose: true,
-    //                         parentId: 24,
-    //                         extData: '{"key":"EmployeeList","label":"用户管理"}',
-    //                         children: null,
-    //                     },
-    //                 ],
-    //             },
-    //         ],
-    //     },
-    // ];
 
     //匹配后端返回用户已开通的应用资源
     const { code, data } = await GlobalStore.querySystemMenuList();
@@ -360,13 +104,7 @@ const queryMenuList = async (defaultMenuData: any[]) => {
         defaultMenuData.forEach((item) => {
             if (topMenuKey.includes(item.code)) {
                 defaultMenu.push(item);
-                //todo 舟易集团版的菜单不由前端区分 由后端返回
-                // if (SingerArr.includes(item.resourceName)) {
-                //     emit(
-                //         'updateResource',
-                //         SingerType[item.resourceName as keyof typeof SingerType],
-                //     );
-                // }
+
                 if (item.code === '1003') {
                     // 有总部云管家资源时获取营销通环境
                     queryMarketEnv();
@@ -374,6 +112,7 @@ const queryMenuList = async (defaultMenuData: any[]) => {
             }
         });
         Storage.save('sourceList', JSON.stringify(data));
+        emit('updateUserInfo');
     }
     return defaultMenu;
 };
@@ -553,9 +292,10 @@ export const useQiankunStateForSlave = () => {
         openSubTab: openSubTab,
         singerPlusVersion: null,
         host: SAAS_URL,
+        singerMenu: [],
     });
 
-    const handlerUserInfo = useCallback((singerPlusVersion: any) => {
+    const handlerUserInfo = useCallback(() => {
         const tenantCache = Storage.load('tenant');
         const userInfoCache = Storage.load('userInfo');
         const authorization = Storage.load('authorization');
@@ -563,25 +303,30 @@ export const useQiankunStateForSlave = () => {
 
         if (tenantCache && userInfoCache) {
             Session.save('isStarShip', '1');
+
+            const tenant = JSON.parse(tenantCache);
+            const userInfo = JSON.parse(userInfoCache);
+            const singerMenu = GlobalStore.menuItems?.find((i: any) => i.code === '1004');
+
             setGlobalState(
                 Object.assign(
                     {},
                     {
                         authorization: authorization,
                         refreshToken: refreshToken,
-                        tenant: JSON.parse(tenantCache),
-                        userInfo: JSON.parse(userInfoCache),
+                        tenant: tenant,
+                        userInfo: userInfo,
                         onTokenExpire: handleTokenExpire,
                         onShortTokenExpire: handleShortTokenExpire,
-                        singerPlusVersion: singerPlusVersion,
+                        singerPlusVersion: userInfo.singerPlusVersion,
                         openSubTab: openSubTab,
                         host: SAAS_URL,
+                        singerMenu: singerMenu,
                     },
                 ),
             );
-            UserInfoStore.setTenant(JSON.parse(tenantCache));
-            UserInfoStore.setUserInfo(JSON.parse(userInfoCache));
-            UserInfoStore.setSingerVersion(singerPlusVersion);
+            UserInfoStore.setTenant(tenant);
+            UserInfoStore.setUserInfo(userInfo);
             refresh();
         }
     }, []);
@@ -598,17 +343,11 @@ export const useQiankunStateForSlave = () => {
             UserInfoStore.setSingerVersion(null);
             history.replace('/login');
         });
-        handlerUserInfo('');
+        handlerUserInfo();
 
         listen('updateUserInfo', handlerUserInfo);
-        listen('updateResource', (singerPlusVersion: any) => {
-            handlerUserInfo(singerPlusVersion);
-        });
         return () => {
             unlisten('updateUserInfo', handlerUserInfo);
-            unlisten('updateResource', (singerPlusVersion: any) => {
-                handlerUserInfo(singerPlusVersion);
-            });
         };
     }, []);
 
