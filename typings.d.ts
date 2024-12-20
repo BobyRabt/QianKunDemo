@@ -21,6 +21,7 @@ type Tab = {
     key: string;
     destroyInactiveTabPane?: boolean;
     closable?: boolean;
+    disabled?: boolean;
     icon?: ReactNode;
     component?: (props?: any) => JSX.Element;
     menuKey?: MenuKey; // 资源名称

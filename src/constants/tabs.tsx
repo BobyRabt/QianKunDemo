@@ -71,6 +71,15 @@ export const allTabs: Tab[] = [
         menuKey: 'headquarterSaas',
     },
     {
+        label: '',
+        key: 'hiddenTab',
+        menuKey: 'headquarterSaas',
+        mircoAppName: 'market-center',
+        isMircoApp: true,
+        closable: false,
+        disabled: true,
+    },
+    {
         label: '组合搭赠',
         key: 'marketCenter/promotion/list',
         menuKey: 'headquarterSaas',

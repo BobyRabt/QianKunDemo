@@ -10,7 +10,7 @@ import UserInfoStore from './UserInfoStore';
 enum defaultMenuKey {
     'home' = '',
     'enterprise' = 'DownstreamEnterprise',
-    'headquarterSaas' = 'marketCenter/promotion/list',
+    'headquarterSaas' = 'hiddenTab',
     'market-center' = '',
     'singer-pc' = '',
     'systemSetting' = 'RoleAuthority',
@@ -47,6 +47,17 @@ class GlobalStore {
         if (filterTabs && filterTabs.length === 0) {
             filterTabs = [this.buildTab(this.getDefaultMenuKey(), {})!!];
             this.tabs = [...this.tabs, ...filterTabs];
+            // 营销通的第一个子应用实例为占位符，用来控制第一个实例不被销毁
+            // if (this.curMenuKey === 'headquarterSaas') {
+            //     const firstTab = this.buildTab('marketCenter/promotion/list');
+            //     if (firstTab) {
+            //         this.tabs.push(firstTab);
+            //         filterTabs.push(firstTab);
+            //         this.activeTabKey = 'marketCenter/promotion/list';
+            //         this.activeMenuKey = 'marketCenter/promotion/list';
+            //     }
+            //     console.log('filterTabs', firstTab);
+            // }
         } else {
             this.activeTabKey = filterTabs[0].key;
             this.activeMenuKey = filterTabs[0].key;
@@ -110,7 +121,7 @@ class GlobalStore {
 
     // 构建一个固定的Tab项
     @action
-    buildTab = (key: string, params: any) => {
+    buildTab = (key: string, params?: any) => {
         const find = allTabs.find((i) => i?.key === key);
         if (find) {
             const clone = cloneDeep(find);
