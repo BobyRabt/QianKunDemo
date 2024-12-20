@@ -4,6 +4,7 @@ import { defineConfig } from 'umi';
 const serverUrl = 'https://test4-portal.sobeter.com/';
 
 export default defineConfig({
+    devtool: 'source-map',
     define: {
         env: 'test',
         BASE_URL: 'https://test4-singer-plus.sobeter.com',
