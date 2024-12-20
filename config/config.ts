@@ -12,7 +12,7 @@ export default defineConfig({
     qiankun: {
         master: {
             sandbox: {
-                experimentalStyleIsolation: true, // 实验性沙箱
+                // experimentalStyleIsolation: true, // 实验性沙箱
             },
         },
     },

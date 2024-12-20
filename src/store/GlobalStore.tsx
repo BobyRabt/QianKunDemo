@@ -7,8 +7,6 @@ import { cloneDeep } from 'lodash';
 import { action, flow, makeAutoObservable } from 'mobx';
 import UserInfoStore from './UserInfoStore';
 
-type MenuItem = Required<MenuProps>['items'][number];
-
 enum defaultMenuKey {
     'home' = '',
     'enterprise' = 'DownstreamEnterprise',
@@ -25,20 +23,6 @@ enum MenuCode {
     'singer-pc' = '1004',
     'systemSetting' = '1005',
 }
-
-const getItem = (
-    label: React.ReactNode,
-    key: React.Key,
-    icon?: React.ReactNode,
-    children?: MenuItem[],
-): MenuItem => {
-    return {
-        key,
-        icon,
-        children,
-        label,
-    } as MenuItem;
-};
 
 class GlobalStore {
     curMenuKey: MenuKey = 'enterprise'; //根据资源类型切换对应的menu
