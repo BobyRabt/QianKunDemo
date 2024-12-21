@@ -18,10 +18,12 @@ const AddEmployee = (props: { roleList: any; userInfo: any }, ref: any) => {
 
     useEffect(() => {
         form.setFieldsValue({
-            realName: userInfo.realName,
-            jobNumber: userInfo.jobNumber,
-            phone: userInfo.phone,
-            resourceTemplateIdList: userInfo.resourceTemplateIdList,
+            realName: userInfo?.realName,
+            jobNumber: userInfo?.jobNumber,
+            phone: userInfo?.phone,
+            resourceTemplateIdList: userInfo?.resourceTemplateList?.map(
+                (item: { id: number }) => item.id,
+            ),
         });
     }, [userInfo]);
 
@@ -61,6 +63,7 @@ const AddEmployee = (props: { roleList: any; userInfo: any }, ref: any) => {
                     autoComplete='off'
                     style={{ width: 270, height: 26 }}
                     placeholder='请输入'
+                    disabled={!!userInfo}
                 ></Input>
             </Form.Item>
             <Form.Item
@@ -72,8 +75,6 @@ const AddEmployee = (props: { roleList: any; userInfo: any }, ref: any) => {
                     allowClear
                     style={{ width: 270, height: 28 }}
                     mode='multiple'
-                    // optionFilterProp='label'
-                    // optionLabelProp='label'
                     notFoundContent={null}
                     options={roleList}
                     fieldNames={{ label: 'templateName', value: 'id' }}

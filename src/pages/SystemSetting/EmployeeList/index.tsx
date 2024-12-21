@@ -3,7 +3,7 @@ import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
 import { Button, message, Modal, Table } from 'antd';
 import { cloneDeep } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
-import { useEffect, useRef, useState } from 'react';
+import { Key, useEffect, useRef, useState } from 'react';
 import AddEmployee from './components/AddEmployee';
 import styles from './index.less';
 import EmployeeListStore from './store/EmployeeListStore';
@@ -15,7 +15,7 @@ const EmployeeList = observer(() => {
     const { current, pageSize, total } = queryParams;
     const [modal, contextHolder] = Modal.useModal();
     const formRef = useRef(null); // 表格ref
-    const [userInfo, setUserInfo] = useState({});
+    const [userInfo, setUserInfo] = useState(null);
 
     useEffect(() => {
         store.fetchListData({});
@@ -80,7 +80,11 @@ const EmployeeList = observer(() => {
             ellipsis: true,
             width: 200,
             render: (text: any, record: any, index: number) => {
-                return text || '-';
+                return record.resourceTemplateList.map(
+                    (item: { id: Key; templateName: string }) => (
+                        <span key={item.id}>{item.templateName}</span>
+                    ),
+                );
             },
         },
         {
@@ -165,18 +169,33 @@ const EmployeeList = observer(() => {
 
     const handleAddEmployee = () => {
         formRef?.current?.form?.validateFields().then(async (res) => {
-            const params = {
-                realName: res.realName,
-                jobNumber: res.jobNumber,
-                phone: res.phone,
-                portType: 'singer_plus_operator',
-                resourceTemplateIdList: res.resourceTemplateIdList,
-            };
-            const { code } = await store.saveUserData(params);
-            if (code === 0) {
-                message.success('保存成功');
-                store.setParams({ addEmployeeModalVisible: false });
-                store.fetchListData({});
+            if (!userInfo) {
+                const params = {
+                    realName: res.realName,
+                    jobNumber: res.jobNumber,
+                    phone: res.phone,
+                    portType: 'singer_plus_operator',
+                    resourceTemplateIdList: res.resourceTemplateIdList,
+                };
+                const { code } = await store.saveUserData(params);
+                if (code === 0) {
+                    message.success('新增成功');
+                    store.setParams({ addEmployeeModalVisible: false });
+                    store.fetchListData({});
+                }
+            } else {
+                const params = {
+                    id: userInfo?.id,
+                    jobNumber: res.jobNumber,
+                    realName: res.realName,
+                    resourceTemplateIdList: res.resourceTemplateIdList,
+                };
+                const { code } = await store.updateUserData(params);
+                if (code === 0) {
+                    message.success('修改成功');
+                    store.setParams({ addEmployeeModalVisible: false });
+                    store.fetchListData({});
+                }
             }
         });
     };
@@ -194,6 +213,7 @@ const EmployeeList = observer(() => {
                         type='primary'
                         className={styles.createBtn}
                         onClick={() => {
+                            setUserInfo(null);
                             store.setParams({ addEmployeeModalVisible: true });
                         }}
                     >
