@@ -41,7 +41,7 @@ type UserInfo = {
     appType: 'SINGER_PLUS_WEB' | 'SINGER_ULTRA_WEB';
     erpCode: string;
     mmsCode: string;
-    singerPlusVersion: '',//待定
+    companyType: SingerPlusVersion,//待定
 };
 
 // 租户类型
@@ -52,7 +52,7 @@ type Tenant = {
 };
 
 //舟易集团版子公司模式和二批商模式
-type SingerPlusVersion = 'SubComp' | 'SecWholesaler';
+type SingerPlusVersion = 'SINGER_GROUP' | 'PLATFORM_ERP' | 'WU_DE_LI';
 
 //菜单的类型（区分tab）
 type MenuKey = 'home' | 'enterprise' | 'headquarterSaas' | 'singer-pc' | 'systemSetting';

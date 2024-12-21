@@ -41,24 +41,24 @@ export const qiankun = {
     apps: [
         {
             name: 'singer-pc',
-            entry: `${BASE_URL}/singer-pc/`,
-            // entry: 'http://10.10.42.71:8002/singer-pc/',
+            // entry: `${BASE_URL}/singer-pc/`,
+            entry: 'http://10.10.41.36:8002/singer-pc/',
         },
-        {
-            name: 'market-center',
-            entry: MARKET_URL,
-            // entry: 'http://10.10.42.71:9000/market-center/',
-            credentials: true,
-            props: {
-                fetch: (url, options = {}) => {
-                    return window.fetch(url, {
-                        ...options,
-                        mode: 'cors',
-                        credentials: 'include', // 设置为 include 或其他选项
-                    });
-                },
-            },
-        },
+        // {
+        //     name: 'market-center',
+        //     entry: MARKET_URL,
+        //     // entry: 'http://10.10.42.71:9000/market-center/',
+        //     credentials: true,
+        //     props: {
+        //         fetch: (url, options = {}) => {
+        //             return window.fetch(url, {
+        //                 ...options,
+        //                 mode: 'cors',
+        //                 credentials: 'include', // 设置为 include 或其他选项
+        //             });
+        //         },
+        //     },
+        // },
     ],
 };
 
@@ -290,7 +290,7 @@ export const useQiankunStateForSlave = () => {
         onTokenExpire: handleTokenExpire,
         onShortTokenExpire: handleShortTokenExpire,
         openSubTab: openSubTab,
-        singerPlusVersion: null,
+        singerPlusVersion: 'SINGER_GROUP',
         host: SAAS_URL,
         singerMenu: [],
     });
@@ -318,7 +318,7 @@ export const useQiankunStateForSlave = () => {
                         userInfo: userInfo,
                         onTokenExpire: handleTokenExpire,
                         onShortTokenExpire: handleShortTokenExpire,
-                        singerPlusVersion: userInfo.singerPlusVersion,
+                        singerPlusVersion: userInfo.companyType || 'SINGER_GROUP',
                         openSubTab: openSubTab,
                         host: SAAS_URL,
                         singerMenu: singerMenu,
@@ -340,7 +340,6 @@ export const useQiankunStateForSlave = () => {
             Storage.remove('sourceList');
             UserInfoStore.setUserInfo(null);
             UserInfoStore.setTenant(null);
-            UserInfoStore.setSingerVersion(null);
             history.replace('/login');
         });
         handlerUserInfo();

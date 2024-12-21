@@ -263,7 +263,7 @@ const DownstreamEnterprise = observer(() => {
             },
         },
     ];
-    if (UserInfoStore.singerPlusVersion === 'SubComp') {
+    if (UserInfoStore.userInfo?.companyType === 'SINGER_GROUP') {
         columns = columns.slice(0, -1);
     }
 
