@@ -15,6 +15,7 @@
         "dev:test5": "cross-env PORT=9000 UMI_ENV=test5 NODE_OPTIONS=--max_old_space_size=8192 max dev",
         "format": "prettier --cache --write .",
         "postinstall": "max setup && patch-package",
+        "patch-qiankun": "patch-package qiankun",
         "patch-umi": "patch-package @umijs/plugins",
         "prepare": "husky",
         "setup": "max setup",
