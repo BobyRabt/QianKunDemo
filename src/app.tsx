@@ -41,24 +41,24 @@ export const qiankun = {
     apps: [
         {
             name: 'singer-pc',
-            // entry: `${BASE_URL}/singer-pc/`,
-            entry: 'http://10.10.41.36:8002/singer-pc/',
+            entry: `${BASE_URL}/singer-pc/`,
+            // entry: 'http://10.10.41.36:8002/singer-pc/',
         },
-        // {
-        //     name: 'market-center',
-        //     entry: MARKET_URL,
-        //     // entry: 'http://10.10.42.71:9000/market-center/',
-        //     credentials: true,
-        //     props: {
-        //         fetch: (url, options = {}) => {
-        //             return window.fetch(url, {
-        //                 ...options,
-        //                 mode: 'cors',
-        //                 credentials: 'include', // 设置为 include 或其他选项
-        //             });
-        //         },
-        //     },
-        // },
+        {
+            name: 'market-center',
+            entry: MARKET_URL,
+            // entry: 'http://10.10.42.71:9000/market-center/',
+            credentials: true,
+            props: {
+                fetch: (url, options = {}) => {
+                    return window.fetch(url, {
+                        ...options,
+                        mode: 'cors',
+                        credentials: 'include', // 设置为 include 或其他选项
+                    });
+                },
+            },
+        },
     ],
 };
 
