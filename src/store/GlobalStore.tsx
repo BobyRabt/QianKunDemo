@@ -59,8 +59,8 @@ class GlobalStore {
             //     console.log('filterTabs', firstTab);
             // }
         } else {
-            this.activeTabKey = filterTabs[0].key;
-            this.activeMenuKey = filterTabs[0].key;
+            this.activeTabKey = filterTabs[filterTabs.length - 1].key;
+            this.activeMenuKey = filterTabs[filterTabs.length - 1].key;
         }
         return filterTabs;
     };

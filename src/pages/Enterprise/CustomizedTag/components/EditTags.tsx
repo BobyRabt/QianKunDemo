@@ -1,15 +1,20 @@
 import { PlusOutlined } from '@ant-design/icons';
 import { Flex, Input, InputRef, Tag, Tooltip } from 'antd';
-import { useEffect, useRef, useState } from 'react';
+import { observer } from 'mobx-react-lite';
+import { Ref, useEffect, useImperativeHandle, useRef, useState } from 'react';
 
-const EditTags = () => {
-    const [tags, setTags] = useState<string[]>(['Unremovable', 'Tag 2', 'Tag 3']);
+type Tabs = {
+    id?: number;
+    sgId?: number;
+    tagValue: string;
+};
+
+const EditTags = (props: { tags: Tabs[] }, ref: Ref<unknown> | undefined) => {
+    const { tags: tagValues = [] } = props;
+    const [tags, setTags] = useState<Tabs[]>(tagValues);
     const [inputVisible, setInputVisible] = useState(false);
     const [inputValue, setInputValue] = useState('');
-    const [editInputIndex, setEditInputIndex] = useState(-1);
-    const [editInputValue, setEditInputValue] = useState('');
     const inputRef = useRef<InputRef>(null);
-    const editInputRef = useRef<InputRef>(null);
 
     useEffect(() => {
         if (inputVisible) {
@@ -17,13 +22,14 @@ const EditTags = () => {
         }
     }, [inputVisible]);
 
-    useEffect(() => {
-        editInputRef.current?.focus();
-    }, [editInputValue]);
+    const getTags = () => tags;
+
+    useImperativeHandle(ref, () => ({
+        getTags,
+    }));
 
     const handleClose = (removedTag: string) => {
-        const newTags = tags.filter((tag) => tag !== removedTag);
-        console.log(newTags);
+        const newTags = tags.filter((tag) => tag.tagValue !== removedTag);
         setTags(newTags);
     };
 
@@ -36,23 +42,21 @@ const EditTags = () => {
     };
 
     const handleInputConfirm = () => {
-        if (inputValue && !tags.includes(inputValue)) {
-            setTags([...tags, inputValue]);
+        let hasExit = false;
+        tags.forEach((item) => {
+            if (item.tagValue === inputValue) {
+                hasExit = true;
+            }
+        });
+
+        if (inputValue && !hasExit) {
+            const newTag = {
+                tagValue: inputValue,
+            };
+            setTags([...tags, newTag]);
         }
         setInputVisible(false);
         setInputValue('');
-    };
-
-    const handleEditInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setEditInputValue(e.target.value);
-    };
-
-    const handleEditInputConfirm = () => {
-        const newTags = [...tags];
-        newTags[editInputIndex] = editInputValue;
-        setTags(newTags);
-        setEditInputIndex(-1);
-        setEditInputValue('');
     };
 
     const tagPlusStyle: React.CSSProperties = {
@@ -61,57 +65,36 @@ const EditTags = () => {
     };
 
     return (
-        <Flex gap='4px 0' wrap>
-            {tags.map<React.ReactNode>((tag, index) => {
-                if (editInputIndex === index) {
-                    return (
-                        <Input
-                            ref={editInputRef}
-                            key={tag}
-                            size='small'
-                            // style={tagInputStyle}
-                            value={editInputValue}
-                            onChange={handleEditInputChange}
-                            onBlur={handleEditInputConfirm}
-                            onPressEnter={handleEditInputConfirm}
-                        />
-                    );
-                }
-                const isLongTag = tag.length > 20;
-                const tagElem = (
-                    <Tag
-                        key={tag}
-                        closable={index !== 0}
-                        style={{ userSelect: 'none' }}
-                        onClose={() => handleClose(tag)}
-                    >
-                        <span
-                            onDoubleClick={(e) => {
-                                if (index !== 0) {
-                                    setEditInputIndex(index);
-                                    setEditInputValue(tag);
-                                    e.preventDefault();
-                                }
-                            }}
-                        >
-                            {isLongTag ? `${tag.slice(0, 20)}...` : tag}
-                        </span>
-                    </Tag>
-                );
-                return isLongTag ? (
-                    <Tooltip title={tag} key={tag}>
-                        {tagElem}
-                    </Tooltip>
-                ) : (
-                    tagElem
-                );
-            })}
+        <Flex gap='4px 0' wrap justify={'flex-start'}>
+            {tags && tags.length
+                ? tags?.map<React.ReactNode>((tag) => {
+                      const isLongTag = tag.tagValue.length > 20;
+                      const tagElem = (
+                          <Tag
+                              key={tag.tagValue}
+                              closable={true}
+                              style={{ userSelect: 'none' }}
+                              onClose={() => handleClose(tag.tagValue)}
+                          >
+                              <span>
+                                  {isLongTag ? `${tag.tagValue.slice(0, 20)}...` : tag.tagValue}
+                              </span>
+                          </Tag>
+                      );
+                      return isLongTag ? (
+                          <Tooltip title={tag.tagValue} key={tag.tagValue}>
+                              {tagElem}
+                          </Tooltip>
+                      ) : (
+                          tagElem
+                      );
+                  })
+                : null}
             {inputVisible ? (
                 <Input
                     ref={inputRef}
                     type='text'
                     size='small'
-                    // style={tagInputStyle}
                     value={inputValue}
                     onChange={handleInputChange}
                     onBlur={handleInputConfirm}
@@ -124,4 +107,4 @@ const EditTags = () => {
     );
 };
 
-export default EditTags;
+export default observer(EditTags, { forwardRef: true });

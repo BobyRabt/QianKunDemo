@@ -74,4 +74,14 @@ export default {
         url: '/api/subCompany/list-level',
         method: 'get',
     },
+    //自定义标签-列表
+    aipQueryTagList: {
+        url: '/api/tag/list',
+        method: 'post',
+    },
+    //自定义标签-保存
+    apiSaveTagrData: {
+        url: '/api/tag/save',
+        method: 'post',
+    },
 };

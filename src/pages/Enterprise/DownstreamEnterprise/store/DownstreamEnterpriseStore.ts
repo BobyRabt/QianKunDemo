@@ -180,4 +180,12 @@ export default class DownstreamEnterpriseStore {
             }
         } catch {}
     });
+
+    deleteEnterpriseById = flow(function* (this: DownstreamEnterpriseStore, param) {
+        try {
+            return yield request('apiDeleteEnterpriseById', param);
+        } catch (error) {
+            console.error(error);
+        }
+    });
 }

@@ -1,18 +1,19 @@
-import { Button, Modal, Table } from 'antd';
+import { message, Modal, Table } from 'antd';
+import classNames from 'classnames';
 import { observer, useLocalObservable } from 'mobx-react-lite';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import EditTags from './components/EditTags';
 import styles from './index.less';
 import CustomizedTagStore from './store/CustomizedTagStore';
 
 const CustomizedTag = observer(() => {
     const store = useLocalObservable(() => new CustomizedTagStore());
-    const { listLoading, queryParams, pageData, addTagModalVisible } = store;
-    const { current, pageSize, total } = queryParams;
-    const formRef = useRef(null); // 表格ref
+    const { listLoading, pageData, addTagModalVisible } = store;
+    const [tags, setTags] = useState([]);
+    const tagRef = useRef(null); // 表格ref
 
     useEffect(() => {
-        // store.fetchListData({});
+        store.fetchListData({});
     }, []);
 
     const columns = [
@@ -28,7 +29,7 @@ const CustomizedTag = observer(() => {
         },
         {
             title: '标签名',
-            dataIndex: '',
+            dataIndex: 'name',
             ellipsis: true,
             width: 200,
             render: (text: any, record: any, index: number) => {
@@ -37,11 +38,18 @@ const CustomizedTag = observer(() => {
         },
         {
             title: '标签值',
-            dataIndex: '',
+            dataIndex: 'tagValues',
             ellipsis: true,
             width: 100,
-            render: (text: any, record: any, index: number) => {
-                return text || '-';
+            render: (text: any, record: any) => {
+                return record.tagValues.map(
+                    (item: { id: number; tagValue: string }, index: number) => (
+                        <span key={item.id}>
+                            {item.tagValue}
+                            {index === record.tagValues?.length - 1 ? '' : '、'}
+                        </span>
+                    ),
+                );
             },
         },
         {
@@ -55,7 +63,7 @@ const CustomizedTag = observer(() => {
                         <span
                             className={styles.distribute}
                             onClick={() => {
-                                // setUserInfo(record);
+                                setTags(record.tagValues);
                                 store.setParams({ addTagModalVisible: true });
                             }}
                         >
@@ -67,44 +75,23 @@ const CustomizedTag = observer(() => {
         },
     ];
 
-    const onPaginationChange = (current: number, pageSize?: number) => {
-        if (pageSize) {
-            store.setParams({ queryParams: Object.assign({}, queryParams, { current, pageSize }) });
+    const handleAddTag = async () => {
+        const tagArr = tagRef?.current?.getTags();
+        const params = {
+            tagId: 1,
+            tagValues: tagArr,
+        };
+        const { code } = await store.saveTagData(params);
+        if (code === 0) {
+            message.success('保存成功');
+            store.setParams({ addTagModalVisible: false });
+            store.fetchListData({});
         }
-    };
-
-    const handleAddTag = () => {
-        // formRef?.current?.form?.validateFields().then(async (res) => {
-        //     const params = {
-        //         realName: res.realName,
-        //         jobNumber: res.jobNumber,
-        //         phone: res.phone,
-        //         portType: 'singer_plus_operator',
-        //         resourceTemplateIdList: res.resourceTemplateIdList,
-        //     };
-        //     const { code } = await store.saveUserData(params);
-        //     if (code === 0) {
-        //         message.success('保存成功');
-        //         store.setParams({ addTagModalVisible: false });
-        //         store.fetchListData({});
-        //     }
-        // });
     };
 
     return (
         <div className={styles.container}>
             <div className={styles.body}>
-                <div className={styles.optBtnWrapper}>
-                    <Button
-                        type='primary'
-                        className={styles.createBtn}
-                        onClick={() => {
-                            store.setParams({ addTagModalVisible: true });
-                        }}
-                    >
-                        新增
-                    </Button>
-                </div>
                 <div className='base-table' style={{ width: '100%' }}>
                     <Table
                         id='promotionExecutionAnalyseTable'
@@ -115,22 +102,13 @@ const CustomizedTag = observer(() => {
                         scroll={{ x: window.innerWidth - 500, y: window.innerHeight - 350 }}
                         columns={columns}
                         dataSource={pageData}
-                        pagination={{
-                            current,
-                            pageSize,
-                            total,
-                            pageSizeOptions: [10, 20, 50, 100, 200],
-                            onChange: onPaginationChange,
-                            showSizeChanger: true,
-                            showTotal: (total) => {
-                                return `共${total}条记录`;
-                            },
-                        }}
+                        pagination={false}
                     />
                 </div>
             </div>
             <Modal
-                className='base-modal'
+                className={classNames('base-modal', styles.modal)}
+                // wrapClassName={styles.container}
                 centered
                 destroyOnClose
                 style={{ height: 600 }}
@@ -141,7 +119,7 @@ const CustomizedTag = observer(() => {
                     store.setParams({ addTagModalVisible: false });
                 }}
             >
-                <EditTags></EditTags>
+                <EditTags ref={tagRef} tags={tags}></EditTags>
             </Modal>
         </div>
     );
