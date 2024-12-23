@@ -84,4 +84,19 @@ export default {
         url: '/api/tag/save',
         method: 'post',
     },
+    // 下游企业-编辑
+    apiUpdateEnterprise: {
+        url: ' /api/subCompany/update',
+        method: 'post',
+    },
+    // 下游企业-删除
+    apiDeleteEnterpriseById: {
+        url: '/api/subCompany/delete',
+        method: 'post',
+    },
+    // 下游企业-省市区列表
+    apiSubCompanyRegionList: {
+        url: '/api/subCompany/list-region',
+        method: 'get',
+    },
 };

@@ -181,6 +181,18 @@ export default class DownstreamEnterpriseStore {
         } catch {}
     });
 
+    // 编辑下游企业
+    updateEnterprise = flow(function* (this: DownstreamEnterpriseStore, param) {
+        try {
+            const { code } = yield request('apiUpdateEnterprise', param);
+            if (code === 0) {
+                message.success('编辑成功');
+                this.queryDownstreamEnterpriseList({});
+            }
+        } catch {}
+    });
+
+    //删除下游企业
     deleteEnterpriseById = flow(function* (this: DownstreamEnterpriseStore, param) {
         try {
             return yield request('apiDeleteEnterpriseById', param);

@@ -196,15 +196,16 @@ const DownstreamEnterprise = observer(() => {
                                     const confirmed = await modal.confirm({
                                         title: '是否确认解绑该企业',
                                     });
-                                    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-                                    confirmed &&
+                                    if (confirmed) {
                                         store.unbindDownstreamEnterprise({ id: record.id });
+                                    }
                                 } else {
                                     const confirmed = await modal.confirm({
                                         title: '是否确认绑定该企业',
                                     });
-                                    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-                                    confirmed && store.bindDownstreamEnterprise({ id: record.id });
+                                    if (confirmed) {
+                                        store.bindDownstreamEnterprise({ id: record.id });
+                                    }
                                 }
                             }}
                         >
@@ -262,47 +263,50 @@ const DownstreamEnterprise = observer(() => {
                 );
             },
         },
-        // {
-        //     title: '操作',
-        //     dataIndex: 'action',
-        //     key: 'action',
-        //     width: 150,
-        //     render: (text, record, index) => {
-        //         return (
-        //             <div className={styles.optWrapper}>
-        //                 <Button className={styles.optBtn} onClick={() => {}}>
-        //                     编辑
-        //                 </Button>
-        //                 <Button
-        //                     className={styles.optBtn}
-        //                     onClick={() => {
-        //                         modal.confirm({
-        //                             title: '是否确认删除该下游企业',
-        //                             content: '',
-        //                             centered: true,
-        //                             okText: '确认',
-        //                             cancelText: '取消',
-        //                             async onOk() {
-        //                                 const { code } = await store.deleteEnterpriseById({
-        //                                     id: record.id,
-        //                                 });
-        //                                 if (code === 0) {
-        //                                     store.queryDownstreamEnterpriseList({});
-        //                                     message.success('删除成功！');
-        //                                 } else {
-        //                                     message.error('删除失败！');
-        //                                 }
-        //                             },
-        //                             onCancel() {},
-        //                         });
-        //                     }}
-        //                 >
-        //                     删除
-        //                 </Button>
-        //             </div>
-        //         );
-        //     },
-        // },
+        {
+            title: '操作',
+            dataIndex: 'action',
+            key: 'action',
+            width: 150,
+            render: (text, record, index) => {
+                return (
+                    <div className={styles.optWrapper}>
+                        <Button className={styles.optBtn} onClick={() => {}}>
+                            编辑
+                        </Button>
+                        <Button
+                            className={
+                                record.bindStatus === 'NO' ? styles.optBtn : styles.disabledBtn
+                            }
+                            disabled={record.bindStatus === 'NO' ? false : true}
+                            onClick={() => {
+                                modal.confirm({
+                                    title: '是否确认删除该下游企业',
+                                    content: '',
+                                    centered: true,
+                                    okText: '确认',
+                                    cancelText: '取消',
+                                    async onOk() {
+                                        const { code } = await store.deleteEnterpriseById({
+                                            id: record.id,
+                                        });
+                                        if (code === 0) {
+                                            store.queryDownstreamEnterpriseList({});
+                                            message.success('删除成功！');
+                                        } else {
+                                            message.error('删除失败！');
+                                        }
+                                    },
+                                    onCancel() {},
+                                });
+                            }}
+                        >
+                            删除
+                        </Button>
+                    </div>
+                );
+            },
+        },
     ];
     if (UserInfoStore.userInfo?.companyType === 'SINGER_GROUP') {
         columns = columns.slice(0, -1);
