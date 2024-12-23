@@ -285,20 +285,20 @@ const DownstreamEnterprise = observer(() => {
                                 setId(record.id);
                                 setModalState('UPDATE');
                                 store.setParams({ addEnterpriseModal: true });
-                                let region = [];
-                                if (record.province) {
-                                    region.push(record.province);
-                                }
-                                if (record.city) {
-                                    region.push(record.city);
-                                }
-                                if (record.district) {
-                                    region.push(record.district);
-                                }
+                                // let region = [];
+                                // if (record.province) {
+                                //     region.push(record.province);
+                                // }
+                                // if (record.city) {
+                                //     region.push(record.city);
+                                // }
+                                // if (record.district) {
+                                //     region.push(record.district);
+                                // }
                                 enpForm.setFieldsValue({
                                     linkman: record.linkman,
                                     linkmanPhone: record.linkmanPhone,
-                                    region: region,
+                                    // region: region,
                                 });
                                 store.querySubCompanyRegionList();
                             }}
@@ -413,9 +413,9 @@ const DownstreamEnterprise = observer(() => {
                     id,
                     linkman: values.linkman,
                     linkmanPhone: values.linkmanPhone,
-                    province: values.region[0],
-                    city: values.region[1],
-                    district: values.region[2],
+                    // province: values.region[0],
+                    // city: values.region[1],
+                    // district: values.region[2],
                 };
                 store.updateEnterprise(param);
             }
@@ -538,7 +538,7 @@ const DownstreamEnterprise = observer(() => {
                     >
                         <Input></Input>
                     </Form.Item>
-                    {modalState === 'UPDATE' && (
+                    {/* {modalState === 'UPDATE' && (
                         <Form.Item
                             label='省市区'
                             name='region'
@@ -550,7 +550,7 @@ const DownstreamEnterprise = observer(() => {
                                 fieldNames={{ label: 'name', value: 'code', children: 'children' }}
                             />
                         </Form.Item>
-                    )}
+                    )} */}
                 </Form>
             </Modal>
             <Modal
