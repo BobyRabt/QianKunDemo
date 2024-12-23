@@ -107,18 +107,28 @@ const EmployeeList = observer(() => {
             width: 150,
             render: (text, record, index) => {
                 return (
-                    <>
-                        <span
-                            className={styles.distribute}
+                    <div className={styles.optWrapper}>
+                        <Button
+                            disabled={record.portType === 'singer_plus_admin'}
+                            className={
+                                record.portType === 'singer_plus_admin'
+                                    ? styles.disabledBtn
+                                    : styles.optBtn
+                            }
                             onClick={() => {
                                 setUserInfo(record);
                                 store.setParams({ addEmployeeModalVisible: true });
                             }}
                         >
                             编辑
-                        </span>
-                        <span
-                            className={styles.distribute}
+                        </Button>
+                        <Button
+                            disabled={record.portType === 'singer_plus_admin'}
+                            className={
+                                record.portType === 'singer_plus_admin'
+                                    ? styles.disabledBtn
+                                    : styles.optBtn
+                            }
                             onClick={() => {
                                 modal.confirm({
                                     title: `是否${record.status === 'ON' ? '停用' : '启用'}该角色`,
@@ -154,8 +164,8 @@ const EmployeeList = observer(() => {
                             }}
                         >
                             {record.status === 'ON' ? '停用' : '启用'}
-                        </span>
-                    </>
+                        </Button>
+                    </div>
                 );
             },
         },
