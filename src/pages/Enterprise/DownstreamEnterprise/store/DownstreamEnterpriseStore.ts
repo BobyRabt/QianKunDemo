@@ -4,6 +4,7 @@ import { action, flow, makeAutoObservable } from 'mobx';
 
 export default class DownstreamEnterpriseStore {
     addEnterpriseModal: boolean = false; //创建下游企业弹窗
+    updateEnterpriseModal: boolean = false; //编辑下游企业弹窗
     synConfigureModal: boolean = false; //采销协同弹窗
     customerModal: boolean = false; //采销协同-客户选择弹窗
     dataSource = [];
@@ -25,6 +26,7 @@ export default class DownstreamEnterpriseStore {
     };
     selectCompId = null; //选择的下游企业id
     importModal: boolean = false; //导入弹窗
+    regionList: [] = []; //省市区列表
 
     constructor() {
         makeAutoObservable(this, {}, { autoBind: true });
@@ -187,15 +189,28 @@ export default class DownstreamEnterpriseStore {
             const { code } = yield request('apiUpdateEnterprise', param);
             if (code === 0) {
                 message.success('编辑成功');
+                this.addEnterpriseModal = false;
                 this.queryDownstreamEnterpriseList({});
             }
         } catch {}
     });
 
-    //删除下游企业
+    // 删除下游企业
     deleteEnterpriseById = flow(function* (this: DownstreamEnterpriseStore, param) {
         try {
             return yield request('apiDeleteEnterpriseById', param);
+        } catch (error) {
+            console.error(error);
+        }
+    });
+
+    // 下游企业省市区
+    querySubCompanyRegionList = flow(function* (this: DownstreamEnterpriseStore) {
+        try {
+            const { code, data } = yield request('apiSubCompanyRegionList', {});
+            if (code === 0 && data) {
+                this.regionList = data;
+            }
         } catch (error) {
             console.error(error);
         }

@@ -2,7 +2,7 @@ import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
 import UserInfoStore from '@/store/UserInfoStore';
 import { QuestionCircleOutlined, SearchOutlined } from '@ant-design/icons';
-import { Button, Form, Input, message, Modal, Select, Table, Tooltip } from 'antd';
+import { Button, Cascader, Form, Input, message, Modal, Select, Table, Tooltip } from 'antd';
 import { cloneDeep, debounce } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -15,6 +15,11 @@ enum BIND_STATUS {
     YES = '已授权',
     NO = '未授权',
     WAIT = '等待授权',
+}
+
+enum MODAL_STATUS {
+    ADD = '新增',
+    UPDATE = '编辑',
 }
 
 const DownstreamEnterprise = observer(() => {
@@ -30,6 +35,7 @@ const DownstreamEnterprise = observer(() => {
         queryParams,
         consumerList,
         warehouseList,
+        regionList,
         downWarehouseId,
         topConsumerId,
         customerQueryParams,
@@ -40,6 +46,9 @@ const DownstreamEnterprise = observer(() => {
     const [modal, contextHolder] = Modal.useModal();
     const [selectCustomerId, setSelectCustomerId] = useState<number>();
     const customersRef = useRef(null); // 客户弹窗ref
+    const [modalState, setModalState] = useState<'ADD' | 'UPDATE'>('ADD');
+    const [id, setId] = useState<number>();
+
     let columns = [
         {
             title: '序号',
@@ -242,7 +251,6 @@ const DownstreamEnterprise = observer(() => {
                                     message.error('请先进行数据授权后重试！');
                                     return;
                                 }
-
                                 store.queryDownstreamWarehouseList({ subCompanyId: record.id });
                                 store.queryDownstreamConsumerList({
                                     subCompanyId: record.id,
@@ -271,7 +279,30 @@ const DownstreamEnterprise = observer(() => {
             render: (text, record, index) => {
                 return (
                     <div className={styles.optWrapper}>
-                        <Button className={styles.optBtn} onClick={() => {}}>
+                        <Button
+                            className={styles.optBtn}
+                            onClick={() => {
+                                setId(record.id);
+                                setModalState('UPDATE');
+                                store.setParams({ addEnterpriseModal: true });
+                                let region = [];
+                                if (record.province) {
+                                    region.push(record.province);
+                                }
+                                if (record.city) {
+                                    region.push(record.city);
+                                }
+                                if (record.district) {
+                                    region.push(record.district);
+                                }
+                                enpForm.setFieldsValue({
+                                    linkman: record.linkman,
+                                    linkmanPhone: record.linkmanPhone,
+                                    region: region,
+                                });
+                                store.querySubCompanyRegionList();
+                            }}
+                        >
                             编辑
                         </Button>
                         <Button
@@ -370,12 +401,24 @@ const DownstreamEnterprise = observer(() => {
 
     const handleCreateDownEnp = () => {
         enpForm.validateFields().then((values) => {
-            const param = {
-                cidName: values.cidName,
-                linkman: values.linkman,
-                linkmanPhone: values.linkmanPhone,
-            };
-            store.addDownstreamEnterprise(param);
+            if (modalState === 'ADD') {
+                const param = {
+                    cidName: values.cidName,
+                    linkman: values.linkman,
+                    linkmanPhone: values.linkmanPhone,
+                };
+                store.addDownstreamEnterprise(param);
+            } else {
+                const param = {
+                    id,
+                    linkman: values.linkman,
+                    linkmanPhone: values.linkmanPhone,
+                    province: values.region[0],
+                    city: values.region[1],
+                    district: values.region[2],
+                };
+                store.updateEnterprise(param);
+            }
         });
     };
 
@@ -420,6 +463,7 @@ const DownstreamEnterprise = observer(() => {
                     type='default'
                     className={styles.createBtn}
                     onClick={() => {
+                        setModalState('ADD');
                         store.setParams({ addEnterpriseModal: true });
                     }}
                 >
@@ -451,11 +495,12 @@ const DownstreamEnterprise = observer(() => {
                 </div>
             </div>
             <Modal
-                title='新建下游企业'
+                title={`${MODAL_STATUS[modalState]}下游企业`}
                 width={650}
                 className='base-modal'
                 centered
                 destroyOnClose
+                forceRender
                 open={addEnterpriseModal}
                 onOk={handleCreateDownEnp}
                 onCancel={() => {
@@ -470,13 +515,15 @@ const DownstreamEnterprise = observer(() => {
                     labelCol={{ span: 6 }}
                     wrapperCol={{ span: 18 }}
                 >
-                    <Form.Item
-                        label='下游企业名称'
-                        name='cidName'
-                        rules={[{ required: true, message: '请填写下游企业名称' }]}
-                    >
-                        <Input></Input>
-                    </Form.Item>
+                    {modalState === 'ADD' && (
+                        <Form.Item
+                            label='下游企业名称'
+                            name='cidName'
+                            rules={[{ required: true, message: '请填写下游企业名称' }]}
+                        >
+                            <Input></Input>
+                        </Form.Item>
+                    )}
                     <Form.Item
                         label='联系人'
                         name='linkman'
@@ -491,6 +538,19 @@ const DownstreamEnterprise = observer(() => {
                     >
                         <Input></Input>
                     </Form.Item>
+                    {modalState === 'UPDATE' && (
+                        <Form.Item
+                            label='省市区'
+                            name='region'
+                            rules={[{ required: true, message: '请选择省市区' }]}
+                        >
+                            <Cascader
+                                changeOnSelect
+                                options={regionList}
+                                fieldNames={{ label: 'name', value: 'code', children: 'children' }}
+                            />
+                        </Form.Item>
+                    )}
                 </Form>
             </Modal>
             <Modal
@@ -543,7 +603,9 @@ const DownstreamEnterprise = observer(() => {
                                     style={{ fontSize: 16, color: '#3333338a' }}
                                     onClick={() => {
                                         const selected = confForm.getFieldValue('topConsumerId');
-                                        selected && setSelectCustomerId(selected);
+                                        if (selected) {
+                                            setSelectCustomerId(selected);
+                                        }
                                         store.setParams({ customerModal: true });
                                     }}
                                 />

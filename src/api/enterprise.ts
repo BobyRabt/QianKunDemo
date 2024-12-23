@@ -86,7 +86,7 @@ export default {
     },
     // 下游企业-编辑
     apiUpdateEnterprise: {
-        url: ' /api/subCompany/update',
+        url: '/api/subCompany/update',
         method: 'post',
     },
     // 下游企业-删除
