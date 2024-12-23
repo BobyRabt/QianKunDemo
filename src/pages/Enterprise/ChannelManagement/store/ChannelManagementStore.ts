@@ -2,8 +2,17 @@ import request from '@/utils/request';
 import { message } from 'antd';
 import { action, flow, makeAutoObservable } from 'mobx';
 
+// 定义渠道数据的类型
+interface Channel {
+    id: number;
+    name: string;
+    sortNum: number | null;
+    parentId: number | null;
+    children?: Channel[];
+}
+
 export default class ChannelManagementStore {
-    dataSource = [];
+    dataSource: Channel[] = [];
     showLowLevelModal: boolean = false; //下级渠道弹窗展示
     tableKey: number = 0; //用来触发树状表格的异步展开
 
@@ -57,10 +66,12 @@ export default class ChannelManagementStore {
     // 删除渠道
     deleteChannel = flow(function* (this: ChannelManagementStore, param) {
         try {
-            const { code } = yield request('apiDeleteChannel', param);
+            const { code, message: msg } = yield request('apiDeleteChannel', param);
             if (code === 0) {
                 message.success('删除成功');
                 this.queryChannelList({});
+            } else {
+                message.error(msg);
             }
         } catch {}
     });

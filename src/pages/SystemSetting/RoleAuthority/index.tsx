@@ -60,14 +60,14 @@ const RoleAuthority = observer(() => {
                                     okText: '确认',
                                     cancelText: '取消',
                                     async onOk() {
-                                        const { code } = await store.deleteRoleById({
+                                        const { code, message: msg } = await store.deleteRoleById({
                                             id: record.id,
                                         });
                                         if (code === 0) {
                                             store.fetchListData();
                                             message.success('删除成功！');
                                         } else {
-                                            message.error('删除失败！');
+                                            message.error(msg);
                                         }
                                     },
                                     onCancel() {},
