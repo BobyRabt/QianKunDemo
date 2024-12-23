@@ -6,6 +6,7 @@ import { Menu, Tabs } from 'antd';
 import SubMenu from 'antd/es/menu/SubMenu';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
+import LoginStore from '../Login/store/LoginStore';
 import styles from './index.less';
 
 type TargetKey = React.MouseEvent | React.KeyboardEvent | string;
@@ -140,7 +141,16 @@ const SubAppHome = () => {
                             <a
                                 target='_blank'
                                 rel='noreferrer'
-                                href={`${SAAS_URL}/saas/auto-login`}
+                                onClick={async () => {
+                                    const { code, data } = await LoginStore.saasAutoLogin();
+                                    if (code === 0 && data) {
+                                        const { ticket, tenantType, tenantId } = data;
+                                        window.open(
+                                            `${SAAS_URL}/saas/auto-login` +
+                                                `?tenantType=${tenantType}&tenantId=${tenantId}&ticket=${ticket}`,
+                                        );
+                                    }
+                                }}
                             >
                                 {data.label}
                             </a>
