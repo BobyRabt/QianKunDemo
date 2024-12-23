@@ -80,7 +80,7 @@ const EmployeeList = observer(() => {
             ellipsis: true,
             width: 200,
             render: (text: any, record: any, index: number) => {
-                return record.resourceTemplateList.map(
+                return record?.resourceTemplateList?.map(
                     (item: { id: Key; templateName: string }) => (
                         <span key={item.id}>{item.templateName}</span>
                     ),

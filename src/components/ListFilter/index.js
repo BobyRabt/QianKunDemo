@@ -1,7 +1,7 @@
 import FilterItem, { FilterType } from '@/components/FilterItem';
 import { ButtonType, FilterItems } from '@/constants/filterConstants';
 import request, { authSphereRequest } from '@/utils/request';
-import { Button, DatePicker, Input, Select, Tag, TreeSelect } from 'antd';
+import { Button, Cascader, DatePicker, Input, Select, Tag, TreeSelect } from 'antd';
 import dayjs from 'dayjs';
 import { cloneDeep, keys } from 'lodash';
 import { observer } from 'mobx-react-lite';
@@ -436,20 +436,10 @@ const ListFilter = (props, ref) => {
                         label: children[configName],
                     }));
             }
-        } else if (open && name === FilterItems.SELECT_TREE) {
+        } else {
             const { code, data } = await request(apiName, params);
             if (code === 0) {
                 curList = data;
-            }
-        } else if (open && name === FilterItems.SELECT_TREE_SINGLE) {
-            const { code, data } = await request(apiName, params);
-            if (code === 0) {
-                // 省市筛选项只有地级市可选
-                if (apiName === 'apiProvinceCityTree' && item?.onlyLeaf) {
-                    curList = data.map((item) => ({ ...item, selectable: false }));
-                } else {
-                    curList = data;
-                }
             }
         }
         filterItems.forEach((item) => {
@@ -863,25 +853,20 @@ const ListFilter = (props, ref) => {
                 }
             />
         ),
-        [FilterItems.SELECT_TREE_SINGLE]: (props) => (
+        [FilterItems.CASCADER]: (props) => (
             <FilterItem
                 label={props.label}
                 value={props.value}
                 type={1}
                 content={
-                    <TreeSelect
-                        showSearch
+                    <Cascader
                         allowClear
                         notFoundContent={null}
+                        changeOnSelect
                         placeholder={props.placeholder}
-                        treeDefaultExpandAll
-                        treeData={props.list}
-                        fieldNames={{ label: 'name', value: 'id', children: 'children' }}
+                        options={props.list}
+                        fieldNames={{ label: 'name', value: 'code', children: 'children' }}
                         onDropdownVisibleChange={(open) => handleVisibleChange(open, props)}
-                        filterTreeNode={(input, option) => {
-                            const filterResult = (option?.name).indexOf(`${input}`) >= 0;
-                            return filterResult;
-                        }}
                         onChange={(value, options) => {
                             handleSelectChange({
                                 name: props.paramName,

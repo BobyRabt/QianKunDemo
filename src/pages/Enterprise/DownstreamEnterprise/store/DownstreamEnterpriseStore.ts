@@ -12,6 +12,7 @@ export default class DownstreamEnterpriseStore {
         current: 1,
         pageSize: 10,
         total: 0,
+        region: [],
     };
     warehouseList: [] = []; //采销协同仓库列表
     consumerList: [] = []; //采销协同客户列表
@@ -43,17 +44,29 @@ export default class DownstreamEnterpriseStore {
     // 获取下游企业列表
     queryDownstreamEnterpriseList = flow(function* (this: DownstreamEnterpriseStore, param) {
         try {
+            const region = {
+                province: this.queryParams.region[0],
+                city: this.queryParams.region[1],
+                district: this.queryParams.region[2],
+            };
             const params = Object.assign(
                 {},
                 this.queryParams,
+                region,
                 { size: this.queryParams.pageSize },
                 param,
             );
+            delete params.region;
             const { code, data } = yield request('apiQueryDownstreamEnterpriseList', params);
             if (code === 0 && data) {
                 const { records, current, size, total } = data;
                 this.dataSource = records;
-                this.queryParams = { current, pageSize: size, total };
+                this.queryParams = {
+                    current,
+                    pageSize: size,
+                    total,
+                    region: this.queryParams.region,
+                };
             }
         } catch {}
     });
