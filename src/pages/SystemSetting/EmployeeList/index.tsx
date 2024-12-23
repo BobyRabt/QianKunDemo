@@ -79,10 +79,13 @@ const EmployeeList = observer(() => {
             dataIndex: 'resourceTemplateList',
             ellipsis: true,
             width: 200,
-            render: (text: any, record: any, index: number) => {
+            render: (text: any, record: any) => {
                 return record?.resourceTemplateList?.map(
-                    (item: { id: Key; templateName: string }) => (
-                        <span key={item.id}>{item.templateName}</span>
+                    (item: { id: Key; templateName: string }, index: number) => (
+                        <span key={item.id}>
+                            {item.templateName}{' '}
+                            {index === record.resourceTemplateList?.length - 1 ? '' : '、'}
+                        </span>
                     ),
                 );
             },

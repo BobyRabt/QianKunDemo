@@ -10,13 +10,14 @@ import { start } from 'qiankun';
 import { authSphereRequest } from '@/utils/request';
 import { Avatar, message, Modal, Popover } from 'antd';
 import { useCallback, useEffect, useState } from 'react';
-import { history, Link, useModel } from 'umi';
+import { history, useModel } from 'umi';
 import styles from './app.less';
 import DropContent from './components/dropContent/index';
 import './overrides-antd.less';
 
 import user_avatar from '@/assets/img/user_avatar.png';
 import { legacyLogicalPropertiesTransformer, StyleProvider } from '@ant-design/cssinjs';
+import Cookies from 'js-cookies';
 import React from 'react';
 import LoginStore from './pages/Login/store/LoginStore';
 import GlobalStore from './store/GlobalStore';
@@ -143,27 +144,6 @@ export const layout: RunTimeLayoutConfig = () => {
         },
         layout: 'top',
         fixedHeader: true,
-        menuItemRender: (menuItemProps, defaultDom) => {
-            if (menuItemProps.name === '云管家') {
-                return (
-                    <a
-                        onClick={async () => {
-                            const { code, data } = await LoginStore.saasAutoLogin();
-                            if (code === 0 && data) {
-                                const { ticket, tenantType, tenantId } = data;
-                                window.open(
-                                    menuItemProps.path +
-                                        `?tenantType=${tenantType}&tenantId=${tenantId}&ticket=${ticket}`,
-                                );
-                            }
-                        }}
-                    >
-                        {defaultDom}
-                    </a>
-                );
-            }
-            return <Link to={menuItemProps.path || ''}>{defaultDom}</Link>;
-        },
         menuHeaderRender: () => {
             return <img style={{ width: 140, height: 25 }} src={titleImg}></img>;
         },
@@ -307,6 +287,11 @@ export const useQiankunStateForSlave = () => {
             const tenant = JSON.parse(tenantCache);
             const userInfo = JSON.parse(userInfoCache);
             const singerMenu = GlobalStore.menuItems?.find((i: any) => i.code === '1004');
+
+            // Cookies.setItem('cid', userInfo.mmsCode);
+            // Cookies.setItem('authorization', authorization);
+            // Cookies.setItem('refreshToken', refreshToken);
+            // Cookies.setItem('tenantType', 'SAAS_50');
 
             setGlobalState(
                 Object.assign(
