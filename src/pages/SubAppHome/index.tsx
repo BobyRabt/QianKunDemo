@@ -185,7 +185,6 @@ const SubAppHome = () => {
                 </Menu>
 
                 <Tabs
-                    destroyInactiveTabPane
                     className={styles.tabs}
                     hideAdd
                     onChange={onTabChange}
