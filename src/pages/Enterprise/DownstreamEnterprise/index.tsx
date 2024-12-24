@@ -2,7 +2,7 @@ import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
 import UserInfoStore from '@/store/UserInfoStore';
 import { QuestionCircleOutlined, SearchOutlined } from '@ant-design/icons';
-import { Button, Cascader, Form, Input, message, Modal, Select, Table, Tooltip } from 'antd';
+import { Button, Form, Input, message, Modal, Select, Table, Tooltip } from 'antd';
 import { cloneDeep, debounce } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -464,6 +464,7 @@ const DownstreamEnterprise = observer(() => {
                     className={styles.createBtn}
                     onClick={() => {
                         setModalState('ADD');
+                        enpForm.resetFields();
                         store.setParams({ addEnterpriseModal: true });
                     }}
                 >
