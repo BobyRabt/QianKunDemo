@@ -17,11 +17,11 @@ enum defaultMenuKey {
 }
 
 enum MenuCode {
-    'home' = '1001',
-    'enterprise' = '1002',
-    'headquarterSaas' = '1003',
-    'singer-pc' = '1004',
-    'systemSetting' = '1005',
+    // 'home' = '1001',
+    'enterprise' = '100000001',
+    'headquarterSaas' = '100000006',
+    'singer-pc' = '100000021',
+    'systemSetting' = '100000036',
 }
 
 class GlobalStore {
@@ -195,6 +195,11 @@ class GlobalStore {
     @action
     setActiveTabKey = (_key: string) => {
         this.activeTabKey = _key;
+    };
+
+    @action
+    setTab = (tabs: Tab[]) => {
+        this.tabs = tabs;
     };
 
     @action

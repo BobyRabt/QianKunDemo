@@ -296,6 +296,7 @@ const DownstreamEnterprise = observer(() => {
                                 //     region.push(record.district);
                                 // }
                                 enpForm.setFieldsValue({
+                                    cidName: record.cidName,
                                     linkman: record.linkman,
                                     linkmanPhone: record.linkmanPhone,
                                     // region: region,
@@ -411,6 +412,7 @@ const DownstreamEnterprise = observer(() => {
             } else {
                 const param = {
                     id,
+                    cidName: values.cidName,
                     linkman: values.linkman,
                     linkmanPhone: values.linkmanPhone,
                     // province: values.region[0],
@@ -516,15 +518,13 @@ const DownstreamEnterprise = observer(() => {
                     labelCol={{ span: 6 }}
                     wrapperCol={{ span: 18 }}
                 >
-                    {modalState === 'ADD' && (
-                        <Form.Item
-                            label='下游企业名称'
-                            name='cidName'
-                            rules={[{ required: true, message: '请填写下游企业名称' }]}
-                        >
-                            <Input></Input>
-                        </Form.Item>
-                    )}
+                    <Form.Item
+                        label='下游企业名称'
+                        name='cidName'
+                        rules={[{ required: true, message: '请填写下游企业名称' }]}
+                    >
+                        <Input></Input>
+                    </Form.Item>
                     <Form.Item
                         label='联系人'
                         name='linkman'

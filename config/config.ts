@@ -34,7 +34,6 @@ export default defineConfig({
             wrappers: ['@/layouts/auth'],
             icon: 'icon-shouye',
             key: 'home',
-            code: '1001',
         },
         {
             name: '企业互联',
@@ -43,7 +42,7 @@ export default defineConfig({
             wrappers: ['@/layouts/auth'],
             icon: 'icon-qiye',
             key: 'enterprise',
-            code: '1002',
+            code: '100000001',
         },
         {
             name: '企业互联授权',
@@ -59,7 +58,7 @@ export default defineConfig({
             wrappers: ['@/layouts/auth'],
             icon: 'icon-yunguanjia',
             key: 'headquarterSaas',
-            code: '1003',
+            code: '100000006',
         },
         {
             name: '营销通',
@@ -71,6 +70,7 @@ export default defineConfig({
             icon: 'icon-yingxiaotong',
             key: 'market-center',
             layout: false,
+            code: '100000007',
         },
         {
             name: '总部舟易',
@@ -78,7 +78,7 @@ export default defineConfig({
             microApp: 'singer-pc',
             icon: 'icon-zhouyi',
             key: 'singer-pc',
-            code: '1004',
+            code: '100000021',
         },
         {
             name: '系统设置',
@@ -87,7 +87,7 @@ export default defineConfig({
             wrappers: ['@/layouts/auth'],
             icon: 'icon-xitongguanli',
             key: 'systemSetting',
-            code: '1005',
+            code: '100000036',
         },
     ],
     fastRefresh: true,

@@ -220,14 +220,14 @@ export const allTabs: Tab[] = [
         isMircoApp: true,
     },
     {
-        label: '规则模版',
+        label: '提成方案',
         key: 'marketCenter/commissionPlan/List',
         menuKey: 'headquarterSaas',
         mircoAppName: 'market-center',
         isMircoApp: true,
     },
     {
-        label: '规则模版新建',
+        label: '提成方案新建',
         key: 'marketCenter/commissionPlan/Add',
         menuKey: 'headquarterSaas',
         mircoAppName: 'market-center',

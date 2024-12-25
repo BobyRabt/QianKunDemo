@@ -129,7 +129,8 @@ const SubAppHome = () => {
 
     const getMenuNodes = (menuList: any[]) => {
         return menuList.map((item) => {
-            const data = JSON.parse(item.extData);
+            const extdata = JSON.parse(item.extData);
+            const data = Object.assign({}, item, extdata);
             if (!item.children) {
                 return (
                     <Menu.Item

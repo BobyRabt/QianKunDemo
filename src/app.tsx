@@ -17,7 +17,6 @@ import './overrides-antd.less';
 
 import user_avatar from '@/assets/img/user_avatar.png';
 import { legacyLogicalPropertiesTransformer, StyleProvider } from '@ant-design/cssinjs';
-import Cookies from 'js-cookies';
 import React from 'react';
 import LoginStore from './pages/Login/store/LoginStore';
 import GlobalStore from './store/GlobalStore';
@@ -106,7 +105,7 @@ const queryMenuList = async (defaultMenuData: any[]) => {
             if (topMenuKey.includes(item.code)) {
                 defaultMenu.push(item);
 
-                if (item.code === '1003') {
+                if (item.code === '100000007') {
                     // 有总部云管家资源时获取营销通环境
                     queryMarketEnv();
                 }
@@ -286,12 +285,7 @@ export const useQiankunStateForSlave = () => {
 
             const tenant = JSON.parse(tenantCache);
             const userInfo = JSON.parse(userInfoCache);
-            const singerMenu = GlobalStore.menuItems?.find((i: any) => i.code === '1004');
-
-            // Cookies.setItem('cid', userInfo.mmsCode);
-            // Cookies.setItem('authorization', authorization);
-            // Cookies.setItem('refreshToken', refreshToken);
-            // Cookies.setItem('tenantType', 'SAAS_50');
+            const singerMenu = GlobalStore.menuItems?.find((i: any) => i.code === '100000021');
 
             setGlobalState(
                 Object.assign(
@@ -325,6 +319,7 @@ export const useQiankunStateForSlave = () => {
             Storage.remove('sourceList');
             UserInfoStore.setUserInfo(null);
             UserInfoStore.setTenant(null);
+            GlobalStore.setTab([]);
             history.replace('/login');
         });
         handlerUserInfo();
