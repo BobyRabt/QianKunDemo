@@ -162,7 +162,7 @@ const SubAppHome = () => {
                 );
             } else {
                 return (
-                    <SubMenu key={data.key} icon={<IconFont type={data.icon} />} title={data.label}>
+                    <SubMenu key={data.key} icon={<IconFont type={data.icon} />} title={data.name}>
                         {getMenuNodes(item.children)}
                     </SubMenu>
                 );

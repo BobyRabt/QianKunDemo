@@ -188,8 +188,8 @@ const DownstreamEnterprise = observer(() => {
                     </Tooltip>
                 </span>
             ),
-            dataIndex: '',
-            key: '',
+            dataIndex: '数据授权',
+            key: 'dataAuthorization',
             width: 90,
             render: (_text, record, _index) => {
                 return (
@@ -238,8 +238,8 @@ const DownstreamEnterprise = observer(() => {
                     </Tooltip>
                 </span>
             ),
-            dataIndex: '',
-            key: '',
+            dataIndex: '采销协同',
+            key: 'synergistic',
             width: 90,
             render: (_text, record, _index) => {
                 return (
@@ -341,7 +341,7 @@ const DownstreamEnterprise = observer(() => {
         },
     ];
     if (UserInfoStore.userInfo?.companyType === 'SINGER_GROUP') {
-        columns = columns.slice(0, -1);
+        columns = columns.filter((item) => item.key !== 'synergistic');
     }
 
     const btnGroupConfig = {
