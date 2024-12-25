@@ -41,13 +41,14 @@
 
     .menus {
         width: 200px;
+        height: calc(100vh - 56px);
         flex-shrink: 0;
         z-index: 9;
+        overflow-y: auto;
 
         :global(.ant-menu-item) {
             margin-top: 16px !important;
             margin-bottom: 16px !important;
-            // width: calc(100% - 35px) !important;
             font-size: 12px;
         }
 

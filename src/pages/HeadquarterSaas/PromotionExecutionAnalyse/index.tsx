@@ -20,7 +20,7 @@ const PromotionExecutionAnalyse = observer(() => {
             beginDate: dayjs().startOf('month').format('YYYY-MM-DD'),
             endDate: dayjs().format('YYYY-MM-DD'),
         };
-        // store.setQueryParams(Object.assign({}, queryParams, params));
+        store.setQueryParams(Object.assign({}, queryParams, params));
     }, []);
 
     const btnGroupConfig = {

@@ -35,7 +35,7 @@ const DownstreamEnterprise = observer(() => {
         queryParams,
         consumerList,
         warehouseList,
-        regionList,
+        // regionList,
         downWarehouseId,
         topConsumerId,
         customerQueryParams,

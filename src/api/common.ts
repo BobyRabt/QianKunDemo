@@ -53,6 +53,9 @@ export default {
     apiSubCompanyList: {
         url: '/api/dict/sub-company-list',
         method: 'post',
-        mock: false,
+    },
+    apiQueryIndicatorListByType: {
+        url: '/api/indicator/page',
+        method: 'post',
     },
 };

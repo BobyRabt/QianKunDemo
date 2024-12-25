@@ -1,4 +1,4 @@
-import singerRequest from '@/utils/request';
+import { request } from '@/utils/request';
 import { message } from 'antd';
 import { action, flow, makeAutoObservable } from 'mobx';
 
@@ -82,7 +82,7 @@ export default class promotionExecutionAnalyseStore {
                 showType: 'fact',
             };
 
-            const { code, data } = yield singerRequest('apiQueryIndicatorListByType', params);
+            const { code, data } = yield request('apiQueryIndicatorListByType', params);
             if (code === 0 && data) {
                 const { records, current, size, total } = data;
                 this.pageData = records;
@@ -100,7 +100,7 @@ export default class promotionExecutionAnalyseStore {
 
     updatePromotionList = flow(function* (this: promotionExecutionAnalyseStore) {
         try {
-            const { code, data } = yield singerRequest('apiUpdatePromotionList', {});
+            const { code, data } = yield request('apiUpdatePromotionList', {});
             if (code === 0 && data) {
                 this.taskId = data;
                 this.pollFlag = true;
@@ -125,7 +125,7 @@ export default class promotionExecutionAnalyseStore {
     //查询刷新的轮询结果
     queryPollResult = flow(function* (this: promotionExecutionAnalyseStore) {
         try {
-            const { code, data } = yield singerRequest('apiQueryPollResult', {
+            const { code, data } = yield request('apiQueryPollResult', {
                 taskId: this.taskId,
             });
             if (code === 0 && data) {
