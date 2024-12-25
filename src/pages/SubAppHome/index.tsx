@@ -136,7 +136,7 @@ const SubAppHome = () => {
                     <Menu.Item
                         key={data.key}
                         icon={<IconFont type={data.icon} />}
-                        title={data.label}
+                        title={data.name}
                     >
                         {data.key === 'saas' ? (
                             <a
@@ -153,10 +153,10 @@ const SubAppHome = () => {
                                     }
                                 }}
                             >
-                                {data.label}
+                                {data.name}
                             </a>
                         ) : (
-                            <span>{data.label}</span>
+                            <span>{data.name}</span>
                         )}
                     </Menu.Item>
                 );

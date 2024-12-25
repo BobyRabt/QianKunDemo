@@ -29,7 +29,7 @@ export const allTabs: Tab[] = [
         menuKey: 'enterprise',
     },
     {
-        label: '自定义标签',
+        label: '标签管理',
         key: 'CustomizedTag',
         component: CustomizedTag,
         menuKey: 'enterprise',
