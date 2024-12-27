@@ -105,7 +105,7 @@ const queryMenuList = async (defaultMenuData: any[]) => {
             if (topMenuKey.includes(item.code)) {
                 defaultMenu.push(item);
 
-                if (item.code === '100000007') {
+                if (item.code === '100000006') {
                     // 有总部云管家资源时获取营销通环境
                     queryMarketEnv();
                 }
