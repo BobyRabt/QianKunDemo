@@ -134,7 +134,7 @@ const EmployeeList = observer(() => {
                             }
                             onClick={() => {
                                 modal.confirm({
-                                    title: `是否${record.status === 'ON' ? '停用' : '启用'}该角色`,
+                                    title: `是否${record.status === 'ON' ? '停用' : '启用'}该用户`,
                                     content: '',
                                     centered: true,
                                     okText: '确认',
@@ -145,20 +145,20 @@ const EmployeeList = observer(() => {
                                                 id: record.id,
                                             });
                                             if (code === 0) {
-                                                message.success('停用该角色成功！');
+                                                message.success('停用该用户成功！');
                                                 store.fetchListData({});
                                             } else {
-                                                message.error('停用该角色失败，请重试！');
+                                                message.error('停用该用户失败，请重试！');
                                             }
                                         } else {
                                             const { code } = await store.enableUser({
                                                 id: record.id,
                                             });
                                             if (code === 0) {
-                                                message.success('启用该角色成功！');
+                                                message.success('启用该用户成功！');
                                                 store.fetchListData({});
                                             } else {
-                                                message.error('启用该角色失败，请重试！');
+                                                message.error('启用该用户失败，请重试！');
                                             }
                                         }
                                     },
