@@ -99,4 +99,10 @@ export default {
         url: '/api/subCompany/list-region',
         method: 'get',
     },
+    //刷新促销活动档案
+    apiUpdatePromotionList: {
+        url: '/api/doc/refresh/sg-promotion',
+        method: 'post',
+        mock: false,
+    },
 };
