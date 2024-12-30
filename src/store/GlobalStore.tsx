@@ -76,15 +76,15 @@ class GlobalStore {
             return '';
         }
         //根据资源类型区分默认菜单项
-        const menus = this.menuItems?.filter((i: any) => i?.code === MenuCode[this.curMenuKey]);
-        if (menus && menus.length > 0) {
-            const subMenus = menus[0]?.children;
-            if (subMenus && subMenus.length > 0) {
-                const curMenuData = JSON.parse(subMenus[0].extData);
-                const curMenuKey = curMenuData.key || '';
-                return curMenuKey;
-            }
-        }
+        // const menus = this.menuItems?.filter((i: any) => i?.code === MenuCode[this.curMenuKey]);
+        // if (menus && menus.length > 0) {
+        //     const subMenus = menus[0]?.children;
+        //     if (subMenus && subMenus.length > 0) {
+        //         const curMenuData = JSON.parse(subMenus[0].extData);
+        //         const curMenuKey = curMenuData.key || '';
+        //         return curMenuKey;
+        //     }
+        // }
         return '';
     };
     @action
