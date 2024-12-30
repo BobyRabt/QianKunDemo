@@ -348,7 +348,8 @@ const DownstreamEnterprise = observer(() => {
         [ButtonType.QUERY]: {
             callback: {
                 onClick: (params: any) => {
-                    store.setParams({ queryParams: params });
+                    const param = Object.assign({}, queryParams, params);
+                    store.setParams({ queryParams: param });
                     store.queryDownstreamEnterpriseList({});
                 },
             },

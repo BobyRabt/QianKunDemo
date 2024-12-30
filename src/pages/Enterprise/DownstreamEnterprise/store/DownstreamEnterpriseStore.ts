@@ -2,6 +2,16 @@ import request from '@/utils/request';
 import { message } from 'antd';
 import { action, flow, makeAutoObservable } from 'mobx';
 
+interface QueryParams {
+    current: number;
+    pageSize: number;
+    total: number;
+    region: string[];
+    province?: string;
+    city?: string;
+    district?: string;
+}
+
 export default class DownstreamEnterpriseStore {
     addEnterpriseModal: boolean = false; //创建下游企业弹窗
     updateEnterpriseModal: boolean = false; //编辑下游企业弹窗
@@ -42,21 +52,16 @@ export default class DownstreamEnterpriseStore {
     };
 
     // 获取下游企业列表
-    queryDownstreamEnterpriseList = flow(function* (this: DownstreamEnterpriseStore, param) {
+    queryDownstreamEnterpriseList = flow(function* (this: DownstreamEnterpriseStore) {
         try {
-            const region = {
-                province: this.queryParams.region[0],
-                city: this.queryParams.region[1],
-                district: this.queryParams.region[2],
-            };
-            const params = Object.assign(
-                {},
-                this.queryParams,
-                region,
-                { size: this.queryParams.pageSize },
-                param,
-            );
-            delete params.region;
+            let params: QueryParams = Object.assign({}, this.queryParams, {
+                size: this.queryParams.pageSize,
+            });
+            if (this.queryParams?.region?.length > 0) {
+                params.province = this.queryParams.region[0] || '';
+                params.city = this.queryParams.region[1] || '';
+                params.district = this.queryParams.region[2] || '';
+            }
             const { code, data } = yield request('apiQueryDownstreamEnterpriseList', params);
             if (code === 0 && data) {
                 const { records, current, size, total } = data;
