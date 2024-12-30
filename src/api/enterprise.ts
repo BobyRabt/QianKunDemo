@@ -110,4 +110,9 @@ export default {
         method: 'post',
         mock: false,
     },
+    //促销活动列表
+    apiQueryPromotionList: {
+        url: '/api/dict/sg-promotion-list',
+        method: 'post',
+    },
 };
