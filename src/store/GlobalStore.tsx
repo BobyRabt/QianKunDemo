@@ -45,19 +45,13 @@ class GlobalStore {
     getDefaultTabs = () => {
         let filterTabs = this.tabs.filter((i: any) => i?.menuKey === this.curMenuKey);
         if (filterTabs && filterTabs.length === 0) {
-            filterTabs = [this.buildTab(this.getDefaultMenuKey(), {})!!];
-            this.tabs = [...this.tabs, ...filterTabs];
             // 营销通的第一个子应用实例为占位符，用来控制第一个实例不被销毁
-            // if (this.curMenuKey === 'headquarterSaas') {
-            //     const firstTab = this.buildTab('marketCenter/promotion/list');
-            //     if (firstTab) {
-            //         this.tabs.push(firstTab);
-            //         filterTabs.push(firstTab);
-            //         this.activeTabKey = 'marketCenter/promotion/list';
-            //         this.activeMenuKey = 'marketCenter/promotion/list';
-            //     }
-            //     console.log('filterTabs', firstTab);
-            // }
+            if (this.curMenuKey === 'headquarterSaas') {
+                filterTabs = [this.buildTab('hiddenTab', {})!!];
+            } else {
+                filterTabs = [this.buildTab(this.getDefaultMenuKey(), {})!!];
+            }
+            this.tabs = [...this.tabs, ...filterTabs];
         } else {
             this.activeTabKey = filterTabs[filterTabs.length - 1].key;
             this.activeMenuKey = filterTabs[filterTabs.length - 1].key;
