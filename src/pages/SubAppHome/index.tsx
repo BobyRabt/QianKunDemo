@@ -111,16 +111,16 @@ const SubAppHome = () => {
         if (action === 'add') {
             // 暂时edit只会有remove，add是通过menu菜单触发的
         } else {
-            const targetIndex = tabs.findIndex((i) => i?.key === targetKey);
             const newPanes = tabs
                 .filter((i) => i !== undefined)
                 .filter((i) => i?.key !== targetKey);
             if (newPanes.length && targetKey === activeTabKey) {
-                const { key } =
-                    newPanes[targetIndex === newPanes.length ? targetIndex - 1 : targetIndex];
-                setActiveTabKey(key);
-                if (GlobalStore.isTabWithMenu(key)) {
-                    setActiveMenuKey(key);
+                const curTab = newPanes[newPanes.length - 1];
+                if (curTab) {
+                    setActiveTabKey(curTab.key);
+                    if (GlobalStore.isTabWithMenu(curTab.key)) {
+                        setActiveMenuKey(curTab.key);
+                    }
                 }
             }
             GlobalStore.removeTab(targetKey as string);
