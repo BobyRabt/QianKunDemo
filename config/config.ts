@@ -1,12 +1,12 @@
 import { defineConfig } from '@umijs/max';
 
 export default defineConfig({
-    title: '总部运营中心',
+    title: '集团运营中心',
     model: {},
     initialState: {},
     request: {},
     layout: {
-        title: '总部运营中心',
+        title: '集团运营中心',
         locale: false, // 默认开启，如无需菜单国际化可关闭
     },
     qiankun: {
@@ -52,7 +52,7 @@ export default defineConfig({
             layout: false,
         },
         {
-            name: '总部云管家',
+            name: '集团云管家',
             path: '/headquarterSaas',
             component: './SubAppHome',
             wrappers: ['@/layouts/auth'],
@@ -73,7 +73,7 @@ export default defineConfig({
             code: '100000007',
         },
         {
-            name: '总部舟易',
+            name: '集团舟易',
             path: '/singer-pc/*',
             microApp: 'singer-pc',
             icon: 'icon-zhouyi',

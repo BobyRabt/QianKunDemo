@@ -39,7 +39,7 @@ export default {
         url: '/auth/auto-login',
         method: 'post',
     },
-    // 获取总部运营平台资源列表
+    // 获取集团运营平台资源列表
     apiQueryResourceList: {
         url: '/api/resource/list',
         method: 'post',

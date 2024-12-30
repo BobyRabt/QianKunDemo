@@ -42,7 +42,7 @@ export const qiankun = {
         {
             name: 'singer-pc',
             entry: `${BASE_URL}/singer-pc/`,
-            // entry: 'http://10.10.41.36:8002/singer-pc/',
+            // entry: 'http://10.10.42.71:8002/singer-pc/',
         },
         {
             name: 'market-center',
@@ -92,7 +92,7 @@ const queryMarketEnv = async () => {
     // Cookies.setItem('env', data ?? 'stable');
 };
 
-// 获取总部运营中心的资源列表
+// 获取集团运营中心的资源列表
 const queryMenuList = async (defaultMenuData: any[]) => {
     let defaultMenu: any[] = [];
 
@@ -106,7 +106,7 @@ const queryMenuList = async (defaultMenuData: any[]) => {
                 defaultMenu.push(item);
 
                 if (item.code === '100000006') {
-                    // 有总部云管家资源时获取营销通环境
+                    // 有集团云管家资源时获取营销通环境
                     queryMarketEnv();
                 }
             }
