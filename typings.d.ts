@@ -79,7 +79,7 @@ type MenuData = {
     level: number; //层级，1为根节点
     chose: boolean;
     parentId: number | undefined | null; //父级id，为空表示根节点
-    extData: string; //JSON字符串，'{"key":"headquarterReport","label":"总部报表","icon":"icon-zongbubaobiao","resourceKey":"headquarterSaas"}'
+    extData: string; //JSON字符串，'{"key":"headquarterReport","label":"集团报表","icon":"icon-zongbubaobiao","resourceKey":"headquarterSaas"}'
     children: MenuData[] | undefined | null; //子节点
 };
 
