@@ -105,4 +105,9 @@ export default {
         method: 'post',
         mock: false,
     },
+    apiQueryPollResult: {
+        url: '/api/doc/refresh/task-status',
+        method: 'post',
+        mock: false,
+    },
 };
