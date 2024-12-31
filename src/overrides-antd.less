@@ -1,4 +1,4 @@
-//总部运营平台的override文件不要随意改antd的样式，可能会影响子应用
+//集团运营平台的override文件不要随意改antd的样式，可能会影响子应用
 .ant-layout {
     height: 100vh;
 }
@@ -305,6 +305,7 @@
         flex-direction: column !important;
         justify-content: center !important;
         align-items: center !important;
+        padding: 16px !important;
     }
 
     .ant-modal-footer {
@@ -352,6 +353,26 @@
     .ant-input-outlined {
         border-radius: 2px;
     }
+
+    .ant-input {
+        font-size: 12px;
+    }
+
+    .ant-select-multiple .ant-select-selection-overflow .ant-select-selection-item-content {
+        font-size: 12px;
+    }
+
+    .ant-form-item .ant-form-item-explain-error {
+        font-size: 12px;
+    }
+
+    .ant-cascader-dropdown.ant-select-dropdown {
+        font-size: 12px;
+    }
+}
+
+.ant-cascader-dropdown.ant-select-dropdown {
+    font-size: 12px;
 }
 
 .ant-modal-confirm .ant-modal-content {
@@ -598,4 +619,8 @@
 
 .ant-menu-horizontal:not(.ant-menu-dark) > .ant-menu-item {
     padding: 0 16px !important;
+}
+
+.ant-pro-top-nav-header-main-left {
+    cursor: pointer;
 }

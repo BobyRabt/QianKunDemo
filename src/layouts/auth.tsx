@@ -3,6 +3,8 @@ import { listen } from '@/utils/event';
 import * as Storage from '@/utils/storage';
 import { useEffect } from 'react';
 import { history, Outlet } from 'umi';
+import LoginStore from '@/pages/Login/store/LoginStore';
+import GlobalStore from '@/store/GlobalStore';
 
 export default () => {
     if (!UserInfoStore.tenant) {
@@ -26,8 +28,11 @@ export default () => {
             Storage.remove('userInfo');
             UserInfoStore.setUserInfo(null);
             UserInfoStore.setTenant(null);
+            GlobalStore.setTab([]);
             history.replace('/login');
         });
+
+        LoginStore.getUserInfo();
 
         const cacheToken = Storage.load('authorization');
         const refreshToken = Storage.load('refreshToken');

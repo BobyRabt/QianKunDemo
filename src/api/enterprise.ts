@@ -74,4 +74,45 @@ export default {
         url: '/api/subCompany/list-level',
         method: 'get',
     },
+    //自定义标签-列表
+    aipQueryTagList: {
+        url: '/api/tag/list',
+        method: 'post',
+    },
+    //自定义标签-保存
+    apiSaveTagrData: {
+        url: '/api/tag/save',
+        method: 'post',
+    },
+    // 下游企业-编辑
+    apiUpdateEnterprise: {
+        url: '/api/subCompany/update',
+        method: 'post',
+    },
+    // 下游企业-删除
+    apiDeleteEnterpriseById: {
+        url: '/api/subCompany/delete',
+        method: 'post',
+    },
+    // 下游企业-省市区列表
+    apiSubCompanyRegionList: {
+        url: '/api/subCompany/list-region',
+        method: 'get',
+    },
+    //刷新促销活动档案
+    apiUpdatePromotionList: {
+        url: '/api/doc/refresh/sg-promotion',
+        method: 'post',
+        mock: false,
+    },
+    apiQueryPollResult: {
+        url: '/api/doc/refresh/task-status',
+        method: 'post',
+        mock: false,
+    },
+    //促销活动列表
+    apiQueryPromotionList: {
+        url: '/api/dict/sg-promotion-list',
+        method: 'post',
+    },
 };

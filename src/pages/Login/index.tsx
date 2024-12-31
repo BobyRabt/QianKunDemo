@@ -1,5 +1,4 @@
 import login_logo from '@/assets/img/login_logo.png';
-import { emit } from '@/utils/event';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import { Button, Checkbox, Form, Input, message } from 'antd';
 import { observer } from 'mobx-react-lite';
@@ -87,7 +86,6 @@ const Login = observer(() => {
                             if (tenants?.length) {
                                 LoginStore.getUserInfo((userInfo: UserInfo | null) => {
                                     if (userInfo) {
-                                        emit('updateUserInfo', userInfo);
                                         setTimeout(() => {
                                             history.replace({
                                                 pathname: '/home',
@@ -119,7 +117,7 @@ const Login = observer(() => {
                     <div className={styles.loginContainer}>
                         <div className={styles.loginForm}>
                             <div className={styles.title}>您好</div>
-                            <div className={styles.title}>欢迎登录总部运营中心</div>
+                            <div className={styles.title}>欢迎登录集团运营中心</div>
                             <Form.Item
                                 label=''
                                 name='phone'

@@ -2,6 +2,7 @@ import UserInfoStore from '@/store/UserInfoStore';
 import request, { authSphereRequest, saasRequest } from '@/utils/request';
 import * as Storage from '@/utils/storage';
 import { message } from 'antd';
+import { emit } from '@/utils/event';
 import { flow, makeAutoObservable, runInAction } from 'mobx';
 
 class LoginStore {
@@ -115,12 +116,13 @@ class LoginStore {
         }
     });
 
-    getUserInfo = flow(function* (this: LoginStore, callback: (info: UserInfo | null) => void) {
+    getUserInfo = flow(function* (this: LoginStore, callback?: (info: UserInfo | null) => void) {
         try {
             const { code, data } = yield request('getSingerPlusUserInfo', {});
             if (code === 0) {
                 Storage.save('userInfo', JSON.stringify(data));
                 UserInfoStore.setUserInfo(data);
+                emit('updateUserInfo');
                 callback?.(data);
             } else {
                 callback?.(null);

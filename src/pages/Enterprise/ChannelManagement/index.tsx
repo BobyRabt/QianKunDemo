@@ -208,7 +208,6 @@ const ChannelManagement = observer(() => {
                                             curId,
                                             dataSource,
                                         );
-                                        console.log('isSelectedSelf: ', isSelectedSelf);
                                         if (optType === 'update' && isSelectedSelf) {
                                             return Promise.reject('不能选择自身及以下作为父类');
                                         }

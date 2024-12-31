@@ -39,7 +39,7 @@ export default {
         url: '/auth/auto-login',
         method: 'post',
     },
-    // 获取总部运营平台资源列表
+    // 获取集团运营平台资源列表
     apiQueryResourceList: {
         url: '/api/resource/list',
         method: 'post',
@@ -48,5 +48,14 @@ export default {
     apiQuerySaasMarketEnv: {
         url: '/saas/pro/common/get-system-time',
         method: 'get',
+    },
+    //子公司列表
+    apiSubCompanyList: {
+        url: '/api/dict/sub-company-list',
+        method: 'post',
+    },
+    apiQueryIndicatorListByType: {
+        url: '/api/indicator/page',
+        method: 'post',
     },
 };

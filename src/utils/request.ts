@@ -201,15 +201,16 @@ export const createAxios = (config: AxiosRequestConfig = {}, authKey = 'authoriz
                                 return Promise.reject(error);
                             }
                             const retryTokenRequest = new Promise((resolve) => {
+                                const copyHeader = { ...requestHeader };
+                                delete copyHeader.authorization;
                                 subscriber.push(() => {
-                                    // console.log(`## 重发请求 baseUrl=${requestBaseUrl}, url=${requestUrl}, requestHeader=${JSON.stringify(requestHeader)}, data=${JSON.stringify(requestData)}, params=${JSON.stringify(requestParams)}, method=${requestMethod}`);
                                     resolve(
                                         getRequest(requestBaseUrl)(
                                             requestUrl,
                                             requestMethod === 'post'
                                                 ? JSON.parse(requestData)
                                                 : requestParams,
-                                            requestHeader,
+                                            copyHeader,
                                             requestMethod,
                                         ),
                                     );

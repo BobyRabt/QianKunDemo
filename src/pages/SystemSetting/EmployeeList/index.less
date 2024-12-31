@@ -1,0 +1,81 @@
+.container {
+    margin: 16px;
+
+    .body {
+        background-color: #fff;
+
+        .optBtnWrapper {
+            display: flex;
+            justify-content: flex-end;
+            background-color: #f9f9f9;
+            border-left: 1px solid #d8dae2;
+            border-top: 1px solid #d8dae2;
+            border-right: 1px solid #d8dae2;
+            padding: 7px 10px 7px 20px;
+
+            .createBtn {
+                height: 26px;
+                font-size: 12px;
+                border-radius: 2px;
+                background: #3bc497;
+                border-color: #3bc497;
+                color: #fff;
+
+                &:hover {
+                    background: #ffffff;
+                    border-color: #3bc497;
+                    color: #3bc497;
+                }
+            }
+        }
+
+        .optWrapper {
+            display: flex;
+            gap: 15px;
+
+            .optBtn {
+                font-size: 12px;
+                border: none;
+                padding: 2px !important;
+                color: #1777ff;
+                background: transparent;
+                box-shadow: none;
+
+                &:hover {
+                    cursor: pointer;
+                    background: transparent;
+                    box-shadow: none;
+                }
+            }
+
+            .disabledBtn {
+                font-size: 12px;
+                border: none;
+                padding: 2px !important;
+                color: gray;
+                background: transparent;
+                box-shadow: none;
+
+                &:hover {
+                    background: transparent;
+                    box-shadow: none;
+                }
+            }
+        }
+
+        .distribute {
+            color: #1876ff;
+            font-size: 12px;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+
+        .statusOn {
+            color: #4bca80;
+        }
+
+        .statusOff {
+            color: #fa4b40;
+        }
+    }
+}

@@ -4,6 +4,7 @@ import { defineConfig } from 'umi';
 const serverUrl = 'https://test4-portal.sobeter.com/';
 
 export default defineConfig({
+    devtool: 'source-map',
     define: {
         env: 'test',
         BASE_URL: 'https://test4-singer-plus.sobeter.com',
@@ -12,70 +13,20 @@ export default defineConfig({
         SAAS_URL: 'https://test4-portal.sobeter.com',
         MARKET_URL: 'https://test4-market-center.sobeter.com/market-center/',
     },
-    routes: [
-        {
-            path: '/',
-            redirect: '/home',
-        },
-        {
-            name: '登录',
-            path: '/login',
-            component: './Login',
-            layout: false,
-        },
-        {
-            name: '首页',
-            path: '/home',
-            component: './Home',
-            wrappers: ['@/layouts/auth'],
-            icon: 'icon-shouye',
-            key: 'home',
-        },
-        {
-            name: '企业互联',
-            path: '/enterprise',
-            component: './Enterprise',
-            wrappers: ['@/layouts/auth'],
-            icon: 'icon-qiye',
-            key: 'enterprise',
-        },
-        {
-            name: '企业互联授权',
-            path: '/enterpriseAuth',
-            component: './Enterprise/DownstreamEnterprise/EnterpriseAuth',
-            icon: 'icon-qiye',
-            layout: false,
-        },
-        {
-            name: '云管家',
-            path: 'https://test4-portal.sobeter.com/saas/auto-login',
-            target: '_blank', // 新页面打开
-            icon: 'icon-yunguanjia',
-            key: 'saas',
-        },
-        {
-            name: '营销通',
-            path: '/market-center/*',
-            microApp: 'market-center',
-            icon: 'icon-yingxiaotong',
-            key: 'market-center',
-        },
-        {
-            name: '舟谱易商',
-            path: '/singer-pc/*',
-            microApp: 'singer-pc',
-            icon: 'icon-zhouyi',
-            key: 'singer-pc/home',
-        },
-    ],
     proxy: {
+        '/market-center/': {
+            target: 'http://10.10.42.71:8000',
+            changeOrigin: true,
+            secure: false,
+            pathRewrite: { '^/market-center/': '/market-center/' },
+        },
         '/saas': {
             target: serverUrl,
             changeOrigin: true,
             secure: false,
         },
         '/saas/erpweb/': {
-            target: 'http://localhost:8000',
+            target: serverUrl,
             changeOrigin: true,
             secure: false,
             pathRewrite: { '^/saas/erpweb/': '' },

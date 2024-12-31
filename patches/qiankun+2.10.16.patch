@@ -1,0 +1,39 @@
+diff --git a/node_modules/qiankun/dist/index.umd.js b/node_modules/qiankun/dist/index.umd.js
+index 99812ff..1d6e1b2 100644
+--- a/node_modules/qiankun/dist/index.umd.js
++++ b/node_modules/qiankun/dist/index.umd.js
+@@ -9086,7 +9086,7 @@
+ 	  var container = 'container' in app ? app.container : undefined;
+ 	  // Must compute the container xpath at beginning to keep it consist around app running
+ 	  // If we compute it every time, the container dom structure most probably been changed and result in a different xpath value
+-	  var containerXPath = getContainerXPath(container);
++	  var containerXPath = getContainerXPath(container) + props.page;
+ 	  var appContainerXPathKey = "".concat(name, "-").concat(containerXPath);
+ 	  var microApp;
+ 	  var wrapParcelConfigForRemount = function wrapParcelConfigForRemount(config) {
+diff --git a/node_modules/qiankun/es/apis.js b/node_modules/qiankun/es/apis.js
+index 9677738..3ddf262 100644
+--- a/node_modules/qiankun/es/apis.js
++++ b/node_modules/qiankun/es/apis.js
+@@ -132,7 +132,7 @@ export function loadMicroApp(app, configuration, lifeCycles) {
+   var container = 'container' in app ? app.container : undefined;
+   // Must compute the container xpath at beginning to keep it consist around app running
+   // If we compute it every time, the container dom structure most probably been changed and result in a different xpath value
+-  var containerXPath = getContainerXPath(container);
++  var containerXPath = getContainerXPath(container) + props.page;
+   var appContainerXPathKey = "".concat(name, "-").concat(containerXPath);
+   var microApp;
+   var wrapParcelConfigForRemount = function wrapParcelConfigForRemount(config) {
+diff --git a/node_modules/qiankun/lib/apis.js b/node_modules/qiankun/lib/apis.js
+index 51b874a..2849715 100644
+--- a/node_modules/qiankun/lib/apis.js
++++ b/node_modules/qiankun/lib/apis.js
+@@ -142,7 +142,7 @@ function loadMicroApp(app, configuration, lifeCycles) {
+   var container = 'container' in app ? app.container : undefined;
+   // Must compute the container xpath at beginning to keep it consist around app running
+   // If we compute it every time, the container dom structure most probably been changed and result in a different xpath value
+-  var containerXPath = (0, _utils.getContainerXPath)(container);
++  var containerXPath = (0, _utils.getContainerXPath)(container) + props.page;
+   var appContainerXPathKey = "".concat(name, "-").concat(containerXPath);
+   var microApp;
+   var wrapParcelConfigForRemount = function wrapParcelConfigForRemount(config) {

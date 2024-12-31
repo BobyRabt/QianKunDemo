@@ -5,38 +5,36 @@ import * as Session from '@/utils/session';
 import * as Storage from '@/utils/storage';
 import { DownOutlined, ExclamationCircleFilled, UserOutlined } from '@ant-design/icons';
 import { RunTimeLayoutConfig } from '@umijs/max';
+import { start } from 'qiankun';
 
 import { authSphereRequest } from '@/utils/request';
 import { Avatar, message, Modal, Popover } from 'antd';
-import Cookies from 'js-cookies';
 import { useCallback, useEffect, useState } from 'react';
-import { history, Link, useModel } from 'umi';
+import { history, useModel } from 'umi';
 import styles from './app.less';
 import DropContent from './components/dropContent/index';
 import './overrides-antd.less';
 
 import user_avatar from '@/assets/img/user_avatar.png';
 import { legacyLogicalPropertiesTransformer, StyleProvider } from '@ant-design/cssinjs';
-import { cloneDeep } from 'lodash';
 import React from 'react';
 import LoginStore from './pages/Login/store/LoginStore';
+import GlobalStore from './store/GlobalStore';
 import UserInfoStore from './store/UserInfoStore';
 
-// 前后端资源映射
-enum ResourceType {
-    hq_operations_platform_connect = 'enterprise',
-    hq_operations_platform_erp = 'saas',
-    hq_operations_platform_mms = 'market-center',
-    hq_operations_platform_report = 'singer-pc/home',
-    hq_operations_platform_singer = 'singer-pc/home',
-}
-
-enum SingerType {
-    hq_operations_platform_report = 'SecWholesaler',
-    hq_operations_platform_singer = 'SubComp',
-}
-
-const SingerArr = ['hq_operations_platform_report', 'hq_operations_platform_singer'];
+start({
+    fetch: (url, options = {}) => {
+        // 给指定的微应用 entry 开启跨域请求
+        if ((url as string).includes('market-center')) {
+            return window.fetch(url, {
+                ...options,
+                mode: 'cors',
+                credentials: 'include',
+            });
+        }
+        return window.fetch(url, { ...options });
+    },
+});
 
 // 导出qiankun对象（只包含子应用配置）
 export const qiankun = {
@@ -44,13 +42,22 @@ export const qiankun = {
         {
             name: 'singer-pc',
             entry: `${BASE_URL}/singer-pc/`,
-            // entry: 'http://localhost:8002/singer-pc/',
+            // entry: 'http://10.10.42.71:8002/singer-pc/',
         },
         {
             name: 'market-center',
             entry: MARKET_URL,
-            // entry: 'http://10.10.40.179:8001/market-center/',
+            // entry: 'http://10.10.42.71:9000/market-center/',
             credentials: true,
+            props: {
+                fetch: (url, options = {}) => {
+                    return window.fetch(url, {
+                        ...options,
+                        mode: 'cors',
+                        credentials: 'include', // 设置为 include 或其他选项
+                    });
+                },
+            },
         },
     ],
 };
@@ -69,40 +76,43 @@ export async function getInitialState(): Promise<{ name: string; avatar: string 
 // 获取营销通环境
 const queryMarketEnv = async () => {
     const { code, data } = await LoginStore.querySaasMarketEnv();
-    // if (code === 0 && data) {
-    //pre及生产环境才拼接环境参数
-    // if (data === 'stable' || data === 'canary') {
-    // 获取营销通的index
-    // const marketIndex = qiankun.apps.findIndex((item) => item.name === 'market-center');
-    // if (marketIndex) {
-    //     //修改营销通entry
-    //     qiankun.apps[
-    //         marketIndex
-    //     ].entry = `${qiankun.apps[marketIndex].entry}index.html`;
-    // }
-    // }
-    // }
-    Cookies.setItem('env', data ?? 'stable');
+    if (code === 0 && data) {
+        // pre及生产环境才拼接环境参数
+        if (data === 'stable' || data === 'canary') {
+            // 获取营销通的index
+            const marketIndex = qiankun.apps.findIndex((item) => item.name === 'market-center');
+            if (marketIndex) {
+                //修改营销通entry
+                qiankun.apps[
+                    marketIndex
+                ].entry = `${qiankun.apps[marketIndex].entry}index.html?env=${data}`;
+            }
+        }
+    }
+    // Cookies.setItem('env', data ?? 'stable');
 };
 
-// 获取总部运营中心的资源列表
-const queryResourceList = async (defaultMenuData: any[]) => {
-    let defaultMenu = cloneDeep(defaultMenuData).slice(0, 2);
-    const { code, data } = await LoginStore.queryResourceList();
+// 获取集团运营中心的资源列表
+const queryMenuList = async (defaultMenuData: any[]) => {
+    let defaultMenu: any[] = [];
+
+    //匹配后端返回用户已开通的应用资源
+    const { code, data } = await GlobalStore.querySystemMenuList();
     if (code === 0 && data) {
-        data.forEach((item: { resourceName: string }) => {
-            let key = ResourceType[item.resourceName];
-            const menuObj = defaultMenuData.find((menu) => menu?.key === key);
-            defaultMenu.push(menuObj);
-            if (SingerArr.includes(item.resourceName)) {
-                emit('updateResource', SingerType[item.resourceName]);
-            }
-            if (item.resourceName === 'hq_operations_platform_mms') {
-                // 有营销通资源时获取营销通环境
-                queryMarketEnv();
+        GlobalStore.setMenuItems(data);
+        const topMenuKey = data.map((item: { code: string }) => item.code);
+        defaultMenuData.forEach((item) => {
+            if (topMenuKey.includes(item.code)) {
+                defaultMenu.push(item);
+
+                if (item.code === '100000006') {
+                    // 有集团云管家资源时获取营销通环境
+                    queryMarketEnv();
+                }
             }
         });
         Storage.save('sourceList', JSON.stringify(data));
+        emit('updateUserInfo');
     }
     return defaultMenu;
 };
@@ -113,7 +123,11 @@ export const layout: RunTimeLayoutConfig = () => {
 
     const getSelectedKeyByPath = (pathName: string) => {
         const key = pathName.replace(/^\/|\/$/g, '');
-        return [key];
+        //舟易内部修改了路由，因此单独处理
+        if (key === 'singer-pc/home') {
+            return 'singer-pc';
+        }
+        return key;
     };
 
     return {
@@ -123,39 +137,22 @@ export const layout: RunTimeLayoutConfig = () => {
                 userInfo: UserInfoStore.userInfo,
             },
             request: async (params, defaultMenuData) => {
-                // 默认路由为首页
-                const defaultMenu = queryResourceList(defaultMenuData);
+                const defaultMenu = queryMenuList(defaultMenuData);
                 return defaultMenu;
             },
         },
         layout: 'top',
         fixedHeader: true,
-        menuItemRender: (menuItemProps, defaultDom) => {
-            if (menuItemProps.name === '云管家') {
-                return (
-                    <a
-                        onClick={async () => {
-                            // @ts-ignore
-                            const { code, data } = await LoginStore.saasAutoLogin();
-                            if (code === 0 && data) {
-                                const { ticket, tenantType, tenantId } = data;
-                                window.open(
-                                    menuItemProps.path +
-                                        `?tenantType=${tenantType}&tenantId=${tenantId}&ticket=${ticket}`,
-                                );
-                            }
-                        }}
-                    >
-                        {defaultDom}
-                    </a>
-                );
-            }
-            return <Link to={menuItemProps.path || ''}>{defaultDom}</Link>;
-        },
         menuHeaderRender: () => {
             return <img style={{ width: 140, height: 25 }} src={titleImg}></img>;
         },
         onPageChange: (location) => {
+            if (location?.pathname) {
+                const menuKey = getSelectedKeyByPath(location?.pathname) as MenuKey;
+                if (menuKey) {
+                    GlobalStore.setCurMenuKey(menuKey);
+                }
+            }
             setPathName(location?.pathname || '');
         },
         contentStyle: {
@@ -163,7 +160,7 @@ export const layout: RunTimeLayoutConfig = () => {
             padding: 0,
             backgroundColor: '#ffffff',
         },
-        selectedKeys: getSelectedKeyByPath(pathName),
+        selectedKeys: [getSelectedKeyByPath(pathName)],
         footerRender: false,
         iconfontUrl: '//at.alicdn.com/t/c/font_4623872_hny225brcta.js',
         rightRender: () => {
@@ -231,6 +228,12 @@ export function rootContainer(container: React.ReactElement) {
 export const useQiankunStateForSlave = () => {
     const { refresh } = useModel('@@initialState');
 
+    // 处理子应用页面跳转
+    const openSubTab = (key: string, title?: string, params?: any) => {
+        const curKey = key.replace(/^\/|\/$/g, '');
+        (window as any)?.openTab(curKey, params);
+    };
+
     // 处理长token过期
     const handleTokenExpire = useCallback(() => {
         emit('tokenTimeout');
@@ -265,11 +268,13 @@ export const useQiankunStateForSlave = () => {
         userInfo: null,
         onTokenExpire: handleTokenExpire,
         onShortTokenExpire: handleShortTokenExpire,
-        singerPlusVersion: null,
+        openSubTab: openSubTab,
+        singerPlusVersion: 'SINGER_GROUP',
         host: SAAS_URL,
+        singerMenu: [],
     });
 
-    const handlerUserInfo = useCallback((singerPlusVersion: any) => {
+    const handlerUserInfo = useCallback(() => {
         const tenantCache = Storage.load('tenant');
         const userInfoCache = Storage.load('userInfo');
         const authorization = Storage.load('authorization');
@@ -277,24 +282,30 @@ export const useQiankunStateForSlave = () => {
 
         if (tenantCache && userInfoCache) {
             Session.save('isStarShip', '1');
+
+            const tenant = JSON.parse(tenantCache);
+            const userInfo = JSON.parse(userInfoCache);
+            const singerMenu = GlobalStore.menuItems?.find((i: any) => i.code === '100000021');
+
             setGlobalState(
                 Object.assign(
                     {},
                     {
                         authorization: authorization,
                         refreshToken: refreshToken,
-                        tenant: JSON.parse(tenantCache),
-                        userInfo: JSON.parse(userInfoCache),
+                        tenant: tenant,
+                        userInfo: userInfo,
                         onTokenExpire: handleTokenExpire,
                         onShortTokenExpire: handleShortTokenExpire,
-                        singerPlusVersion: singerPlusVersion,
+                        singerPlusVersion: userInfo.companyType || 'SINGER_GROUP',
+                        openSubTab: openSubTab,
                         host: SAAS_URL,
+                        singerMenu: singerMenu,
                     },
                 ),
             );
-            UserInfoStore.setTenant(JSON.parse(tenantCache));
-            UserInfoStore.setUserInfo(JSON.parse(userInfoCache));
-            UserInfoStore.setSingerVersion(singerPlusVersion);
+            UserInfoStore.setTenant(tenant);
+            UserInfoStore.setUserInfo(userInfo);
             refresh();
         }
     }, []);
@@ -308,20 +319,14 @@ export const useQiankunStateForSlave = () => {
             Storage.remove('sourceList');
             UserInfoStore.setUserInfo(null);
             UserInfoStore.setTenant(null);
-            UserInfoStore.setSingerVersion(null);
+            GlobalStore.setTab([]);
             history.replace('/login');
         });
-        handlerUserInfo('');
+        handlerUserInfo();
 
         listen('updateUserInfo', handlerUserInfo);
-        listen('updateResource', (singerPlusVersion: any) => {
-            handlerUserInfo(singerPlusVersion);
-        });
         return () => {
             unlisten('updateUserInfo', handlerUserInfo);
-            unlisten('updateResource', (singerPlusVersion: any) => {
-                handlerUserInfo(singerPlusVersion);
-            });
         };
     }, []);
 

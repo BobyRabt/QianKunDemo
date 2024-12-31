@@ -1,17 +1,17 @@
-import React, {
-    ReactNode,
-    useEffect,
-    useMemo,
-    useState,
-    useImperativeHandle,
-    forwardRef,
-    useRef,
-    isValidElement,
-} from 'react';
+import { findFromTree, findLabelsFromTree } from '@/utils/utils';
+import cn from 'classnames';
 import $ from 'jquery';
 import 'jquery.actual';
-import cn from 'classnames';
-import { findFromTree, findLabelsFromTree } from '@/utils/utils';
+import React, {
+    forwardRef,
+    isValidElement,
+    ReactNode,
+    useEffect,
+    useImperativeHandle,
+    useMemo,
+    useRef,
+    useState,
+} from 'react';
 import styles from './index.less';
 
 export enum FilterType {
@@ -123,15 +123,15 @@ export default forwardRef(
                 .css({
                     left: 'auto',
                 });
-            $(labelDom)
-                .parent()
-                .find('.ant-select-single .ant-select-selector')
-                .first()
-                .find('.ant-select-selection-search')
-                .first()
-                .css({
-                    left: `${left}px`,
-                });
+            // $(labelDom)
+            //     .parent()
+            //     .find('.ant-select-single .ant-select-selector')
+            //     .first()
+            //     .find('.ant-select-selection-search')
+            //     .first()
+            //     .css({
+            //         left: `${left}px`,
+            //     });
             $(labelDom)
                 .parent()
                 .find('.ant-cascader-picker')

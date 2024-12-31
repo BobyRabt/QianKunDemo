@@ -17,6 +17,11 @@ enum BIND_STATUS {
     WAIT = '等待授权',
 }
 
+enum MODAL_STATUS {
+    ADD = '新增',
+    UPDATE = '编辑',
+}
+
 const DownstreamEnterprise = observer(() => {
     const [enpForm] = Form.useForm();
     const [confForm] = Form.useForm();
@@ -30,6 +35,7 @@ const DownstreamEnterprise = observer(() => {
         queryParams,
         consumerList,
         warehouseList,
+        // regionList,
         downWarehouseId,
         topConsumerId,
         customerQueryParams,
@@ -40,6 +46,9 @@ const DownstreamEnterprise = observer(() => {
     const [modal, contextHolder] = Modal.useModal();
     const [selectCustomerId, setSelectCustomerId] = useState<number>();
     const customersRef = useRef(null); // 客户弹窗ref
+    const [modalState, setModalState] = useState<'ADD' | 'UPDATE'>('ADD');
+    const [id, setId] = useState<number>();
+
     let columns = [
         {
             title: '序号',
@@ -142,21 +151,21 @@ const DownstreamEnterprise = observer(() => {
         },
         {
             title: '舟谱账套名称',
-            dataIndex: '',
+            dataIndex: 'saasCidName',
             key: '',
             width: 120,
-            // render: (text: number, _record: any, _index: number) => {
-            //     return <span>{text || '-'}</span>;
-            // },
+            render: (text: number, _record: any, _index: number) => {
+                return <span>{text || '-'}</span>;
+            },
         },
         {
             title: '账套管理员',
-            dataIndex: '',
+            dataIndex: 'saasBossPhone',
             key: '',
             width: 120,
-            // render: (text: number, _record: any, _index: number) => {
-            //     return <span>{text || '-'}</span>;
-            // },
+            render: (text: number, _record: any, _index: number) => {
+                return <span>{text || '-'}</span>;
+            },
         },
         {
             title: '同步商品数',
@@ -179,8 +188,8 @@ const DownstreamEnterprise = observer(() => {
                     </Tooltip>
                 </span>
             ),
-            dataIndex: '',
-            key: '',
+            dataIndex: '数据授权',
+            key: 'dataAuthorization',
             width: 90,
             render: (_text, record, _index) => {
                 return (
@@ -196,15 +205,16 @@ const DownstreamEnterprise = observer(() => {
                                     const confirmed = await modal.confirm({
                                         title: '是否确认解绑该企业',
                                     });
-                                    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-                                    confirmed &&
+                                    if (confirmed) {
                                         store.unbindDownstreamEnterprise({ id: record.id });
+                                    }
                                 } else {
                                     const confirmed = await modal.confirm({
                                         title: '是否确认绑定该企业',
                                     });
-                                    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-                                    confirmed && store.bindDownstreamEnterprise({ id: record.id });
+                                    if (confirmed) {
+                                        store.bindDownstreamEnterprise({ id: record.id });
+                                    }
                                 }
                             }}
                         >
@@ -228,8 +238,8 @@ const DownstreamEnterprise = observer(() => {
                     </Tooltip>
                 </span>
             ),
-            dataIndex: '',
-            key: '',
+            dataIndex: '采销协同',
+            key: 'synergistic',
             width: 90,
             render: (_text, record, _index) => {
                 return (
@@ -241,7 +251,6 @@ const DownstreamEnterprise = observer(() => {
                                     message.error('请先进行数据授权后重试！');
                                     return;
                                 }
-
                                 store.queryDownstreamWarehouseList({ subCompanyId: record.id });
                                 store.queryDownstreamConsumerList({
                                     subCompanyId: record.id,
@@ -262,16 +271,85 @@ const DownstreamEnterprise = observer(() => {
                 );
             },
         },
+        {
+            title: '操作',
+            dataIndex: 'action',
+            key: 'action',
+            width: 150,
+            render: (text, record, index) => {
+                return (
+                    <div className={styles.optWrapper}>
+                        <Button
+                            className={styles.optBtn}
+                            onClick={() => {
+                                setId(record.id);
+                                setModalState('UPDATE');
+                                store.setParams({ addEnterpriseModal: true });
+                                // let region = [];
+                                // if (record.province) {
+                                //     region.push(record.province);
+                                // }
+                                // if (record.city) {
+                                //     region.push(record.city);
+                                // }
+                                // if (record.district) {
+                                //     region.push(record.district);
+                                // }
+                                enpForm.setFieldsValue({
+                                    cidName: record.cidName,
+                                    linkman: record.linkman,
+                                    linkmanPhone: record.linkmanPhone,
+                                    // region: region,
+                                });
+                                store.querySubCompanyRegionList();
+                            }}
+                        >
+                            编辑
+                        </Button>
+                        <Button
+                            className={
+                                record.bindStatus === 'NO' ? styles.optBtn : styles.disabledBtn
+                            }
+                            disabled={record.bindStatus === 'NO' ? false : true}
+                            onClick={() => {
+                                modal.confirm({
+                                    title: '是否确认删除该下游企业',
+                                    content: '',
+                                    centered: true,
+                                    okText: '确认',
+                                    cancelText: '取消',
+                                    async onOk() {
+                                        const { code } = await store.deleteEnterpriseById({
+                                            id: record.id,
+                                        });
+                                        if (code === 0) {
+                                            store.queryDownstreamEnterpriseList({});
+                                            message.success('删除成功！');
+                                        } else {
+                                            message.error('删除失败！');
+                                        }
+                                    },
+                                    onCancel() {},
+                                });
+                            }}
+                        >
+                            删除
+                        </Button>
+                    </div>
+                );
+            },
+        },
     ];
-    if (UserInfoStore.singerPlusVersion === 'SubComp') {
-        columns = columns.slice(0, -1);
+    if (UserInfoStore.userInfo?.companyType === 'SINGER_GROUP') {
+        columns = columns.filter((item) => item.key !== 'synergistic');
     }
 
     const btnGroupConfig = {
         [ButtonType.QUERY]: {
             callback: {
                 onClick: (params: any) => {
-                    store.setParams({ queryParams: params });
+                    const param = Object.assign({}, queryParams, params);
+                    store.setParams({ queryParams: param });
                     store.queryDownstreamEnterpriseList({});
                 },
             },
@@ -325,12 +403,25 @@ const DownstreamEnterprise = observer(() => {
 
     const handleCreateDownEnp = () => {
         enpForm.validateFields().then((values) => {
-            const param = {
-                cidName: values.cidName,
-                linkman: values.linkman,
-                linkmanPhone: values.linkmanPhone,
-            };
-            store.addDownstreamEnterprise(param);
+            if (modalState === 'ADD') {
+                const param = {
+                    cidName: values.cidName,
+                    linkman: values.linkman,
+                    linkmanPhone: values.linkmanPhone,
+                };
+                store.addDownstreamEnterprise(param);
+            } else {
+                const param = {
+                    id,
+                    cidName: values.cidName,
+                    linkman: values.linkman,
+                    linkmanPhone: values.linkmanPhone,
+                    // province: values.region[0],
+                    // city: values.region[1],
+                    // district: values.region[2],
+                };
+                store.updateEnterprise(param);
+            }
         });
     };
 
@@ -375,6 +466,8 @@ const DownstreamEnterprise = observer(() => {
                     type='default'
                     className={styles.createBtn}
                     onClick={() => {
+                        setModalState('ADD');
+                        enpForm.resetFields();
                         store.setParams({ addEnterpriseModal: true });
                     }}
                 >
@@ -406,11 +499,12 @@ const DownstreamEnterprise = observer(() => {
                 </div>
             </div>
             <Modal
-                title='新建下游企业'
+                title={`${MODAL_STATUS[modalState]}下游企业`}
                 width={650}
                 className='base-modal'
                 centered
                 destroyOnClose
+                forceRender
                 open={addEnterpriseModal}
                 onOk={handleCreateDownEnp}
                 onCancel={() => {
@@ -446,6 +540,19 @@ const DownstreamEnterprise = observer(() => {
                     >
                         <Input></Input>
                     </Form.Item>
+                    {/* {modalState === 'UPDATE' && (
+                        <Form.Item
+                            label='省市区'
+                            name='region'
+                            rules={[{ required: true, message: '请选择省市区' }]}
+                        >
+                            <Cascader
+                                changeOnSelect
+                                options={regionList}
+                                fieldNames={{ label: 'name', value: 'code', children: 'children' }}
+                            />
+                        </Form.Item>
+                    )} */}
                 </Form>
             </Modal>
             <Modal
@@ -498,7 +605,9 @@ const DownstreamEnterprise = observer(() => {
                                     style={{ fontSize: 16, color: '#3333338a' }}
                                     onClick={() => {
                                         const selected = confForm.getFieldValue('topConsumerId');
-                                        selected && setSelectCustomerId(selected);
+                                        if (selected) {
+                                            setSelectCustomerId(selected);
+                                        }
                                         store.setParams({ customerModal: true });
                                     }}
                                 />
