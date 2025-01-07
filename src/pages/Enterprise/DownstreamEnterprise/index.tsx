@@ -8,6 +8,7 @@ import { observer, useLocalObservable } from 'mobx-react-lite';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import BatchImport from './components/BatchImport';
 import SelectCustomer from './components/SelectCustomer';
+import SyncGoodsTable from './components/SyncGoodsTable';
 import styles from './index.less';
 import DownstreamEnterpriseStore from './store/DownstreamEnterpriseStore';
 
@@ -30,6 +31,7 @@ const DownstreamEnterprise = observer(() => {
         dataSource,
         addEnterpriseModal,
         synConfigureModal,
+        syncGoodsModal,
         customerModal,
         importModal,
         queryParams,
@@ -173,7 +175,25 @@ const DownstreamEnterprise = observer(() => {
             key: 'syncGoodsCount',
             width: 90,
             render: (text: number, _record: any, _index: number) => {
-                return <span>{text || '-'}</span>;
+                if (_record.syncGoodsCount) {
+                    return (
+                        <div className={styles.optWrapper}>
+                            <Button
+                                className={styles.optBtn}
+                                onClick={() => {
+                                    store.setParams({
+                                        syncGoodsModal: true,
+                                        subCompanyId: _record.id,
+                                    });
+                                }}
+                            >
+                                {text || '-'}
+                            </Button>
+                        </div>
+                    );
+                } else {
+                    return <span>{text || '-'}</span>;
+                }
             },
         },
         {
@@ -477,7 +497,7 @@ const DownstreamEnterprise = observer(() => {
             <div className={styles.tableContainer}>
                 <div className='base-table' style={{ width: '100%' }}>
                     <Table
-                        id={`DownstreamEnterpriseTable`}
+                        id='DownstreamEnterpriseTable'
                         rowClassName={(_record, i) => (i % 2 === 1 ? styles.even : '')}
                         loading={false}
                         scroll={{ x: window.innerWidth - 500, y: window.innerHeight - 370 }}
@@ -692,6 +712,21 @@ const DownstreamEnterprise = observer(() => {
                 footer={null}
             >
                 <BatchImport store={store}></BatchImport>
+            </Modal>
+            <Modal
+                title='下游企业下发商品列表'
+                width={900}
+                className='base-modal'
+                wrapClassName={styles.container}
+                centered
+                destroyOnClose
+                open={syncGoodsModal}
+                footer={null}
+                onCancel={() => {
+                    store.setParams({ syncGoodsModal: false });
+                }}
+            >
+                <SyncGoodsTable store={store}></SyncGoodsTable>
             </Modal>
             {contextHolder}
         </div>

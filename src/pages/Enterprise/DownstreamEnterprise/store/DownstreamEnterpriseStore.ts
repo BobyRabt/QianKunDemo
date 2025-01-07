@@ -15,6 +15,7 @@ interface QueryParams {
 export default class DownstreamEnterpriseStore {
     addEnterpriseModal: boolean = false; //创建下游企业弹窗
     updateEnterpriseModal: boolean = false; //编辑下游企业弹窗
+    syncGoodsModal: boolean = false; // 商品列表弹窗
     synConfigureModal: boolean = false; //采销协同弹窗
     customerModal: boolean = false; //采销协同-客户选择弹窗
     dataSource = [];
@@ -38,6 +39,14 @@ export default class DownstreamEnterpriseStore {
     selectCompId = null; //选择的下游企业id
     importModal: boolean = false; //导入弹窗
     regionList: [] = []; //省市区列表
+    subCompanyId = null; //下游企业id
+    goodsPageData: [] = []; //商品档案列表
+    goodsQueryParams = {
+        current: 1,
+        pageSize: 50,
+        total: 0,
+    };
+    goodsLoading: boolean = false;
 
     constructor() {
         makeAutoObservable(this, {}, { autoBind: true });
@@ -83,7 +92,7 @@ export default class DownstreamEnterpriseStore {
             if (code === 0) {
                 message.success('新建成功');
                 this.addEnterpriseModal = false;
-                this.queryDownstreamEnterpriseList({});
+                this.queryDownstreamEnterpriseList();
             }
         } catch {}
     });
@@ -94,7 +103,7 @@ export default class DownstreamEnterpriseStore {
             const { code } = yield request('apiBindDownstreamEnterprise', param);
             if (code === 0) {
                 message.success('授权短信已发送，等待企业联系人授权！');
-                this.queryDownstreamEnterpriseList({});
+                this.queryDownstreamEnterpriseList();
             } else {
                 message.error('授权短信发送失败，请稍后重试！');
             }
@@ -107,7 +116,7 @@ export default class DownstreamEnterpriseStore {
             const { code } = yield request('apiUnbindDownstreamEnterprise', param);
             if (code === 0) {
                 message.success('解绑成功');
-                this.queryDownstreamEnterpriseList({});
+                this.queryDownstreamEnterpriseList();
             } else {
                 message.error('解绑失败，请稍后重试！');
             }
@@ -182,7 +191,7 @@ export default class DownstreamEnterpriseStore {
             if (code === 0) {
                 message.success('保存成功');
                 this.synConfigureModal = false;
-                this.queryDownstreamEnterpriseList({});
+                this.queryDownstreamEnterpriseList();
             }
         } catch {}
     });
@@ -196,7 +205,7 @@ export default class DownstreamEnterpriseStore {
             if (code === 0) {
                 message.success('导入成功');
                 this.importModal = false;
-                this.queryDownstreamEnterpriseList({});
+                this.queryDownstreamEnterpriseList();
             }
         } catch {}
     });
@@ -208,7 +217,7 @@ export default class DownstreamEnterpriseStore {
             if (code === 0) {
                 message.success('编辑成功');
                 this.addEnterpriseModal = false;
-                this.queryDownstreamEnterpriseList({});
+                this.queryDownstreamEnterpriseList();
             }
         } catch {}
     });
@@ -231,6 +240,27 @@ export default class DownstreamEnterpriseStore {
             }
         } catch (error) {
             console.error(error);
+        }
+    });
+
+    // 获取渠道列表
+    queryGoodsList = flow(function* (this: DownstreamEnterpriseStore) {
+        try {
+            this.goodsLoading = true;
+            const params = {
+                current: this.goodsQueryParams.current,
+                size: this.goodsQueryParams.pageSize,
+                subCompanyId: this.subCompanyId,
+            };
+            const { code, data } = yield request('apiGoodsList', params);
+            if (code === 0 && data) {
+                const { records, total, current, size } = data;
+                this.goodsPageData = records;
+                this.goodsQueryParams = { total, current, pageSize: size };
+            }
+        } catch {
+        } finally {
+            this.goodsLoading = false;
         }
     });
 }
