@@ -1,3 +1,4 @@
+import analyse from './analyse';
 import common from './common';
 import enterprise from './enterprise';
 import enterpriseAuth from './enterpriseAuth';
@@ -10,4 +11,5 @@ export default {
     ...goods,
     ...enterpriseAuth,
     ...system,
+    ...analyse,
 };

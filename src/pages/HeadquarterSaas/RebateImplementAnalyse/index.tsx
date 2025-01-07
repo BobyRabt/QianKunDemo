@@ -223,7 +223,7 @@ const RebateImplementAnalyse = observer(() => {
                 </div> */}
                 <div className='base-table' style={{ width: '100%' }}>
                     <Table
-                        id='promotionExecutionAnalyseTable'
+                        id='rebateImplementAnalyseTable'
                         rowClassName={(record, i) => (i % 2 === 1 ? styles.even : '')}
                         loading={listLoading}
                         className={styles.table}
