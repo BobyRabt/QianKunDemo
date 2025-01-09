@@ -105,8 +105,11 @@ const queryMenuList = async (defaultMenuData: any[]) => {
             if (topMenuKey.includes(item.code)) {
                 defaultMenu.push(item);
 
-                if (item.code === '100000006') {
-                    // 有集团云管家资源时获取营销通环境
+                // 有集团云管家和营销通资源时获取营销通环境
+                if (
+                    item.code === '100000006' &&
+                    item.children.some((item: { code: string }) => item.code === '100000007')
+                ) {
                     queryMarketEnv();
                 }
             }

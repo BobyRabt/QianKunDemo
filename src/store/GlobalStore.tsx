@@ -149,7 +149,7 @@ class GlobalStore {
                 );
                 this.activeKeyforSaas = ++this.activeKeyforSaas;
             } else {
-                clone.children = <find.component {...params} />;
+                clone.children = <clone.component {...params} />;
             }
             return clone;
         }
@@ -172,11 +172,12 @@ class GlobalStore {
             const clone = cloneDeep(find);
             clone.key = key;
             clone.label = title;
-            if (typeof clone.component === 'function') {
-                clone.children = <clone.component {...params} />;
-            } else {
-                console.error(`Component for key ${originKey} is not a valid function`);
-            }
+            // if (typeof clone.component === 'function') {
+            //     clone.children = <clone.component {...params} />;
+            // } else {
+            //     console.error(`Component for key ${originKey} is not a valid function`);
+            // }
+            clone.children = <clone.component {...params} />;
             return clone;
         }
         return undefined;
