@@ -38,8 +38,8 @@ export default class auditPerformanAnalyseDetailStore {
             const params = {
                 id: this.queryParams.id,
                 page: {
-                    current: 1,
-                    size: 50,
+                    current: this.queryParams.current,
+                    size: this.queryParams.pageSize,
                 },
             };
             const { code, data } = yield singerRequest('apiQueryAuditDetail', params);

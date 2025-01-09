@@ -21,12 +21,17 @@ export default {
     },
     // 返利执行分析
     apiQueryAgreementAchieve: {
-        url: '/api/agreement-achieve/list',
+        url: '/api/agreement-achieve/info',
         method: 'post',
     },
     // 商品列表（不归一）
     apiOriginGoodsList: {
-        url: '/dict/goods-list',
-        method: 'get',
+        url: '/api/dict/goods-list',
+        method: 'post',
+    },
+    // 返利方案列表
+    apiAgreementAchieveList: {
+        url: '/api/agreement-achieve/list',
+        method: 'post',
     },
 };
