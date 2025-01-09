@@ -175,25 +175,26 @@ const DownstreamEnterprise = observer(() => {
             key: 'syncGoodsCount',
             width: 90,
             render: (text: number, _record: any, _index: number) => {
-                if (_record.syncGoodsCount) {
-                    return (
-                        <div className={styles.optWrapper}>
-                            <Button
-                                className={styles.optBtn}
-                                onClick={() => {
-                                    store.setParams({
-                                        syncGoodsModal: true,
-                                        subCompanyId: _record.id,
-                                    });
-                                }}
-                            >
-                                {text || '-'}
-                            </Button>
-                        </div>
-                    );
-                } else {
-                    return <span>{text || '-'}</span>;
-                }
+                // if (_record.syncGoodsCount) {
+                //     return (
+                //         <div className={styles.optWrapper}>
+                //             <Button
+                //                 className={styles.optBtn}
+                //                 onClick={() => {
+                //                     store.setParams({
+                //                         syncGoodsModal: true,
+                //                         subCompanyId: _record.id,
+                //                     });
+                //                 }}
+                //             >
+                //                 {text || '-'}
+                //             </Button>
+                //         </div>
+                //     );
+                // } else {
+                //     return <span>{text || '-'}</span>;
+                // }
+                return <span>{text || '-'}</span>;
             },
         },
         {
