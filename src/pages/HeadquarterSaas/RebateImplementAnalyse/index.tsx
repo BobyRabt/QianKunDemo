@@ -1,6 +1,6 @@
 import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
-import { Table } from 'antd';
+import { Table, Tooltip } from 'antd';
 import { cloneDeep } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
 import { useCallback, useEffect, useMemo } from 'react';
@@ -156,20 +156,28 @@ const RebateImplementAnalyse = observer(() => {
                     {
                         title: '返利要求',
                         dataIndex: 'rebateRequirements',
-                        ellipsis: true,
-                        width: 240,
-                        render: (text: any, record: any, index: number) => {
-                            return <span title={text}>{text || '-'}</span>;
+                        ellipsis: {
+                            showTitle: false,
                         },
+                        width: 240,
+                        render: (text: any, record: any, index: number) => (
+                            <Tooltip placement='topLeft' title={text}>
+                                {text}
+                            </Tooltip>
+                        ),
                     },
                     {
                         title: '销售进度',
                         dataIndex: 'salesProgress',
-                        ellipsis: true,
-                        width: 100,
-                        render: (text: any, record: any, index: number) => {
-                            return text || '-';
+                        ellipsis: {
+                            showTitle: false,
                         },
+                        width: 100,
+                        render: (text: any, record: any, index: number) => (
+                            <Tooltip placement='topLeft' title={text}>
+                                {text}
+                            </Tooltip>
+                        ),
                     },
                 ],
             },
@@ -180,11 +188,15 @@ const RebateImplementAnalyse = observer(() => {
                     {
                         title: '约定商品',
                         dataIndex: 'fulfillGoodsName',
-                        ellipsis: true,
-                        width: 240,
-                        render: (text: any, record: any, index: number) => {
-                            return <span title={text}>{text || '-'}</span>;
+                        ellipsis: {
+                            showTitle: false,
                         },
+                        width: 240,
+                        render: (text: any, record: any, index: number) => (
+                            <Tooltip placement='topLeft' title={text}>
+                                {text}
+                            </Tooltip>
+                        ),
                     },
                     {
                         title: '已核算数量',
