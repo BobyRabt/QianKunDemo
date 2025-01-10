@@ -3,7 +3,8 @@ import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
 import { Table } from 'antd';
 import { cloneDeep } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
-import { useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
+import { Resizable } from 'react-resizable';
 import styles from './index.less';
 import rebateImplementAnalyseStore from './store/rebateImplementAnalyseStore';
 
@@ -156,9 +157,9 @@ const RebateImplementAnalyse = observer(() => {
                         title: '返利要求',
                         dataIndex: 'rebateRequirements',
                         ellipsis: true,
-                        width: 200,
+                        width: 240,
                         render: (text: any, record: any, index: number) => {
-                            return text || '-';
+                            return <span title={text}>{text || '-'}</span>;
                         },
                     },
                     {
@@ -180,9 +181,9 @@ const RebateImplementAnalyse = observer(() => {
                         title: '约定商品',
                         dataIndex: 'fulfillGoodsName',
                         ellipsis: true,
-                        width: 100,
+                        width: 240,
                         render: (text: any, record: any, index: number) => {
-                            return text || '-';
+                            return <span title={text}>{text || '-'}</span>;
                         },
                     },
                     {
@@ -256,6 +257,23 @@ const RebateImplementAnalyse = observer(() => {
         }
     };
 
+    const ResizableTitle = useCallback((props: any) => {
+        const { onResize, width, ...restProps } = props;
+        if (!width) {
+            return <th {...restProps} />;
+        }
+        return (
+            <Resizable
+                width={width}
+                height={0}
+                onResize={onResize}
+                draggableOpts={{ enableUserSelectHack: false }}
+            >
+                <th {...restProps} />
+            </Resizable>
+        );
+    }, []);
+
     return (
         <div className={styles.container}>
             <ListFilter
@@ -272,6 +290,11 @@ const RebateImplementAnalyse = observer(() => {
                         rowKey={(record) => record?.id}
                         scroll={{ x: window.innerWidth - 500, y: window.innerHeight - 350 }}
                         columns={columns}
+                        components={{
+                            header: {
+                                cell: ResizableTitle,
+                            },
+                        }}
                         dataSource={pageData}
                         pagination={{
                             current,

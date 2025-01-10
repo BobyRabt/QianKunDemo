@@ -106,11 +106,17 @@ const queryMenuList = async (defaultMenuData: any[]) => {
                 defaultMenu.push(item);
 
                 // 有集团云管家和营销通资源时获取营销通环境
-                if (
-                    item.code === '100000006' &&
-                    item.children.some((item: { code: string }) => item.code === '100000007')
-                ) {
-                    queryMarketEnv();
+                if (item.code === '100000006') {
+                    //集团管家菜单
+                    const saasObj = data.find(
+                        (item: { code: string }) => item.code === '100000006',
+                    );
+                    if (
+                        saasObj &&
+                        saasObj.children.some((item: { code: string }) => item.code === '100000007')
+                    ) {
+                        queryMarketEnv();
+                    }
                 }
             }
         });
