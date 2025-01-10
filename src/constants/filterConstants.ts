@@ -263,6 +263,18 @@ export const FILTER_ARR = {
     // 检核执行分析
     auditPerformanAnalyse: [
         {
+            name: FilterItems.RANGEPICKER,
+            mode: FilterMode.DEFAULT,
+            label: '日期',
+            defaultValue: '',
+            value: '',
+            paramName: 'statPeriod',
+            startDateName: 'dateRangeStart',
+            endDateName: 'dateRangeEnd',
+            beginDate: dayjs().startOf('month').format('YYYY-MM-DD'),
+            endDate: dayjs().format('YYYY-MM-DD'),
+        },
+        {
             name: FilterItems.SELECT_FILTER,
             mode: FilterMode.DEFAULT,
             paramName: 'cid',

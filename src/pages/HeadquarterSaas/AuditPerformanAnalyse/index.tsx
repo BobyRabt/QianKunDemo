@@ -1,7 +1,7 @@
 import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
 import { Table } from 'antd';
-import { SorterResult } from 'antd/es/table/interface';
+import dayjs from 'dayjs';
 import { cloneDeep } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
 import { useEffect } from 'react';
@@ -15,7 +15,11 @@ const AuditPerformanAnalyse = observer(() => {
     const { current, pageSize, total } = queryParams;
 
     useEffect(() => {
-        store.fetchListData();
+        const params = {
+            dateRangeStart: dayjs().subtract(5, 'months').startOf('month').format('YYYY-MM-DD'),
+            dateRangeEnd: dayjs().endOf('month').format('YYYY-MM-DD'),
+        };
+        store.setQueryParams(Object.assign({}, queryParams, params));
     }, []);
 
     const btnGroupConfig = {
@@ -162,12 +166,6 @@ const AuditPerformanAnalyse = observer(() => {
                             showTotal: (total) => {
                                 return `共${total}条记录`;
                             },
-                        }}
-                        sortDirections={['ascend', 'descend']}
-                        onChange={(_1, _2, sorter: SorterResult<any> | SorterResult<any>[]) => {
-                            // @ts-ignore
-                            const { order, field } = sorter;
-                            store.switchOrder(field, order);
                         }}
                     />
                 </div>

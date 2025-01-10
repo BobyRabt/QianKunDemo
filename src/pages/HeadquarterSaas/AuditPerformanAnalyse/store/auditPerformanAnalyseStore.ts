@@ -7,6 +7,9 @@ export default class auditPerformanAnalyseStore {
     queryParams = {
         id: '',
         cid: '',
+        dateRangeStart: '',
+        dateRangeEnd: '',
+        statPeriod: '',
         current: 1,
         pageSize: 10,
         total: 0,
@@ -26,24 +29,12 @@ export default class auditPerformanAnalyseStore {
         this.fetchListData();
     };
 
-    @action
-    switchOrder = (_orderBy: string | undefined, _orderType: 'ascend' | 'descend' | undefined) => {
-        if (this.queryParams.orderBy === _orderBy && this.queryParams.orderType === _orderType) {
-            return;
-        }
-        this.queryParams = Object.assign({}, this.queryParams, {
-            orderBy: _orderBy,
-            orderType: _orderType,
-            current: 1,
-        });
-        this.pageData = [];
-        this.fetchListData();
-    };
-
     fetchListData = flow(function* (this: auditPerformanAnalyseStore) {
         try {
             this.listLoading = true;
             let params = {
+                dateRangeStart: this.queryParams.dateRangeStart,
+                dateRangeEnd: this.queryParams.dateRangeEnd,
                 page: {
                     current: this.queryParams.current,
                     size: this.queryParams.pageSize,
@@ -69,6 +60,8 @@ export default class auditPerformanAnalyseStore {
                     total,
                     id: this.queryParams.id,
                     cid: this.queryParams.cid,
+                    dateRangeStart: this.queryParams.dateRangeStart,
+                    dateRangeEnd: this.queryParams.dateRangeEnd,
                 });
             }
         } catch (error) {
