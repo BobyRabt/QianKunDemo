@@ -270,6 +270,10 @@ export const useQiankunStateForSlave = () => {
     }, []);
 
     const [globalState, setGlobalState] = useState<any>({
+        authorization: '',
+        refreshToken: '',
+        tenant: null,
+        userInfo: null,
         onTokenExpire: handleTokenExpire,
         onShortTokenExpire: handleShortTokenExpire,
         openSubTab: openSubTab,
@@ -281,6 +285,9 @@ export const useQiankunStateForSlave = () => {
     const handlerUserInfo = useCallback(() => {
         const tenantCache = Storage.load('tenant');
         const userInfoCache = Storage.load('userInfo');
+        const authorization = Storage.load('authorization');
+        const refreshToken = Storage.load('refreshToken');
+
 
         if (tenantCache && userInfoCache) {
             Session.save('isStarShip', '1');
@@ -293,6 +300,10 @@ export const useQiankunStateForSlave = () => {
                 Object.assign(
                     {},
                     {
+                        authorization: authorization,
+                        refreshToken: refreshToken,
+                        tenant: tenant,
+                        userInfo: userInfo,
                         onTokenExpire: handleTokenExpire,
                         onShortTokenExpire: handleShortTokenExpire,
                         singerPlusVersion: userInfo.companyType || 'SINGER_GROUP',
