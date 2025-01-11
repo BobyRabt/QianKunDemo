@@ -62,7 +62,7 @@ export default class promotionExecutionAnalyseStore {
             };
             const params = {
                 indicator:
-                    'uni_promo_sales_gift_amt,uni_promo_sales_gift_mix_unit_qty,uni_promo_sales_main_amt,uni_promo_sales_main_mix_unit_qty,uni_promo_order_bill_cnt,uni_promo_order_store_cnt,uni_promo_total_store_cnt',
+                    'uni_promo_sales_gift_amt,uni_promo_sales_gift_mix_unit_qty,uni_promo_sales_main_amt,uni_promo_sales_main_mix_unit_qty,uni_promo_order_bill_cnt,uni_promo_order_store_cnt,uni_promo_total_store_cnt,uni_promo_sales_gift_cost_amt',
                 dateRange: {
                     beginDate: this.queryParams?.beginDate,
                     endDate: this.queryParams?.endDate,
