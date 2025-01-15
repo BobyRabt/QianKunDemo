@@ -121,6 +121,62 @@ export const FILTER_ARR = {
             configName: 'name',
         },
     ],
+    //移交客户
+    handoverCustomer: [
+        {
+            name: FilterItems.SELECT_TREE,
+            mode: FilterMode.DEFAULT,
+            placeholder: '请选择',
+            label: '片区',
+            multiple: true,
+            paramName: '',
+            value: '',
+            defaultValue: '',
+            apiName: '',
+            configId: 'id',
+            configName: 'name',
+        },
+        {
+            name: FilterItems.SELECT_FILTER,
+            mode: FilterMode.DEFAULT,
+            paramName: '',
+            label: '所属业务员',
+            multiple: false,
+            value: '',
+            defaultValue: '',
+            apiName: '',
+            configId: '',
+            configName: '',
+        },
+        {
+            name: FilterItems.SELECT,
+            mode: FilterMode.DEFAULT,
+            paramName: '',
+            label: '状态',
+            multiple: false,
+            value: '',
+            defaultValue: '',
+            list: [
+                {
+                    value: 'YES',
+                    label: '已移交',
+                },
+                {
+                    value: 'NO',
+                    label: '未移交',
+                },
+            ],
+        },
+        {
+            name: FilterItems.INPUT,
+            mode: FilterMode.DEFAULT,
+            placeholder: '请输入客户名称/编码搜索',
+            paramName: 'keyword',
+            label: '',
+            value: '',
+            defaultValue: '',
+        },
+    ],
     //商品管理
     goodsManagement: [
         {

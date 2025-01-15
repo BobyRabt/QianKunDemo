@@ -1,0 +1,223 @@
+import { ListFilter } from '@/components';
+import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
+import { Divider, Select, Table } from 'antd';
+import { TableRowSelection } from 'antd/es/table/interface';
+import { cloneDeep, debounce } from 'lodash';
+import { observer } from 'mobx-react-lite';
+import { useCallback, useEffect, useMemo } from 'react';
+import DownstreamEnterpriseStore from '../../store/DownstreamEnterpriseStore';
+import styles from './index.less';
+
+interface Props {
+    store: DownstreamEnterpriseStore;
+}
+
+const HandoverCustomer = observer((props: Props) => {
+    const { store } = props;
+    const { authCompQueryParams, authCompList, handoverQueryParams, handoverCustomerList } = store;
+    const { current, pageSize, total } = handoverQueryParams;
+    const filterItems = cloneDeep(FILTER_ARR.handoverCustomer);
+
+    const columns = [
+        {
+            title: '序号',
+            dataIndex: 'index',
+            key: 'index',
+            width: 50,
+            render: (text: number, record: any, index: number) => {
+                return <span>{index + 1}</span>;
+            },
+        },
+        {
+            title: '客户名称',
+            dataIndex: '',
+            key: '',
+            width: 150,
+            render: (text: number, record: any, index: number) => {
+                return <span>{text || '-'}</span>;
+            },
+        },
+        {
+            title: '客户编码',
+            dataIndex: '',
+            key: '',
+            width: 150,
+            render: (text: number, record: any, index: number) => {
+                return <span>{text || '-'}</span>;
+            },
+        },
+        {
+            title: '渠道',
+            dataIndex: '',
+            key: '',
+            width: 120,
+            render: (text: number, record: any, index: number) => {
+                return <span>{text || '-'}</span>;
+            },
+        },
+        {
+            title: '所属业务员',
+            dataIndex: '',
+            key: '',
+            width: 120,
+            render: (text: number, record: any, index: number) => {
+                return <span>{text || '-'}</span>;
+            },
+        },
+        {
+            title: '状态',
+            dataIndex: '',
+            key: '',
+            width: 90,
+            render: (text: number, record: any, index: number) => {
+                return <span>{text || '-'}</span>;
+            },
+        },
+        {
+            title: '老板名称',
+            dataIndex: '',
+            key: '',
+            width: 120,
+            render: (text: number, record: any, index: number) => {
+                return <span>{text || '-'}</span>;
+            },
+        },
+        {
+            title: '老板电话',
+            dataIndex: '',
+            key: '',
+            width: 120,
+            render: (text: number, record: any, index: number) => {
+                return <span>{text || '-'}</span>;
+            },
+        },
+        {
+            title: '地址',
+            dataIndex: '',
+            key: '',
+            width: 120,
+            render: (text: number, record: any, index: number) => {
+                return <span>{text || '-'}</span>;
+            },
+        },
+    ];
+
+    const btnGroupConfig = {
+        [ButtonType.QUERY]: {
+            callback: {
+                onClick: (params: any) => {
+                    const param = Object.assign({}, handoverQueryParams, params);
+                    store.setParams({ handoverQueryParams: param });
+                    store.queryHandoverCustomerList();
+                },
+            },
+            auth: true,
+        },
+        [ButtonType.RESET]: {
+            auth: true,
+        },
+    };
+
+    useEffect(() => {
+        store.queryAuthCompList({});
+    }, []);
+
+    const onPaginationChange = (current: number, pageSize?: number) => {
+        const newParams = Object.assign({}, handoverQueryParams, { current, pageSize });
+        store.setParams({ handoverQueryParams: newParams });
+        store.queryHandoverCustomerList();
+    };
+
+    const rowSelection: TableRowSelection<any> = {
+        selectedRowKeys: [],
+        onChange: (newSelectedRowKeys: React.Key[]) => {
+            // store.setSelectedGoods(newSelectedRowKeys);
+        },
+    };
+
+    const handleCustomerChange = () => {};
+
+    const loadMore = useCallback(
+        (e: { target: any }) => {
+            const { target } = e;
+            if (target.scrollTop + target.offsetHeight === target.scrollHeight) {
+                const { current, total } = authCompQueryParams;
+                if (authCompList.length < total) {
+                    store.queryAuthCompList({
+                        current: current + 1,
+                    });
+                }
+            }
+        },
+        [authCompList.length, authCompQueryParams],
+    );
+
+    const onSearch = useMemo(
+        () =>
+            debounce((value) => {
+                if (value?.length > 887) {
+                    return;
+                }
+                const queryText = value.trim();
+                store.queryAuthCompList({
+                    keyword: queryText,
+                });
+            }, 1000),
+        [],
+    );
+
+    return (
+        <div className={styles.container}>
+            <div className={styles.headerArea}>
+                <p>
+                    将该下游企业的客户，移交至{' '}
+                    <Select
+                        allowClear
+                        showSearch
+                        style={{ width: 240 }}
+                        optionFilterProp='label'
+                        onChange={handleCustomerChange}
+                        fieldNames={{ label: 'cidName', value: 'cid' }}
+                        options={authCompList}
+                        onPopupScroll={loadMore}
+                        onSearch={onSearch}
+                    />
+                </p>
+            </div>
+            <Divider />
+            <div className={styles.bodyArea}>
+                <p style={{ marginBottom: 10 }}>请选择需要移交的客户：</p>
+                <div className={styles.filterContainer}>
+                    <ListFilter filterItems={filterItems} btnGroupConfig={btnGroupConfig} />
+                </div>
+                <div className={styles.tableContainer}>
+                    <div className='base-table' style={{ width: '100%' }}>
+                        <Table
+                            id='HandoverCustomerTable'
+                            rowClassName={(record, i) => (i % 2 === 1 ? styles.even : '')}
+                            loading={false}
+                            scroll={{ x: window.innerWidth - 500, y: window.innerHeight - 370 }}
+                            columns={columns}
+                            dataSource={handoverCustomerList}
+                            rowKey='id'
+                            rowSelection={rowSelection}
+                            pagination={{
+                                current,
+                                pageSize,
+                                total,
+                                pageSizeOptions: [10, 20, 50, 100, 200],
+                                onChange: onPaginationChange,
+                                showSizeChanger: true,
+                                showTotal: (total) => {
+                                    return `共${total}条记录`;
+                                },
+                            }}
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+});
+
+export default HandoverCustomer;

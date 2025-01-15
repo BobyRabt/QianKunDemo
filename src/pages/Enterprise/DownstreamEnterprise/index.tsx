@@ -7,6 +7,7 @@ import { cloneDeep, debounce } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import BatchImport from './components/BatchImport';
+import HandoverCustomer from './components/HandoverCustomer';
 import SelectCustomer from './components/SelectCustomer';
 import SyncGoodsTable from './components/SyncGoodsTable';
 import styles from './index.less';
@@ -34,6 +35,7 @@ const DownstreamEnterprise = observer(() => {
         syncGoodsModal,
         customerModal,
         importModal,
+        handoverCustomerModal,
         queryParams,
         consumerList,
         warehouseList,
@@ -175,26 +177,25 @@ const DownstreamEnterprise = observer(() => {
             key: 'syncGoodsCount',
             width: 90,
             render: (text: number, _record: any, _index: number) => {
-                // if (_record.syncGoodsCount) {
-                //     return (
-                //         <div className={styles.optWrapper}>
-                //             <Button
-                //                 className={styles.optBtn}
-                //                 onClick={() => {
-                //                     store.setParams({
-                //                         syncGoodsModal: true,
-                //                         subCompanyId: _record.id,
-                //                     });
-                //                 }}
-                //             >
-                //                 {text || '-'}
-                //             </Button>
-                //         </div>
-                //     );
-                // } else {
-                //     return <span>{text || '-'}</span>;
-                // }
-                return <span>{text || '-'}</span>;
+                if (_record.syncGoodsCount) {
+                    return (
+                        <div className={styles.optWrapper}>
+                            <Button
+                                className={styles.optBtn}
+                                onClick={() => {
+                                    store.setParams({
+                                        syncGoodsModal: true,
+                                        subCompanyId: _record.id,
+                                    });
+                                }}
+                            >
+                                {text || '-'}
+                            </Button>
+                        </div>
+                    );
+                } else {
+                    return <span>{text || '-'}</span>;
+                }
             },
         },
         {
@@ -296,7 +297,7 @@ const DownstreamEnterprise = observer(() => {
             title: '操作',
             dataIndex: 'action',
             key: 'action',
-            width: 150,
+            width: 180,
             render: (text, record, index) => {
                 return (
                     <div className={styles.optWrapper}>
@@ -344,7 +345,7 @@ const DownstreamEnterprise = observer(() => {
                                             id: record.id,
                                         });
                                         if (code === 0) {
-                                            store.queryDownstreamEnterpriseList({});
+                                            store.queryDownstreamEnterpriseList();
                                             message.success('删除成功！');
                                         } else {
                                             message.error('删除失败！');
@@ -355,6 +356,17 @@ const DownstreamEnterprise = observer(() => {
                             }}
                         >
                             删除
+                        </Button>
+                        <Button
+                            className={
+                                record.bindStatus === 'YES' ? styles.optBtn : styles.disabledBtn
+                            }
+                            disabled={record.bindStatus === 'YES' ? false : true}
+                            onClick={() => {
+                                store.setParams({ handoverCustomerModal: true });
+                            }}
+                        >
+                            移交客户
                         </Button>
                     </div>
                 );
@@ -371,7 +383,7 @@ const DownstreamEnterprise = observer(() => {
                 onClick: (params: any) => {
                     const param = Object.assign({}, queryParams, params);
                     store.setParams({ queryParams: param });
-                    store.queryDownstreamEnterpriseList({});
+                    store.queryDownstreamEnterpriseList();
                 },
             },
             auth: true,
@@ -382,14 +394,14 @@ const DownstreamEnterprise = observer(() => {
     };
 
     useEffect(() => {
-        store.queryDownstreamEnterpriseList({});
+        store.queryDownstreamEnterpriseList();
     }, []);
 
     const onPaginationChange = (current: number, pageSize?: number) => {
         if (pageSize) {
             store.setParams({ queryParams: { current, pageSize } });
         }
-        store.queryDownstreamEnterpriseList({});
+        store.queryDownstreamEnterpriseList();
     };
 
     const loadMore = useCallback(
@@ -728,6 +740,29 @@ const DownstreamEnterprise = observer(() => {
                 }}
             >
                 <SyncGoodsTable store={store}></SyncGoodsTable>
+            </Modal>
+            <Modal
+                title='移交客户'
+                width={900}
+                className='base-modal'
+                wrapClassName={styles.container}
+                centered
+                destroyOnClose
+                open={handoverCustomerModal}
+                footer={() => {
+                    return (
+                        <div className={styles.handoverFooterWrapper}>
+                            <Button type='primary' onClick={handleSelectCustomer}>
+                                确认移交
+                            </Button>
+                        </div>
+                    );
+                }}
+                onCancel={() => {
+                    store.setParams({ handoverCustomerModal: false });
+                }}
+            >
+                <HandoverCustomer store={store}></HandoverCustomer>
             </Modal>
             {contextHolder}
         </div>

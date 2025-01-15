@@ -18,6 +18,7 @@ export default class DownstreamEnterpriseStore {
     syncGoodsModal: boolean = false; // 商品列表弹窗
     synConfigureModal: boolean = false; //采销协同弹窗
     customerModal: boolean = false; //采销协同-客户选择弹窗
+    handoverCustomerModal: boolean = false; //移交客户弹窗
     dataSource = [];
     queryParams = {
         current: 1,
@@ -47,6 +48,21 @@ export default class DownstreamEnterpriseStore {
         total: 0,
     };
     goodsLoading: boolean = false;
+    authCompList = []; //已授权下游企业
+    authCompQueryParams = {
+        current: 1,
+        pageSize: 10,
+        total: 0,
+        keyword: '',
+        bindStatus: 'YES',
+    };
+    handoverCustomerList = []; //待移交客户列表
+    handoverQueryParams = {
+        current: 1,
+        pageSize: 10,
+        total: 0,
+        keyword: '',
+    };
 
     constructor() {
         makeAutoObservable(this, {}, { autoBind: true });
@@ -262,5 +278,46 @@ export default class DownstreamEnterpriseStore {
         } finally {
             this.goodsLoading = false;
         }
+    });
+
+    //获取已授权的下游企业列表
+    queryAuthCompList = flow(function* (this: DownstreamEnterpriseStore, param) {
+        try {
+            let params = Object.assign({}, this.authCompQueryParams, param, {
+                size: this.authCompQueryParams.pageSize,
+            });
+            const { code, data } = yield request('apiQueryDownstreamEnterpriseList', params);
+            if (code === 0 && data) {
+                const { records, current, size, total } = data;
+                this.authCompList = records;
+                this.authCompQueryParams = {
+                    current,
+                    pageSize: size,
+                    total,
+                    keyword: this.authCompQueryParams.keyword,
+                    bindStatus: 'YES',
+                };
+            }
+        } catch {}
+    });
+
+    //获取待移交客户列表
+    queryHandoverCustomerList = flow(function* (this: DownstreamEnterpriseStore) {
+        try {
+            let params = Object.assign({}, this.handoverQueryParams, {
+                size: this.handoverQueryParams.pageSize,
+            });
+            const { code, data } = yield request('', params);
+            if (code === 0 && data) {
+                const { records, current, size, total } = data;
+                this.handoverCustomerList = records;
+                this.handoverQueryParams = {
+                    current,
+                    pageSize: size,
+                    total,
+                    keyword: this.handoverQueryParams.keyword,
+                };
+            }
+        } catch {}
     });
 }
