@@ -131,7 +131,7 @@ const PromotionExecutionAnalyse = observer(() => {
         },
         {
             title: '赠品成本金额',
-            dataIndex: 'uni_promo_sales_gift_amt',
+            dataIndex: 'uni_promo_sales_gift_cost_amt',
             ellipsis: true,
             width: 100,
             render: (text: any, record: any, index: number) => {
