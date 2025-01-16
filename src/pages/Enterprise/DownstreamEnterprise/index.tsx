@@ -363,7 +363,10 @@ const DownstreamEnterprise = observer(() => {
                             }
                             disabled={record.bindStatus === 'YES' ? false : true}
                             onClick={() => {
-                                store.setParams({ handoverCustomerModal: true });
+                                store.setParams({
+                                    fromCid: record.cid,
+                                    handoverCustomerModal: true,
+                                });
                             }}
                         >
                             移交客户
@@ -743,7 +746,7 @@ const DownstreamEnterprise = observer(() => {
             </Modal>
             <Modal
                 title='移交客户'
-                width={900}
+                width={1000}
                 className='base-modal'
                 wrapClassName={styles.container}
                 centered

@@ -61,8 +61,13 @@ export default class DownstreamEnterpriseStore {
         current: 1,
         pageSize: 10,
         total: 0,
-        keyword: '',
+        queryText: '',
+        areaIds: '',
+        consumerManagerIds: '',
     };
+    fromCid = ''; //移交来源企业id
+    toCid: number = 0; //移交目标企业id
+    selectHandoverCustomers = []; //选择的待移交客户
 
     constructor() {
         makeAutoObservable(this, {}, { autoBind: true });
@@ -306,8 +311,20 @@ export default class DownstreamEnterpriseStore {
         try {
             let params = Object.assign({}, this.handoverQueryParams, {
                 size: this.handoverQueryParams.pageSize,
+                fromCid: this.fromCid,
+                toCid: this.toCid,
             });
-            const { code, data } = yield request('', params);
+            if (this.handoverQueryParams.areaIds.length > 0) {
+                params = Object.assign({}, params, {
+                    areaIds: this.handoverQueryParams.areaIds.split(','),
+                });
+            }
+            if (this.handoverQueryParams.consumerManagerIds.length > 0) {
+                params = Object.assign({}, params, {
+                    consumerManagerIds: this.handoverQueryParams.consumerManagerIds.split(','),
+                });
+            }
+            const { code, data } = yield request('apiQueryHandoverCustomerList', params);
             if (code === 0 && data) {
                 const { records, current, size, total } = data;
                 this.handoverCustomerList = records;
@@ -315,8 +332,25 @@ export default class DownstreamEnterpriseStore {
                     current,
                     pageSize: size,
                     total,
-                    keyword: this.handoverQueryParams.keyword,
+                    queryText: this.handoverQueryParams.queryText,
+                    areaIds: this.handoverQueryParams.areaIds,
+                    consumerManagerIds: this.handoverQueryParams.consumerManagerIds,
                 };
+            }
+        } catch {}
+    });
+
+    //保存移交客户
+    saveHandoverCustomer = flow(function* (this: DownstreamEnterpriseStore) {
+        try {
+            const params = {
+                storeIds: this.selectHandoverCustomers,
+                fromCid: this.fromCid,
+                toCid: this.toCid,
+            };
+            const { code, data } = yield request('apiSaveHandoverCustomer', params);
+            if (code === 0 && data) {
+                message.success('移交成功');
             }
         } catch {}
     });

@@ -14,7 +14,13 @@ interface Props {
 
 const HandoverCustomer = observer((props: Props) => {
     const { store } = props;
-    const { authCompQueryParams, authCompList, handoverQueryParams, handoverCustomerList } = store;
+    const {
+        authCompQueryParams,
+        authCompList,
+        handoverQueryParams,
+        handoverCustomerList,
+        selectHandoverCustomers,
+    } = store;
     const { current, pageSize, total } = handoverQueryParams;
     const filterItems = cloneDeep(FILTER_ARR.handoverCustomer);
 
@@ -30,8 +36,8 @@ const HandoverCustomer = observer((props: Props) => {
         },
         {
             title: '客户名称',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'name',
+            key: 'name',
             width: 150,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -48,8 +54,8 @@ const HandoverCustomer = observer((props: Props) => {
         },
         {
             title: '渠道',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'groupName',
+            key: 'groupName',
             width: 120,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -66,8 +72,8 @@ const HandoverCustomer = observer((props: Props) => {
         },
         {
             title: '状态',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'hasTransfer',
+            key: 'hasTransfer',
             width: 90,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -75,8 +81,8 @@ const HandoverCustomer = observer((props: Props) => {
         },
         {
             title: '老板名称',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'contactName',
+            key: 'contactName',
             width: 120,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -84,8 +90,8 @@ const HandoverCustomer = observer((props: Props) => {
         },
         {
             title: '老板电话',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'contactTel',
+            key: 'contactTel',
             width: 120,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -93,8 +99,8 @@ const HandoverCustomer = observer((props: Props) => {
         },
         {
             title: '地址',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'address',
+            key: 'address',
             width: 120,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -129,13 +135,18 @@ const HandoverCustomer = observer((props: Props) => {
     };
 
     const rowSelection: TableRowSelection<any> = {
-        selectedRowKeys: [],
+        selectedRowKeys: selectHandoverCustomers,
         onChange: (newSelectedRowKeys: React.Key[]) => {
-            // store.setSelectedGoods(newSelectedRowKeys);
+            store.setParams({ selectHandoverCustomers: newSelectedRowKeys });
         },
     };
 
-    const handleCustomerChange = () => {};
+    const handleCustomerChange = (val: number) => {
+        if (val) {
+            store.setParams({ toCid: val });
+            store.queryHandoverCustomerList();
+        }
+    };
 
     const loadMore = useCallback(
         (e: { target: any }) => {
@@ -170,7 +181,7 @@ const HandoverCustomer = observer((props: Props) => {
         <div className={styles.container}>
             <div className={styles.headerArea}>
                 <p>
-                    将该下游企业的客户，移交至{' '}
+                    将该下游企业的客户，移交至：{' '}
                     <Select
                         allowClear
                         showSearch
