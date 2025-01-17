@@ -57,6 +57,7 @@ export default class DownstreamEnterpriseStore {
         bindStatus: 'YES',
     };
     handoverCustomerList = []; //待移交客户列表
+    selectHandoverCustomers = []; //选择的待移交客户
     handoverQueryParams = {
         current: 1,
         pageSize: 10,
@@ -65,9 +66,8 @@ export default class DownstreamEnterpriseStore {
         areaIds: '',
         consumerManagerIds: '',
     };
-    fromCid = ''; //移交来源企业id
+    fromCid: number = 0; //移交来源企业id
     toCid: number = 0; //移交目标企业id
-    selectHandoverCustomers = []; //选择的待移交客户
 
     constructor() {
         makeAutoObservable(this, {}, { autoBind: true });
@@ -318,10 +318,18 @@ export default class DownstreamEnterpriseStore {
                 params = Object.assign({}, params, {
                     areaIds: this.handoverQueryParams.areaIds.split(','),
                 });
+            } else {
+                params = Object.assign({}, params, {
+                    areaIds: [],
+                });
             }
             if (this.handoverQueryParams.consumerManagerIds.length > 0) {
                 params = Object.assign({}, params, {
                     consumerManagerIds: this.handoverQueryParams.consumerManagerIds.split(','),
+                });
+            } else {
+                params = Object.assign({}, params, {
+                    consumerManagerIds: [],
                 });
             }
             const { code, data } = yield request('apiQueryHandoverCustomerList', params);
@@ -340,6 +348,22 @@ export default class DownstreamEnterpriseStore {
         } catch {}
     });
 
+    @action
+    clearModalData = () => {
+        this.fromCid = 0;
+        this.toCid = 0;
+        this.selectHandoverCustomers = [];
+        this.handoverCustomerList = [];
+        this.handoverQueryParams = {
+            current: 1,
+            pageSize: 10,
+            total: 0,
+            queryText: '',
+            areaIds: '',
+            consumerManagerIds: '',
+        };
+    };
+
     //保存移交客户
     saveHandoverCustomer = flow(function* (this: DownstreamEnterpriseStore) {
         try {
@@ -348,8 +372,10 @@ export default class DownstreamEnterpriseStore {
                 fromCid: this.fromCid,
                 toCid: this.toCid,
             };
-            const { code, data } = yield request('apiSaveHandoverCustomer', params);
-            if (code === 0 && data) {
+            const { code } = yield request('apiSaveHandoverCustomer', params);
+            if (code === 0) {
+                this.handoverCustomerModal = false;
+                this.clearModalData();
                 message.success('移交成功');
             }
         } catch {}

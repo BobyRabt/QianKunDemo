@@ -746,7 +746,10 @@ const ListFilter = (props, ref) => {
                         {props.list &&
                             props.list?.length > 0 &&
                             props.list?.map((item, index) => (
-                                <Option value={item?.value && String(item?.value)}>
+                                <Option
+                                    key={item?.value}
+                                    value={item?.value && String(item?.value)}
+                                >
                                     {item?.label}
                                 </Option>
                             ))}
@@ -759,7 +762,7 @@ const ListFilter = (props, ref) => {
                 label={props.label}
                 value={
                     props.multiple
-                        ? props.value.split(',').filter((item) => item !== '')
+                        ? props.value?.split(',')?.filter((item) => item !== '')
                         : props.value
                 }
                 disabled={props.disabled}
@@ -822,7 +825,7 @@ const ListFilter = (props, ref) => {
                 label={props.label}
                 value={
                     props.multiple
-                        ? props.value.split(',').filter((item) => item !== '')
+                        ? props.value?.split(',')?.filter((item) => item !== '')
                         : props.value
                 }
                 disabled={props.disabled}

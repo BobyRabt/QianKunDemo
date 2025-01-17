@@ -24,6 +24,18 @@ const HandoverCustomer = observer((props: Props) => {
     const { current, pageSize, total } = handoverQueryParams;
     const filterItems = cloneDeep(FILTER_ARR.handoverCustomer);
 
+    useEffect(() => {
+        if (filterItems.length > 0) {
+            filterItems.forEach((item) => {
+                if (item.paramName === 'areaIds' || item.paramName === 'consumerManagerIds') {
+                    item.params = {
+                        fromCid: store.fromCid as any,
+                    };
+                }
+            });
+        }
+    }, [filterItems]);
+
     const columns = [
         {
             title: '序号',
@@ -45,8 +57,8 @@ const HandoverCustomer = observer((props: Props) => {
         },
         {
             title: '客户编码',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'consumerCode',
+            key: 'consumerCode',
             width: 150,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -63,8 +75,8 @@ const HandoverCustomer = observer((props: Props) => {
         },
         {
             title: '所属业务员',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'consumerManagerName',
+            key: 'consumerManagerName',
             width: 120,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
@@ -76,7 +88,7 @@ const HandoverCustomer = observer((props: Props) => {
             key: 'hasTransfer',
             width: 90,
             render: (text: number, record: any, index: number) => {
-                return <span>{text || '-'}</span>;
+                return <span>{text ? '已移交' : '未移交' || '-'}</span>;
             },
         },
         {
@@ -101,7 +113,7 @@ const HandoverCustomer = observer((props: Props) => {
             title: '地址',
             dataIndex: 'address',
             key: 'address',
-            width: 120,
+            width: 300,
             render: (text: number, record: any, index: number) => {
                 return <span>{text || '-'}</span>;
             },
@@ -199,7 +211,11 @@ const HandoverCustomer = observer((props: Props) => {
             <div className={styles.bodyArea}>
                 <p style={{ marginBottom: 10 }}>请选择需要移交的客户：</p>
                 <div className={styles.filterContainer}>
-                    <ListFilter filterItems={filterItems} btnGroupConfig={btnGroupConfig} />
+                    <ListFilter
+                        filterItems={filterItems}
+                        btnGroupConfig={btnGroupConfig}
+                        filterValues={handoverQueryParams}
+                    />
                 </div>
                 <div className={styles.tableContainer}>
                     <div className='base-table' style={{ width: '100%' }}>
@@ -207,7 +223,7 @@ const HandoverCustomer = observer((props: Props) => {
                             id='HandoverCustomerTable'
                             rowClassName={(record, i) => (i % 2 === 1 ? styles.even : '')}
                             loading={false}
-                            scroll={{ x: window.innerWidth - 500, y: window.innerHeight - 370 }}
+                            scroll={{ x: window.innerWidth - 500, y: window.innerHeight - 900 }}
                             columns={columns}
                             dataSource={handoverCustomerList}
                             rowKey='id'

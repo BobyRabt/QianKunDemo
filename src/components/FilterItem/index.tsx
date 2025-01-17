@@ -123,15 +123,15 @@ export default forwardRef(
                 .css({
                     left: 'auto',
                 });
-            // $(labelDom)
-            //     .parent()
-            //     .find('.ant-select-single .ant-select-selector')
-            //     .first()
-            //     .find('.ant-select-selection-search')
-            //     .first()
-            //     .css({
-            //         left: `${left}px`,
-            //     });
+            $(labelDom)
+                .parent()
+                .find('.ant-select-single .ant-select-selector')
+                .first()
+                .find('.ant-select-selection-search')
+                .first()
+                .css({
+                    left: `${left}px`,
+                });
             $(labelDom)
                 .parent()
                 .find('.ant-cascader-picker')

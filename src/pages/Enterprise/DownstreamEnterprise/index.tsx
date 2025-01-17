@@ -483,6 +483,11 @@ const DownstreamEnterprise = observer(() => {
         }
     };
 
+    // 移交客户
+    const handleSaveHandoverCustomer = () => {
+        store.saveHandoverCustomer();
+    };
+
     return (
         <div className={styles.container}>
             <div className={styles.filterContainer}>
@@ -755,13 +760,14 @@ const DownstreamEnterprise = observer(() => {
                 footer={() => {
                     return (
                         <div className={styles.handoverFooterWrapper}>
-                            <Button type='primary' onClick={handleSelectCustomer}>
+                            <Button type='primary' onClick={handleSaveHandoverCustomer}>
                                 确认移交
                             </Button>
                         </div>
                     );
                 }}
                 onCancel={() => {
+                    store.clearModalData();
                     store.setParams({ handoverCustomerModal: false });
                 }}
             >

@@ -134,6 +134,9 @@ export const FILTER_ARR = {
             apiName: 'apiMambaStoreAreaList',
             configId: 'id',
             configName: 'name',
+            params: {
+                fromCid: null,
+            },
         },
         {
             name: FilterItems.SELECT_FILTER,
@@ -146,6 +149,9 @@ export const FILTER_ARR = {
             apiName: 'apiMambaStoreUserList',
             configId: 'id',
             configName: 'name',
+            params: {
+                fromCid: null,
+            },
         },
         {
             name: FilterItems.INPUT,
