@@ -1,6 +1,6 @@
 import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
-import { Divider, Pagination, Select, Table } from 'antd';
+import { Divider, Pagination, Select, Table, Tag } from 'antd';
 import { TableRowSelection } from 'antd/es/table/interface';
 import { cloneDeep, concat, debounce, pullAll } from 'lodash';
 import { observer } from 'mobx-react-lite';
@@ -20,6 +20,8 @@ const HandoverCustomer = observer((props: Props) => {
         handoverQueryParams,
         handoverCustomerList,
         selectHandoverCustomers,
+        fromCid,
+        fromCidName,
     } = store;
     const { current, pageSize, total } = handoverQueryParams;
     const filterItems = cloneDeep(FILTER_ARR.handoverCustomer);
@@ -29,7 +31,7 @@ const HandoverCustomer = observer((props: Props) => {
             filterItems.forEach((item) => {
                 if (item.paramName === 'areaIds' || item.paramName === 'consumerManagerIds') {
                     item.params = {
-                        fromCid: store.fromCid as any,
+                        fromCid: fromCid as any,
                     };
                 }
             });
@@ -214,7 +216,7 @@ const HandoverCustomer = observer((props: Props) => {
         <div className={styles.container}>
             <div className={styles.headerArea}>
                 <p>
-                    将该下游企业的客户，移交至：{' '}
+                    将<Tag>{fromCidName}</Tag>的客户，移交至：{' '}
                     <Select
                         allowClear
                         showSearch

@@ -365,6 +365,7 @@ const DownstreamEnterprise = observer(() => {
                             onClick={() => {
                                 store.setParams({
                                     fromCid: record.cid,
+                                    fromCidName: record.cidName,
                                     handoverCustomerModal: true,
                                 });
                             }}

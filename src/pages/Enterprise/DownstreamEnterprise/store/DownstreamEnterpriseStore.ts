@@ -66,6 +66,7 @@ export default class DownstreamEnterpriseStore {
         areaIds: '',
         consumerManagerIds: '',
     };
+    fromCidName: string = ''; //移交来源企业名称
     fromCid: number = 0; //移交来源企业id
     toCid: number = 0; //移交目标企业id
 
