@@ -5,29 +5,6 @@
     box-sizing: border-box;
     font-size: 12px;
 
-    .body {
-        display: flex;
-
-        :global(.ant-table-container) {
-            margin: 0 !important;
-        }
-
-        :global(.ant-table-wrapper .ant-table-footer) {
-            background-color: #fff;
-        }
-
-        .footer {
-            display: flex;
-            justify-content: space-between;
-
-            p {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-            }
-        }
-    }
-
     :global(.ant-pagination .ant-pagination-item) {
         min-width: 26px;
         height: 26px;
@@ -38,5 +15,19 @@
         display: flex !important;
         align-items: center !important;
         justify-content: space-between !important;
+    }
+
+    .footer {
+        display: flex;
+        justify-content: space-between;
+
+        .leftTotal {
+            line-height: 36px;
+            color: rgba(0, 0, 0, 0.88);
+        }
+    }
+
+    :global(.ant-table-wrapper .ant-table-footer) {
+        padding: 0;
     }
 }

@@ -1,8 +1,8 @@
 import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
-import { Divider, Select, Table } from 'antd';
+import { Divider, Pagination, Select, Table } from 'antd';
 import { TableRowSelection } from 'antd/es/table/interface';
-import { cloneDeep, debounce } from 'lodash';
+import { cloneDeep, concat, debounce, pullAll } from 'lodash';
 import { observer } from 'mobx-react-lite';
 import { useCallback, useEffect, useMemo } from 'react';
 import DownstreamEnterpriseStore from '../../store/DownstreamEnterpriseStore';
@@ -148,8 +148,29 @@ const HandoverCustomer = observer((props: Props) => {
 
     const rowSelection: TableRowSelection<any> = {
         selectedRowKeys: selectHandoverCustomers,
-        onChange: (newSelectedRowKeys: React.Key[]) => {
-            store.setParams({ selectHandoverCustomers: newSelectedRowKeys });
+
+        onSelect: (record: { id: number }, selected: any) => {
+            let newArr = [];
+            if (selected) {
+                // 选中，添加
+                newArr = [...selectHandoverCustomers, record.id];
+            } else {
+                // 取消选择
+                newArr = selectHandoverCustomers.filter((item) => item !== record.id);
+            }
+            store.setParams({ selectHandoverCustomers: newArr });
+        },
+        onSelectAll: (selected: boolean, selectedRows: any, changeRows: { id: number }[]) => {
+            const changeIds = changeRows.map((item: { id: number }) => item.id);
+            let newArr = [];
+            if (selected) {
+                // 全选把change的记录加入
+                newArr = concat(selectHandoverCustomers, changeIds);
+            } else {
+                // 取消全选把change的记录筛选掉
+                newArr = [...pullAll(selectHandoverCustomers, changeIds)];
+            }
+            store.setParams({ selectHandoverCustomers: newArr });
         },
     };
 
@@ -228,16 +249,27 @@ const HandoverCustomer = observer((props: Props) => {
                             dataSource={handoverCustomerList}
                             rowKey='id'
                             rowSelection={rowSelection}
-                            pagination={{
-                                current,
-                                pageSize,
-                                total,
-                                pageSizeOptions: [10, 20, 50, 100, 200],
-                                onChange: onPaginationChange,
-                                showSizeChanger: true,
-                                showTotal: (total) => {
-                                    return `共${total}条记录`;
-                                },
+                            pagination={false}
+                            footer={() => {
+                                return (
+                                    <div className={styles.footer}>
+                                        <div className={styles.leftTotal}>
+                                            已选择{selectHandoverCustomers.length}条记录
+                                        </div>
+                                        <div className={styles.rightPage}>
+                                            <Pagination
+                                                size='small'
+                                                current={current}
+                                                pageSize={pageSize}
+                                                pageSizeOptions={['10', '20', '50', '100', '200']}
+                                                total={total}
+                                                showTotal={(total) => `共${total}条记录`}
+                                                showSizeChanger
+                                                onChange={onPaginationChange}
+                                            />
+                                        </div>
+                                    </div>
+                                );
                             }}
                         />
                     </div>
