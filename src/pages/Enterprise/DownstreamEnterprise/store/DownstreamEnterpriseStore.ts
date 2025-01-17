@@ -294,7 +294,9 @@ export default class DownstreamEnterpriseStore {
             const { code, data } = yield request('apiQueryDownstreamEnterpriseList', params);
             if (code === 0 && data) {
                 const { records, current, size, total } = data;
-                this.authCompList = records;
+                this.authCompList = records.filter(
+                    (item: { cid: number }) => item.cid !== this.fromCid,
+                );
                 this.authCompQueryParams = {
                     current,
                     pageSize: size,
