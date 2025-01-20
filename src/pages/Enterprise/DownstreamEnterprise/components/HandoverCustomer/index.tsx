@@ -246,7 +246,7 @@ const HandoverCustomer = observer((props: Props) => {
                             id='HandoverCustomerTable'
                             rowClassName={(record, i) => (i % 2 === 1 ? styles.even : '')}
                             loading={false}
-                            scroll={{ x: window.innerWidth - 500, y: window.innerHeight - 900 }}
+                            scroll={{ x: window.innerWidth - 500, y: window.innerHeight - 500 }}
                             columns={columns}
                             dataSource={handoverCustomerList}
                             rowKey='id'
