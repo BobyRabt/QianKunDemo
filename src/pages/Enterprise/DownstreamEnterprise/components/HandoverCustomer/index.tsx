@@ -4,7 +4,7 @@ import { Divider, Pagination, Select, Table, Tag } from 'antd';
 import { TableRowSelection } from 'antd/es/table/interface';
 import { cloneDeep, concat, debounce, pullAll } from 'lodash';
 import { observer } from 'mobx-react-lite';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import DownstreamEnterpriseStore from '../../store/DownstreamEnterpriseStore';
 import styles from './index.less';
 
@@ -24,19 +24,21 @@ const HandoverCustomer = observer((props: Props) => {
         fromCidName,
     } = store;
     const { current, pageSize, total } = handoverQueryParams;
-    const filterItems = cloneDeep(FILTER_ARR.handoverCustomer);
+    const [filterItems, setFilterItems] = useState(cloneDeep(FILTER_ARR.handoverCustomer));
 
     useEffect(() => {
         if (filterItems.length > 0) {
-            filterItems.forEach((item) => {
+            let newFilterArr = cloneDeep(filterItems);
+            newFilterArr.forEach((item) => {
                 if (item.paramName === 'areaIds' || item.paramName === 'consumerManagerIds') {
                     item.params = {
                         fromCid: fromCid as any,
                     };
                 }
             });
+            setFilterItems(newFilterArr);
         }
-    }, [filterItems]);
+    }, []);
 
     const columns = [
         {
