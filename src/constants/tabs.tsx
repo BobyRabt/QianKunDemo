@@ -164,7 +164,7 @@ export const allTabs: Tab[] = [
         isMircoApp: true,
     },
     {
-        label: '查看满赠方案',
+        label: '编辑商品',
         key: 'marketCenter/fullGift/giftGoods',
         menuKey: 'headquarterSaas',
         mircoAppName: 'market-center',
@@ -192,7 +192,7 @@ export const allTabs: Tab[] = [
         isMircoApp: true,
     },
     {
-        label: '查看满减方案',
+        label: '编辑商品',
         key: 'marketCenter/fullReduction/reductionGoods',
         menuKey: 'headquarterSaas',
         mircoAppName: 'market-center',
