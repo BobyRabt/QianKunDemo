@@ -375,11 +375,15 @@ export default class DownstreamEnterpriseStore {
                 fromCid: this.fromCid,
                 toCid: this.toCid,
             };
-            const { code } = yield request('apiSaveHandoverCustomer', params);
+            const { code, data, message: msg } = yield request('apiSaveHandoverCustomer', params);
             if (code === 0) {
                 this.handoverCustomerModal = false;
                 this.clearModalData();
-                message.success('移交成功');
+                const { successCount, failList } = data;
+                const info = `移交成功${successCount || 0}个客户，失败${failList?.length || 0}个客户`;
+                message.info(info);
+            } else {
+                message.error(msg);
             }
         } catch {}
     });
