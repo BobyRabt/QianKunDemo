@@ -26,6 +26,7 @@ p {
 
 #root {
     height: calc(100vh - 93px);
+    overflow-y: scroll;
 }
 
 span {

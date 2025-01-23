@@ -1,0 +1,37 @@
+.container {
+    width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+    box-sizing: border-box;
+    font-size: 12px;
+
+    :global(.ant-pagination .ant-pagination-item) {
+        min-width: 26px;
+        height: 26px;
+        line-height: 26px;
+    }
+
+    :global(.ant-modal-content .ant-modal-footer) {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+
+    .footer {
+        display: flex;
+        justify-content: space-between;
+
+        .leftTotal {
+            line-height: 36px;
+            color: rgba(0, 0, 0, 0.88);
+        }
+    }
+
+    :global(.ant-table-wrapper .ant-table-footer) {
+        padding: 0;
+    }
+
+    :global(.ant-select:hover .ant-select-clear) {
+        right: 11px !important;
+    }
+}

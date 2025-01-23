@@ -89,12 +89,12 @@ const GoodsManagement = () => {
         },
         {
             title: '重量',
-            dataIndex: '',
-            key: '',
+            dataIndex: 'weight',
+            key: 'weight',
             width: 120,
-            // render: (text: number, _record: any, _index: number) => {
-            //     return <span>{text || '-'}</span>;
-            // },
+            render: (text: number, _record: any, _index: number) => {
+                return <span>{text || '-'}</span>;
+            },
         },
         {
             title: '供货渠道',

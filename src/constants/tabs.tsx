@@ -3,6 +3,7 @@ import CustomizedTag from '@/pages/Enterprise/CustomizedTag';
 import DownstreamEnterprise from '@/pages/Enterprise/DownstreamEnterprise';
 import GoodsManagement from '@/pages/Enterprise/GoodsManagement';
 import AuditPerformanAnalyse from '@/pages/HeadquarterSaas/AuditPerformanAnalyse';
+import AuditPerformanAnalyseDetail from '@/pages/HeadquarterSaas/AuditPerformanAnalyseDetail';
 import PromotionExecutionAnalyse from '@/pages/HeadquarterSaas/PromotionExecutionAnalyse';
 import RebateImplementAnalyse from '@/pages/HeadquarterSaas/RebateImplementAnalyse';
 import EmployeeList from '@/pages/SystemSetting/EmployeeList';
@@ -65,9 +66,15 @@ export const allTabs: Tab[] = [
         menuKey: 'headquarterSaas',
     },
     {
-        label: '稽核执行分析',
+        label: '检核执行分析',
         key: 'AuditPerformanAnalyse',
         component: AuditPerformanAnalyse,
+        menuKey: 'headquarterSaas',
+    },
+    {
+        label: '检核执行明细',
+        key: 'AuditPerformanAnalyseDetail',
+        component: AuditPerformanAnalyseDetail,
         menuKey: 'headquarterSaas',
     },
     {
@@ -157,7 +164,7 @@ export const allTabs: Tab[] = [
         isMircoApp: true,
     },
     {
-        label: '查看满赠方案',
+        label: '编辑商品',
         key: 'marketCenter/fullGift/giftGoods',
         menuKey: 'headquarterSaas',
         mircoAppName: 'market-center',
@@ -185,7 +192,7 @@ export const allTabs: Tab[] = [
         isMircoApp: true,
     },
     {
-        label: '查看满减方案',
+        label: '编辑商品',
         key: 'marketCenter/fullReduction/reductionGoods',
         menuKey: 'headquarterSaas',
         mircoAppName: 'market-center',

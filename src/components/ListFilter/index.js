@@ -634,6 +634,35 @@ const ListFilter = (props, ref) => {
                 }
             }
 
+            // 返利方案和商品数据需要下游企业的cid进行过滤
+            const cidFilter = filterItems.filter((item) => item.paramName === 'cid');
+            const cidValueList =
+                cidFilter && cidFilter[0]?.value.length > 0 ? cidFilter[0].value.split(',') : [];
+            const aggIndex = filterItems.findIndex((item) => item.paramName === 'agreement_id');
+            const goodsIndex = filterItems.findIndex((item) => item.paramName === 'goods_id');
+
+            if (aggIndex !== -1) {
+                if (cidFilter?.length > 0 && cidValueList?.length === 1) {
+                    filterItems[aggIndex].disabled = false;
+                    filterItems[aggIndex].params = { cid: Number(cidFilter[0].value) };
+                } else {
+                    filterItems[aggIndex].disabled = true;
+                    filterItems[aggIndex].params = { cid: '' };
+                    filterItems[aggIndex].value = '';
+                }
+            }
+
+            if (goodsIndex !== -1) {
+                if (cidFilter?.length > 0 && cidValueList?.length === 1) {
+                    filterItems[goodsIndex].disabled = false;
+                    filterItems[goodsIndex].params = { cid: Number(cidFilter[0].value) };
+                } else {
+                    filterItems[goodsIndex].disabled = true;
+                    filterItems[goodsIndex].params = { cid: '' };
+                    filterItems[goodsIndex].value = '';
+                }
+            }
+
             // TODO 条件改变未进行搜索时  下载参数已经是变更过的值了  bug
             if (names || names === '') {
                 setSelectedFilterNames(name, names, downloadRef);
@@ -717,7 +746,10 @@ const ListFilter = (props, ref) => {
                         {props.list &&
                             props.list?.length > 0 &&
                             props.list?.map((item, index) => (
-                                <Option value={item?.value && String(item?.value)}>
+                                <Option
+                                    key={item?.value}
+                                    value={item?.value && String(item?.value)}
+                                >
                                     {item?.label}
                                 </Option>
                             ))}
@@ -730,9 +762,10 @@ const ListFilter = (props, ref) => {
                 label={props.label}
                 value={
                     props.multiple
-                        ? props.value.split(',').filter((item) => item !== '')
+                        ? props.value?.split(',')?.filter((item) => item !== '')
                         : props.value
                 }
+                disabled={props.disabled}
                 maxTagTextSize={props.label.length > 5 ? 2 : 3}
                 type={FilterType[props.multiple ? 'MSELECT' : 'SSELECT']}
                 content={
@@ -792,7 +825,7 @@ const ListFilter = (props, ref) => {
                 label={props.label}
                 value={
                     props.multiple
-                        ? props.value.split(',').filter((item) => item !== '')
+                        ? props.value?.split(',')?.filter((item) => item !== '')
                         : props.value
                 }
                 disabled={props.disabled}

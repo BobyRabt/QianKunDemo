@@ -40,11 +40,10 @@ const CustomizedTag = observer(() => {
             title: '标签值',
             dataIndex: 'tagValues',
             ellipsis: true,
-            width: 100,
             render: (text: any, record: any) => {
                 return record.tagValues.map(
                     (item: { id: number; tagValue: string }, index: number) => (
-                        <span key={item.id}>
+                        <span key={item.id} title={item.tagValue}>
                             {item.tagValue}
                             {index === record.tagValues?.length - 1 ? '' : '、'}
                         </span>
@@ -94,7 +93,7 @@ const CustomizedTag = observer(() => {
             <div className={styles.body}>
                 <div className='base-table' style={{ width: '100%' }}>
                     <Table
-                        id='promotionExecutionAnalyseTable'
+                        id='customizedTagTable'
                         rowClassName={(record, i) => (i % 2 === 1 ? styles.even : '')}
                         loading={listLoading}
                         className={styles.table}

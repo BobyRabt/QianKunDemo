@@ -1,7 +1,6 @@
 import { ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
 import { Table } from 'antd';
-import { SorterResult } from 'antd/es/table/interface';
 import dayjs from 'dayjs';
 import { cloneDeep } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
@@ -12,15 +11,15 @@ import auditPerformanAnalyseStore from './store/auditPerformanAnalyseStore';
 const AuditPerformanAnalyse = observer(() => {
     const store = useLocalObservable(() => new auditPerformanAnalyseStore());
     const filterItems = cloneDeep(FILTER_ARR.auditPerformanAnalyse);
-    const { listLoading, queryParams, pageData, pollFlag } = store;
+    const { listLoading, queryParams, pageData } = store;
     const { current, pageSize, total } = queryParams;
 
     useEffect(() => {
         const params = {
-            beginDate: dayjs().startOf('month').format('YYYY-MM-DD'),
-            endDate: dayjs().format('YYYY-MM-DD'),
+            dateRangeStart: dayjs().subtract(5, 'months').startOf('month').format('YYYY-MM-DD'),
+            dateRangeEnd: dayjs().endOf('month').format('YYYY-MM-DD'),
         };
-        // store.setQueryParams(Object.assign({}, queryParams, params));
+        store.setQueryParams(Object.assign({}, queryParams, params));
     }, []);
 
     const btnGroupConfig = {
@@ -50,7 +49,7 @@ const AuditPerformanAnalyse = observer(() => {
         },
         {
             title: '任务编号',
-            dataIndex: '',
+            dataIndex: 'id',
             ellipsis: true,
             width: 200,
             render: (text: any, record: any, index: number) => {
@@ -59,7 +58,7 @@ const AuditPerformanAnalyse = observer(() => {
         },
         {
             title: '任务名称',
-            dataIndex: '',
+            dataIndex: 'taskName',
             ellipsis: true,
             width: 200,
             render: (text: any, record: any, index: number) => {
@@ -68,7 +67,7 @@ const AuditPerformanAnalyse = observer(() => {
         },
         {
             title: '下游企业',
-            dataIndex: '',
+            dataIndex: 'cidName',
             ellipsis: true,
             width: 200,
             render: (text: any, record: any, index: number) => {
@@ -77,7 +76,7 @@ const AuditPerformanAnalyse = observer(() => {
         },
         {
             title: '上报客户数',
-            dataIndex: '',
+            dataIndex: 'reportStoreCnt',
             ellipsis: true,
             width: 100,
             render: (text: any, record: any, index: number) => {
@@ -86,7 +85,7 @@ const AuditPerformanAnalyse = observer(() => {
         },
         {
             title: '上报次数',
-            dataIndex: '',
+            dataIndex: 'reportCnt',
             ellipsis: true,
             width: 100,
             render: (text: any, record: any, index: number) => {
@@ -95,18 +94,47 @@ const AuditPerformanAnalyse = observer(() => {
         },
         {
             title: '上报人数',
-            dataIndex: '',
+            dataIndex: 'reporterCnt',
             ellipsis: true,
             width: 100,
             render: (text: any, record: any, index: number) => {
                 return text || '-';
             },
         },
+        {
+            title: '操作',
+            dataIndex: 'action',
+            key: 'action',
+            width: 100,
+            render: (text: any, record: any, index: number) => {
+                return (
+                    <>
+                        <span
+                            className={styles.distribute}
+                            onClick={() => {
+                                (window as any).openFreeTab(
+                                    `AuditPerformanAnalyseDetail-${record.id}`,
+                                    '检核执行明细',
+                                    {
+                                        id: record.id,
+                                        taskName: record.taskName,
+                                        cidName: record.cidName,
+                                    },
+                                );
+                            }}
+                        >
+                            明细
+                        </span>
+                    </>
+                );
+            },
+        },
     ];
 
     const onPaginationChange = (current: number, pageSize?: number) => {
         if (pageSize) {
-            store.setQueryParams({ current, pageSize });
+            const params = Object.assign({}, queryParams, { current, pageSize });
+            store.setQueryParams(params);
         }
     };
 
@@ -118,22 +146,9 @@ const AuditPerformanAnalyse = observer(() => {
                 filterValues={store.queryParams}
             />
             <div className={styles.body}>
-                {/* <div className={styles.optBtnWrapper}>
-                    <Button
-                        loading={pollFlag}
-                        disabled={pollFlag}
-                        type='primary'
-                        className={styles.create_btn}
-                        onClick={() => {
-                            store.updatePromotionList();
-                        }}
-                    >
-                        {pollFlag ? '正在处理' : '刷新促销'}
-                    </Button>
-                </div> */}
                 <div className='base-table' style={{ width: '100%' }}>
                     <Table
-                        id='promotionExecutionAnalyseTable'
+                        id='auditPerformanAnalyseTable'
                         rowClassName={(record, i) => (i % 2 === 1 ? styles.even : '')}
                         loading={listLoading}
                         className={styles.table}
@@ -151,12 +166,6 @@ const AuditPerformanAnalyse = observer(() => {
                             showTotal: (total) => {
                                 return `共${total}条记录`;
                             },
-                        }}
-                        sortDirections={['ascend', 'descend']}
-                        onChange={(_1, _2, sorter: SorterResult<any> | SorterResult<any>[]) => {
-                            // @ts-ignore
-                            const { order, field } = sorter;
-                            store.switchOrder(field, order);
                         }}
                     />
                 </div>

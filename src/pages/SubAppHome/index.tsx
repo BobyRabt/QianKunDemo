@@ -43,13 +43,12 @@ const SubAppHome = () => {
         }
     };
 
-    const openFreeTab = (event: any) => {
-        const { key, title, params } = event;
+    const openFreeTab = (key: string, title?: string, params?: any) => {
         const find = GlobalStore.tabs.find((i) => i?.key === key);
         if (find) {
             setActiveTabKey(key);
         } else {
-            const newTabKey = GlobalStore.addFreeTab(key, title, params || {});
+            const newTabKey = GlobalStore.addFreeTab(key, title || '', params || {});
             if (newTabKey) {
                 setActiveTabKey(key);
             }

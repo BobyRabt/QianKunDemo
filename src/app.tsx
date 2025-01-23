@@ -105,13 +105,21 @@ const queryMenuList = async (defaultMenuData: any[]) => {
             if (topMenuKey.includes(item.code)) {
                 defaultMenu.push(item);
 
+                // 有集团云管家和营销通资源时获取营销通环境
                 if (item.code === '100000006') {
-                    // 有集团云管家资源时获取营销通环境
-                    queryMarketEnv();
+                    //集团管家菜单
+                    const saasObj = data.find(
+                        (item: { code: string }) => item.code === '100000006',
+                    );
+                    if (
+                        saasObj &&
+                        saasObj.children.some((item: { code: string }) => item.code === '100000007')
+                    ) {
+                        queryMarketEnv();
+                    }
                 }
             }
         });
-        Storage.save('sourceList', JSON.stringify(data));
         emit('updateUserInfo');
     }
     return defaultMenu;
@@ -279,6 +287,7 @@ export const useQiankunStateForSlave = () => {
         const userInfoCache = Storage.load('userInfo');
         const authorization = Storage.load('authorization');
         const refreshToken = Storage.load('refreshToken');
+
 
         if (tenantCache && userInfoCache) {
             Session.save('isStarShip', '1');

@@ -74,6 +74,26 @@ export default {
         url: '/api/subCompany/list-level',
         method: 'get',
     },
+    // 下游企业-移交客户列表
+    apiQueryHandoverCustomerList: {
+        url: '/api/store-transfer/mamba-store-page-list',
+        method: 'post',
+    },
+    // 下游企业-保存移交客户
+    apiSaveHandoverCustomer: {
+        url: '/api/store-transfer/transfer',
+        method: 'post',
+    },
+    // 下游企业-移交客户片区列表
+    apiMambaStoreAreaList: {
+        url: '/api/store-transfer/mamba-store-area-list',
+        method: 'get',
+    },
+    // 下游企业-移交客户业务员列表
+    apiMambaStoreUserList: {
+        url: '/api/store-transfer/mamba-user-list',
+        method: 'get',
+    },
     //自定义标签-列表
     aipQueryTagList: {
         url: '/api/tag/list',
