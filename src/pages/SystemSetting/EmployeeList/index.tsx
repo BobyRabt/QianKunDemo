@@ -1,7 +1,4 @@
-import { ListFilter } from '@/components';
-import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
 import { Button, message, Modal, Table } from 'antd';
-import { cloneDeep } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
 import { Key, useEffect, useRef, useState } from 'react';
 import AddEmployee from './components/AddEmployee';
@@ -10,7 +7,6 @@ import EmployeeListStore from './store/EmployeeListStore';
 
 const EmployeeList = observer(() => {
     const store = useLocalObservable(() => new EmployeeListStore());
-    const filterItems = cloneDeep(FILTER_ARR.auditPerformanAnalyse);
     const { listLoading, queryParams, pageData, addEmployeeModalVisible, roleList } = store;
     const { current, pageSize, total } = queryParams;
     const [modal, contextHolder] = Modal.useModal();
@@ -21,20 +17,6 @@ const EmployeeList = observer(() => {
         store.fetchListData({});
         store.fetchRoleListData();
     }, []);
-
-    const btnGroupConfig = {
-        [ButtonType.QUERY]: {
-            callback: {
-                onClick: (params: any) => {
-                    store.setParams({ queryParams: Object.assign({}, queryParams, params) });
-                },
-            },
-            auth: true,
-        },
-        [ButtonType.RESET]: {
-            auth: true,
-        },
-    };
 
     const columns = [
         {
@@ -215,11 +197,6 @@ const EmployeeList = observer(() => {
 
     return (
         <div className={styles.container}>
-            <ListFilter
-                filterItems={filterItems}
-                btnGroupConfig={btnGroupConfig}
-                filterValues={store.queryParams}
-            />
             <div className={styles.body}>
                 <div className={styles.optBtnWrapper}>
                     <Button
