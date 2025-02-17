@@ -1,10 +1,9 @@
-import { ListFilter } from '@/components';
+import { BaseTable, ListFilter } from '@/components';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
-import { Table, Tooltip } from 'antd';
+import { Tooltip } from 'antd';
 import { cloneDeep } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
-import { useCallback, useEffect, useMemo } from 'react';
-import { Resizable } from 'react-resizable';
+import { useEffect, useMemo } from 'react';
 import styles from './index.less';
 import rebateImplementAnalyseStore from './store/rebateImplementAnalyseStore';
 
@@ -269,23 +268,6 @@ const RebateImplementAnalyse = observer(() => {
         }
     };
 
-    const ResizableTitle = useCallback((props: any) => {
-        const { onResize, width, ...restProps } = props;
-        if (!width) {
-            return <th {...restProps} />;
-        }
-        return (
-            <Resizable
-                width={width}
-                height={0}
-                onResize={onResize}
-                draggableOpts={{ enableUserSelectHack: false }}
-            >
-                <th {...restProps} />
-            </Resizable>
-        );
-    }, []);
-
     return (
         <div className={styles.container}>
             <ListFilter
@@ -295,18 +277,13 @@ const RebateImplementAnalyse = observer(() => {
             />
             <div className={styles.body}>
                 <div className='base-table' style={{ width: '100%' }}>
-                    <Table
+                    <BaseTable
                         id='rebateImplementAnalyseTable'
                         loading={listLoading}
                         className={styles.table}
                         rowKey={(record) => record?.id}
                         scroll={{ x: window.innerWidth - 500, y: window.innerHeight - 350 }}
                         columns={columns}
-                        components={{
-                            header: {
-                                cell: ResizableTitle,
-                            },
-                        }}
                         dataSource={pageData}
                         pagination={{
                             current,

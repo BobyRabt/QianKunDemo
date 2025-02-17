@@ -1,5 +1,5 @@
 {
-    "version": "1.2.0",
+    "version": "1.4.0",
     "private": true,
     "author": "lzh <1329931443@qq.com>",
     "scripts": {
@@ -28,10 +28,15 @@
         ]
     },
     "dependencies": {
-        "@ant-design/icons": "^5.0.1",
+        "@ant-design/icons": "^5.6.0",
         "@ant-design/pro-components": "^2.4.4",
+        "@dnd-kit/accessibility": "^3.1.1",
+        "@dnd-kit/core": "^6.3.1",
+        "@dnd-kit/modifiers": "^9.0.0",
+        "@dnd-kit/sortable": "^10.0.0",
+        "@dnd-kit/utilities": "^3.2.2",
         "@umijs/max": "4.3.36",
-        "antd": "^5.21.3",
+        "antd": "^5.23.4",
         "axios": "^1.7.7",
         "classnames": "^2.5.1",
         "jquery": "^3.7.1",
@@ -43,6 +48,8 @@
         "mobx-react-lite": "^4.0.7",
         "patch-package": "6.5.1",
         "query-string": "^9.0.0",
+        "react-dnd": "^16.0.1",
+        "react-dnd-html5-backend": "^16.0.1",
         "react-resizable": "^3.0.5",
         "styled-components": "^6.1.9"
     },

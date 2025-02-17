@@ -1,10 +1,12 @@
-import { ListFilter } from '@/components';
+import { DragFixedTable, IconFont, ListFilter } from '@/components';
+import { COLUMN_CONFIG_TYPE } from '@/constants';
 import { ButtonType, FILTER_ARR } from '@/constants/filterConstants';
+import request from '@/utils/request';
 import type { TableProps } from 'antd';
-import { Button, message, Table, Tree } from 'antd';
+import { Button, message, Modal, Table, Tree } from 'antd';
 import { cloneDeep } from 'lodash';
 import { observer, useLocalObservable } from 'mobx-react-lite';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import BatchDistributeModal, { BatchDistributeModalRef } from './components/BatchDistributeModal';
 import DistributeModal, { DistributeModalRef } from './components/DistributeModal';
 import styles from './index.less';
@@ -17,153 +19,108 @@ type TableRowSelection<T extends object = object> = TableProps<T>['rowSelection'
 const GoodsManagement = () => {
     const store = useLocalObservable(() => new GoodsManagementStore());
     const { pageData, total, current, pageSize, selectedGoods, categoryTree } = store;
+    const filterItems = cloneDeep(FILTER_ARR.goodsManagement);
 
     const distributeModalRef = useRef<DistributeModalRef>(null);
     const batchDistributeModalRef = useRef<BatchDistributeModalRef>(null);
 
-    const filterItems = cloneDeep(FILTER_ARR.goodsManagement);
+    //自定义列
+    const [dragModalVisible, setDragModalVisible] = useState(false);
+    const [columns, setColumns] = useState([]);
+    const fixColumnRef = useRef(null);
 
-    const columns = [
-        {
-            title: '序号',
-            dataIndex: 'index',
-            key: 'index',
-            width: 50,
-            render: (text: number, record: any, index: number) => {
-                return <span>{index + 1}</span>;
-            },
-        },
-        {
-            title: '商品编号',
-            dataIndex: 'goodsCode',
-            key: 'goodsCode',
-            width: 125,
-            render: (text: number, record: any, index: number) => {
-                return <span>{text || '-'}</span>;
-            },
-        },
-        {
-            title: '商品名称',
-            dataIndex: 'goodsName',
-            key: 'goodsName',
-            width: 150,
-            render: (text: number, record: any, index: number) => {
-                return <span>{text || '-'}</span>;
-            },
-        },
-        {
-            title: '品牌',
-            dataIndex: 'brandName',
-            key: 'brandName',
-            width: 120,
-            render: (text: number, record: any, index: number) => {
-                return <span>{text || '-'}</span>;
-            },
-        },
-        {
-            title: '单位换算',
-            dataIndex: 'unitFactorName',
-            key: 'unitFactorName',
-            width: 90,
-            render: (text: number, record: any, index: number) => {
-                return <span>{text || '-'}</span>;
-            },
-        },
-        {
-            title: '小单位编码',
-            dataIndex: 'baseBarcode',
-            key: 'baseBarcode',
-            width: 120,
-            render: (text: number, record: any, index: number) => {
-                return <span>{text || '-'}</span>;
-            },
-        },
-        {
-            title: '大单位编码',
-            dataIndex: 'pkgBarcode',
-            key: 'pkgBarcode',
-            width: 120,
-            render: (text: number, record: any, index: number) => {
-                return <span>{text || '-'}</span>;
-            },
-        },
-        {
-            title: '重量',
-            dataIndex: 'weight',
-            key: 'weight',
-            width: 120,
-            render: (text: number, _record: any, _index: number) => {
-                return <span>{text || '-'}</span>;
-            },
-        },
-        {
-            title: '供货渠道',
-            dataIndex: 'channelDesc',
-            key: 'channelDesc',
-            width: 120,
-            render: (text: number, _record: any, _index: number) => {
-                return <span>{_record?.extendedField?.channelDesc || '-'}</span>;
-            },
-        },
-        {
-            title: '商品分级',
-            dataIndex: 'gradeDesc',
-            key: 'gradeDesc',
-            width: 120,
-            render: (text: number, _record: any, _index: number) => {
-                return <span>{_record?.extendedField?.gradeDesc || '-'}</span>;
-            },
-        },
-        {
-            title: '商品用途',
-            dataIndex: 'useageDesc',
-            key: 'useageDesc',
-            width: 120,
-            render: (text: number, _record: any, _index: number) => {
-                return <span>{_record?.extendedField?.useageDesc || '-'}</span>;
-            },
-        },
-        {
-            title: '已下发下游企业',
-            dataIndex: 'distributeCount',
-            key: 'distributeCount',
-            width: 120,
-            render: (text: number, record: any, index: number) => {
-                return (
-                    <span
-                        className={styles.distributeCount}
-                        onClick={() => {
-                            distributeModalRef.current?.show(0, record.id, record.goodsName);
-                        }}
-                    >
-                        {text}
-                    </span>
-                );
-            },
-        },
-        {
-            title: '操作',
-            dataIndex: 'action',
-            key: 'action',
-            width: 90,
-            render: (text: number, record: any, index: number) => {
-                return (
-                    <span
-                        className={styles.distribute}
-                        onClick={() => {
-                            distributeModalRef.current?.show(1, record.id, record.goodsName);
-                        }}
-                    >
-                        下发
-                    </span>
-                );
-            },
-        },
-    ];
+    const getTableHeader = async () => {
+        const { code, data } = await request('apiQueryCustomColumn', {
+            type: COLUMN_CONFIG_TYPE['GoodsManagement'],
+        });
+        if (code === 0 && data) {
+            const { columnList } = data;
+            const customerColumns = columnList.filter(
+                (item: { selected: boolean }) => item.selected,
+            );
+            let newColumn = [
+                {
+                    title: (
+                        <IconFont
+                            type='icon-xitongguanli'
+                            className={styles.iconshezhi}
+                            onClick={() => {
+                                setDragModalVisible(true);
+                            }}
+                        />
+                    ),
+                    dataIndex: 'index',
+                    fixed: true,
+                    width: 50,
+                    render: (text: number, record: any, index: number) => {
+                        return <span>{index + 1}</span>;
+                    },
+                },
+            ];
+            customerColumns.forEach((item) => {
+                const obj = {
+                    title: item.name,
+                    dataIndex: item.field,
+                    fixed: item.fixed,
+                    width: 120,
+                    render: (text: number, record: any, index: number) => {
+                        return <span>{text || '-'}</span>;
+                    },
+                };
+                newColumn.push(obj);
+            });
+            newColumn.push(
+                {
+                    title: '已下发下游企业',
+                    dataIndex: 'distributeCount',
+                    width: 120,
+                    render: (text: number, record: any, index: number) => {
+                        return (
+                            <span
+                                className={styles.distributeCount}
+                                onClick={() => {
+                                    distributeModalRef.current?.show(
+                                        0,
+                                        record.id,
+                                        record.goodsName,
+                                    );
+                                }}
+                            >
+                                {text}
+                            </span>
+                        );
+                    },
+                },
+                {
+                    title: '操作',
+                    dataIndex: 'action',
+                    width: 90,
+                    render: (text: number, record: any, index: number) => {
+                        return (
+                            <span
+                                className={styles.distribute}
+                                onClick={() => {
+                                    distributeModalRef.current?.show(
+                                        1,
+                                        record.id,
+                                        record.goodsName,
+                                    );
+                                }}
+                            >
+                                下发
+                            </span>
+                        );
+                    },
+                },
+            );
+            setColumns(newColumn);
+        }
+    };
 
     useEffect(() => {
         store.queryGoodsList();
         store.queryCategoryTreeList();
+        getTableHeader();
     }, []);
 
     const btnGroupConfig = {
@@ -214,6 +171,28 @@ const GoodsManagement = () => {
         const categoryId = val?.length > 0 ? val[0] : null;
         store.setCategoryChain(categoryId);
         store.queryGoodsList();
+    };
+
+    const handleSaveCustomColumn = async () => {
+        const columnList = fixColumnRef?.current?.getColumns();
+        if (columnList) {
+            const newColumn = columnList?.map((item: any, index: number) => {
+                return {
+                    ...item,
+                    sortNum: index + 1,
+                };
+            });
+            const params = {
+                columnList: newColumn,
+                type: COLUMN_CONFIG_TYPE['GoodsManagement'],
+            };
+            const { code } = await request('apiSaveCustomColumn', params);
+            if (code === 0) {
+                message.success('修改成功');
+                setDragModalVisible(false);
+                getTableHeader();
+            }
+        }
     };
 
     return (
@@ -313,6 +292,23 @@ const GoodsManagement = () => {
                     }, 3000);
                 }}
             />
+
+            {/** 自定义列模态框 **/}
+            <Modal
+                title='列设置'
+                width={900}
+                className='base-modal'
+                centered
+                destroyOnClose
+                forceRender
+                open={dragModalVisible}
+                onOk={handleSaveCustomColumn}
+                onCancel={() => {
+                    setDragModalVisible(false);
+                }}
+            >
+                <DragFixedTable ref={fixColumnRef} type={COLUMN_CONFIG_TYPE['GoodsManagement']} />
+            </Modal>
         </div>
     );
 };
