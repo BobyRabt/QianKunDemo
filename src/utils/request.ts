@@ -144,6 +144,7 @@ export const createBaseAxios = (
     });
 
     instance.interceptors.response.use((response) => {
+        console.log(`url=${response.config.url}, tranceId is ${response.headers['x-b3-traceid']}, statusCode is ${response.status}`)
         // 处理返回header的env环境变量
         if (response?.headers?.env && response.config.url === '/saas/pro/common/get-system-time') {
             return { code: 0, data: response?.headers.env };
@@ -153,6 +154,9 @@ export const createBaseAxios = (
         // 把authorization挂在到data上
         if (authorization) {
             data.authorization = authorization;
+        }
+        if (data.code !== 0) {
+            message.error(data.message || '网络异常，请稍后再试！');
         }
         return data;
     });
@@ -174,15 +178,16 @@ export const createAxios = (config: AxiosRequestConfig = {}, authKey = 'authoriz
         (response) => response,
         (error) => {
             const errorResponse = error.response;
+            console.log(`## request error baseURL=${errorResponse.config.baseURL}, url=${errorResponse.config.url}, status=${errorResponse.status}, traceId=${errorResponse.headers?.['x-b3-traceid'] || 'null'}`);
             if (Axios.isCancel(error)) {
                 return;
             }
             if (errorResponse) {
                 const status = errorResponse.status;
+                const errorResponseData = errorResponse.data;
                 if (status >= 500) {
-                    message.error('网络异常，请稍后再试！');
+                    message.error(errorResponseData?.message || '网络异常，请稍后再试！');
                 } else {
-                    const errorResponseData = errorResponse.data;
                     if (errorResponseData) {
                         if (status === 400) {
                             message.error(errorResponseData.message || '接口参数异常');
@@ -222,12 +227,12 @@ export const createAxios = (config: AxiosRequestConfig = {}, authKey = 'authoriz
                             isRefreshToken = true;
                             return retryTokenRequest;
                         } else if (status === 403) {
-                            message.error('无访问权限');
+                            message.error(errorResponseData?.message || '无访问权限');
                         } else {
-                            message.error('网络异常，请稍后再试！');
+                            message.error(errorResponseData?.message || '网络异常，请稍后再试！');
                         }
                     } else {
-                        message.error('网络异常，请稍后再试！');
+                        message.error(errorResponseData?.message || '网络异常，请稍后再试！');
                     }
                 }
             } else {
