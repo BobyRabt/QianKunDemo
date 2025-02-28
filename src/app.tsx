@@ -111,10 +111,10 @@ const queryMenuList = async (defaultMenuData: any[]) => {
                     const saasObj = data.find(
                         (item: { code: string }) => item.code === '100000006',
                     );
-                    if (
-                        saasObj &&
-                        saasObj.children.some((item: { code: string }) => item.code === '100000007')
-                    ) {
+                    const market = saasObj.children.some(
+                        (item: { code: string }) => item.code === '100000007',
+                    );
+                    if (saasObj && market && ENV !== 'test') {
                         queryMarketEnv();
                     }
                 }
@@ -287,7 +287,6 @@ export const useQiankunStateForSlave = () => {
         const userInfoCache = Storage.load('userInfo');
         const authorization = Storage.load('authorization');
         const refreshToken = Storage.load('refreshToken');
-
 
         if (tenantCache && userInfoCache) {
             Session.save('isStarShip', '1');

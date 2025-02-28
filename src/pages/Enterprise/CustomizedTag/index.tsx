@@ -107,7 +107,6 @@ const CustomizedTag = observer(() => {
             </div>
             <Modal
                 className={classNames('base-modal', styles.modal)}
-                // wrapClassName={styles.container}
                 centered
                 destroyOnClose
                 style={{ height: 600 }}

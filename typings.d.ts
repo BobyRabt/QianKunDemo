@@ -83,6 +83,7 @@ type MenuData = {
     children: MenuData[] | undefined | null; //子节点
 };
 
+declare const ENV: string;
 declare const BASE_URL: string;
 declare const AUTH_SPHERE: string;
 declare const SAAS_URL: string;

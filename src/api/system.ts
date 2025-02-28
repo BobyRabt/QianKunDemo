@@ -54,4 +54,14 @@ export default {
         url: '/api/user/enable',
         method: 'post',
     },
+    //查询自定义列
+    apiQueryCustomColumn: {
+        url: '/api/table-custom-column/query',
+        method: 'get',
+    },
+    //保存自定义列
+    apiSaveCustomColumn: {
+        url: '/api/table-custom-column/save',
+        method: 'post',
+    },
 };

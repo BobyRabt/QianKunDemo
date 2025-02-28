@@ -6,7 +6,7 @@ const serverUrl = 'https://test5-portal.sobeter.com/';
 export default defineConfig({
     devtool: 'source-map',
     define: {
-        env: 'test',
+        ENV: 'test',
         BASE_URL: 'https://test5-singer-plus.sobeter.com',
         APP_CENTER_URL: 'https://test-app-center.sobeter.com',
         AUTH_SPHERE: 'https://test5-auth-sphere.sobeter.com',
